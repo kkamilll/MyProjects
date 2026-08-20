@@ -110,4 +110,4 @@ strona_skra/
 
 ## 👤 Autor
 
-**Kamil Pujanek** – projekt edukacyjny z zakresu HTML i CSS
+**Kamil ** – projekt edukacyjny z zakresu HTML i CSS

@@ -39,10 +39,10 @@ function initLayout() {
 
         menuItems.forEach(item => {
             // Check if active
-            const isActive = pageName === item.file || 
-                             (pageName === "" && item.file === "index.html") ||
-                             (item.file === "news.html" && pageName.startsWith("news"));
-            
+            const isActive = pageName === item.file ||
+                (pageName === "" && item.file === "index.html") ||
+                (item.file === "news.html" && pageName.startsWith("news"));
+
             menuHtml += `
                 <li class="nav-item">
                     <a href="${item.file}" class="nav-link ${isActive ? 'active' : ''}">${item.name}</a>
@@ -77,7 +77,7 @@ function initLayout() {
     if (footer) {
         footer.innerHTML = `
             <div class="footer-content">
-                <p>&copy; ${new Date().getFullYear()} Kamil Pujanek. Wszystkie prawa zastrzeżone.</p>
+                <p>&copy; ${new Date().getFullYear()} Kamil . Wszystkie prawa zastrzeżone.</p>
                 <p class="footer-disclaimer">Strona stworzona przez kibica dla kibiców KPS Skra Bełchatów S.A.</p>
             </div>
         `;
