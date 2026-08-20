@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Filmy – materiały wideo oraz quiz CSS licznika w GIMP 2." />
+    <title>GIMP 2 – Filmy i Quiz</title>
+    <link rel="stylesheet" type="text/css" href="s.css" />
+    <link rel="shortcut icon" href="assets/img/re.ico" type="image/x-icon" />
+</head>
+
+<body>
+
+    <div id="page-wrapper">
+
+        <a href="https://www.gimp.org/downloads/">
+            <div id="site-header"></div>
+        </a>
+        <div id="site-title">GIMP 2</div>
+
+        <nav id="sidebar">
+            <p class="nav-title">MENU</p>
+            <ul class="nav-menu">
+                <li><a href="index.html">Strona główna</a></li>
+                <li><a href="glowna.html">O programie</a></li>
+                <li><a href="pierwsza.html">Lekcja 1</a></li>
+                <li><a href="druga.html">Lekcja 2</a></li>
+                <li><a href="trzecia.html">Lekcja 3</a></li>
+                <li><a href="fraktale.html">Fraktale</a></li>
+                <li><a href="fotomontaz.html">Fotomontaż</a></li>
+                <li><a href="tabela.html">Tabela</a></li>
+                <li><a href="film.html" class="active">Filmy</a></li>
+            </ul>
+        </nav>
+
+        <main id="content" class="anim-fadein">
+            <h2 style="text-align:center; margin-bottom:16px;">FILM INSTRUKTAŻOWY</h2>
+
+            <p style="text-align:center;">
+                <video controls>
+                    <source src="assets/video/gimp.mp4" type="video/mp4" />
+                    Twoja przeglądarka nie obsługuje odtwarzania wideo.
+                </video>
+            </p>
+
+            <section class="quiz-section">
+                <h3 style="text-align:center; margin-bottom: 5px;">Quiz – Suma 72</h3>
+                <p style="text-align:center; font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 15px;">Zaznacz odpowiednie liczby, aby ich suma wynosiła dokładnie 72.</p>
+                
+                <!-- Inputs must be direct siblings of the options and result for CSS sibling selectors to work -->
+                <input id="a" type="checkbox" />
+                <input id="b" type="checkbox" />
+                <input id="c" type="checkbox" />
+                <input id="d" type="checkbox" />
+                <input id="e" type="checkbox" />
+                <input id="f" type="checkbox" />
+                
+                <div class="quiz-options">
+                    <label for="a" class="quiz-option-label">64</label>
+                    <label for="b" class="quiz-option-label">16</label>
+                    <label for="c" class="quiz-option-label">32</label>
+                    <label for="d" class="quiz-option-label">128</label>
+                    <label for="e" class="quiz-option-label">4</label>
+                    <label for="f" class="quiz-option-label">8</label>
+                </div>
+
+                <div class="quiz-result">
+                    <span class="sum"></span>
+                </div>
+            </section>
+        </main>
+
+        <footer id="page-footer">
+            <a href="index.html">← Wróć na stronę główną</a>
+        </footer>
+
+    </div>
+
+</body>
+</html>

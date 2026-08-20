@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Kurs GIMP 2 – naucz się edycji grafiki rastrowej od podstaw." />
+    <title>GIMP 2 – Kurs</title>
+    <link rel="shortcut icon" href="assets/img/re.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css?v=3" type="text/css" />
+    <link rel="stylesheet" href="css/fontello.css" type="text/css" />
+    <script src="js/timer.js"></script>
+</head>
+
+<body onload="odliczanie(); initProgress();">
+
+    <div id="container">
+
+        <!-- Header -->
+        <header class="header-row">
+            <div class="logo-area">
+                <span class="logo-accent">⚡</span>
+                <h1 id="logo">GIMP 2</h1>
+            </div>
+            <div class="status-widgets">
+                <div id="greeting">Witaj!</div>
+                <div id="clock">12:00:00</div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2>Interaktywny Kurs GIMP 2</h2>
+                <p>Opanuj edycję grafiki rastrowej, warstwy, maski, retusz i zaawansowany fotomontaż. Ucz się we własnym
+                    tempie dzięki prostym lekcjom i materiałom wideo przygotowanym specjalnie dla Ciebie.</p>
+            </div>
+            <div class="hero-badge">
+                <span class="badge-tag">GIMP 2</span>
+                <span class="badge-desc">Podstawy &amp; Praktyka</span>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+
+            <!-- Left Panel: Course Progress & Navigation Tiles -->
+            <div class="panel-left">
+
+                <!-- Progress Tracker -->
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Twój postęp w kursie</h3>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div class="progress-checklist">
+                        <label class="check-item">
+                            <input type="checkbox" id="chk-l1" onclick="updateProgress()" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">Lekcja 1: Praca z warstwami</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" id="chk-l2" onclick="updateProgress()" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">Lekcja 2: Podstawowe zaznaczenia</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" id="chk-l3" onclick="updateProgress()" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">Lekcja 3: Zaawansowane zaznaczenia</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" id="chk-fraktale" onclick="updateProgress()" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">Projekt 1: Fraktale</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" id="chk-fotomontaz" onclick="updateProgress()" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">Projekt 2: Fotomontaż</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Navigation Tiles Grid -->
+                <div class="tiles-grid">
+                    <div class="tile-card tile-about">
+                        <a href="https://www.gimp.org" target="_blank" class="tile-link">
+                            <i class="icon-user"></i>
+                            <span>O programie</span>
+                        </a>
+                    </div>
+                    <div class="tile-card tile-projects">
+                        <a href="zdjecia.html" class="tile-link">
+                            <i class="icon-picture"></i>
+                            <span>Gotowe projekty</span>
+                        </a>
+                    </div>
+                    <div class="tile-card tile-html">
+                        <a href="glowna.html" class="tile-link">
+                            <i class="icon-html5"></i>
+                            <span>Spis treści</span>
+                        </a>
+                    </div>
+                    <div class="tile-card tile-contact">
+                        <a href="kontakt.html" class="tile-link">
+                            <i class="icon-mail"></i>
+                            <span>Kontakt ze mną</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: CTA, Quick Maps & Socials -->
+            <div class="panel-right">
+
+                <!-- CTA Start Button -->
+                <div class="start-card">
+                    <a href="glowna.html" class="start-link">
+                        <div class="start-glow"></div>
+                        <span class="start-text">ROZPOCZNIJ KURS</span>
+                        <span class="start-sub">Przejdź do pierwszej lekcji i ucz się teorii</span>
+                    </a>
+                </div>
+
+                <!-- Quick Lesson Map -->
+                <div class="lesson-map-card">
+                    <h3>Szybki wybór lekcji</h3>
+                    <div class="lesson-links-list">
+                        <a href="pierwsza.html" class="lesson-item">
+                            <span class="lesson-num">01</span>
+                            <span class="lesson-title">Lekcja 1 – Warstwy</span>
+                            <span class="lesson-arrow">→</span>
+                        </a>
+                        <a href="druga.html" class="lesson-item">
+                            <span class="lesson-num">02</span>
+                            <span class="lesson-title">Lekcja 2 – Zaznaczenia</span>
+                            <span class="lesson-arrow">→</span>
+                        </a>
+                        <a href="trzecia.html" class="lesson-item">
+                            <span class="lesson-num">03</span>
+                            <span class="lesson-title">Lekcja 3 – Maskowanie</span>
+                            <span class="lesson-arrow">→</span>
+                        </a>
+                        <a href="film.html" class="lesson-item video-highlight">
+                            <span class="lesson-num">🎥</span>
+                            <span class="lesson-title">Filmy instruktażowe</span>
+                            <span class="lesson-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Socials Grid -->
+                <div class="socials-grid">
+                    <a href="https://youtube.com" target="_blank" class="social-card yt" aria-label="YouTube">
+                        <i class="icon-youtube"></i>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" class="social-card fb" aria-label="Facebook">
+                        <i class="icon-facebook"></i>
+                    </a>
+                    <a href="https://plus.google.com" target="_blank" class="social-card gplus"
+                        aria-label="Google Plus">
+                        <i class="icon-gplus-1"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" class="social-card tw" aria-label="Twitter">
+                        <i class="icon-twitter"></i>
+                    </a>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Ticker Card -->
+        <div class="ticker-card">
+            <div class="ticker-wrap">
+                <span class="ticker-text">WIĘCEJ KURSÓW WKRÓTCE! • ROZWIJAJ SWOJE UMIEJĘTNOŚCI GRAFICZNE • POZNAJ
+                    TAJNIKI GIMPA! • KLIKNIJ "ROZPOCZNIJ KURS", ABY ZACZĄĆ NAUKĘ! • </span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer id="footer">
+            <p> Zaprojektowano na nowo z nowoczesnymi efektami 🚀</p>
+        </footer>
+
+    </div>
+
+    <!-- Interactive Progress Logic -->
+    <script>
+        const checkIds = ['chk-l1', 'chk-l2', 'chk-l3', 'chk-fraktale', 'chk-fotomontaz'];
+
+        function initProgress() {
+            checkIds.forEach(id => {
+                const checked = localStorage.getItem(id) === 'true';
+                const el = document.getElementById(id);
+                if (el) el.checked = checked;
+            });
+            updateProgress(false);
+        }
+
+        function updateProgress(save = true) {
+            let checkedCount = 0;
+            checkIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (!element) return;
+                if (element.checked) {
+                    checkedCount++;
+                }
+                if (save) {
+                    localStorage.setItem(id, element.checked);
+                }
+            });
+            const percent = Math.round((checkedCount / checkIds.length) * 100);
+
+            const percentEl = document.getElementById('progress-percent');
+            const barEl = document.getElementById('progress-bar');
+
+            if (percentEl) percentEl.innerText = percent + '%';
+            if (barEl) {
+                barEl.style.width = percent + '%';
+                if (percent === 100) {
+                    barEl.classList.add('finished');
+                } else {
+                    barEl.classList.remove('finished');
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

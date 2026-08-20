@@ -1,0 +1,13 @@
+{
+  "name": "javascript-projects-explorer",
+  "version": "1.0.0",
+  "description": "My personal collection of JavaScript projects, featured in an interactive directory tree explorer with live previews",
+  "main": "generate_tree.js",
+  "scripts": {
+    "scan": "node generate_tree.js",
+    "build": "node generate_tree.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

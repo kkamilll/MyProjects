@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projekty HTML & CSS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #0a0d14;
+      --bg-surface: #101522;
+      --bg-elevated: #161c2e;
+      --bg-hover: rgba(0, 229, 255, 0.08);
+      --bg-active: rgba(0, 229, 255, 0.16);
+      --border-subtle: #1e263c;
+      --border-focus: #00e5ff;
+      --text-main: #e2e8f0;
+      --text-muted: #8492a6;
+      --text-dim: #4a5568;
+      --accent-cyan: #00e5ff;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Fira Code', ui-monospace, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.04) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 2.5rem;
+    }
+
+    header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .header-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-emerald);
+    }
+
+    .header-title {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-group {
+      display: flex;
+      background: #07090e;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      gap: 3px;
+    }
+
+    .tool-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      color: #fff;
+      background: var(--bg-elevated);
+    }
+
+    .explorer-window {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 6px 30px rgba(0,0,0,0.5);
+      height: auto;
+      transition: height 0.2s ease;
+    }
+
+    .explorer-content {
+      padding: 0.75rem;
+      height: auto;
+    }
+
+    /* TREE VIEW */
+    .tree-container {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+
+    .tree-node {
+      user-select: none;
+    }
+
+    .tree-row {
+      display: flex;
+      align-items: center;
+      padding: 0.38rem 0.6rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .tree-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .folder-toggle {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      transition: transform 0.2s ease, color 0.15s;
+    }
+
+    .folder-toggle.expanded {
+      transform: rotate(90deg);
+      color: var(--accent-cyan);
+    }
+
+    .node-icon {
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 20px;
+    }
+
+    .node-name {
+      font-weight: 500;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tree-row.is-dir .node-name {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .tree-row.is-html-file .node-name {
+      color: #67e8f9;
+      font-weight: 600;
+    }
+
+    .tree-row:hover .node-name {
+      color: #fff;
+    }
+
+    .node-meta {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    .action-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      color: var(--accent-cyan);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .launch-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+    }
+
+    .zip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .zip-btn:hover {
+      background: #f59e0b;
+      color: #000;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+    }
+
+    .zip-btn.loading {
+      opacity: 0.7;
+      pointer-events: none;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    .tree-children {
+      display: none;
+      position: relative;
+    }
+
+    .tree-children.open {
+      display: block;
+    }
+
+    .tree-children::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--level, 1) * 20px - 10px);
+      top: 0;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border-subtle);
+    }
+
+    /* Toast Notification for ZIP generation */
+    #zip-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #161c2e;
+      border: 1px solid var(--accent-cyan);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 9999;
+    }
+
+    @media (max-width: 768px) {
+      .app-container {
+        padding: 0.5rem;
+      }
+      .header-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .toolbar {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <div class="header-banner">
+        <div class="logo-group">
+          <div class="status-dot"></div>
+          <div class="header-title">PROJEKTY HTML & CSS</div>
+        </div>
+
+        <div class="toolbar">
+          <div class="btn-group">
+            <button class="tool-btn" id="expand-all-btn" title="Rozwiń wszystkie foldery">➕ Rozwiń</button>
+            <button class="tool-btn" id="collapse-all-btn" title="Zwiń wszystkie foldery">➖ Zwiń</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="explorer-window">
+      <div class="explorer-content" id="content-container"></div>
+    </main>
+  </div>
+
+  <div id="zip-toast">
+    <span id="zip-toast-icon">📦</span>
+    <span id="zip-toast-text">Pobieranie archiwum ZIP...</span>
+  </div>
+
+  <script>
+    const TREE_DATA = [
+  {
+    "name": "3_proste_zadania",
+    "type": "dir",
+    "path": "3_proste_zadania",
+    "htmlCount": 3,
+    "mainHtml": "3_proste_zadania/Formularz z danymi/zad1.html",
+    "totalFiles": 8,
+    "children": [
+      {
+        "name": "Formularz z danymi",
+        "type": "dir",
+        "path": "3_proste_zadania/Formularz z danymi",
+        "htmlCount": 1,
+        "mainHtml": "3_proste_zadania/Formularz z danymi/zad1.html",
+        "totalFiles": 4,
+        "children": [
+          {
+            "name": "1.jpg",
+            "type": "file",
+            "path": "3_proste_zadania/Formularz z danymi/1.jpg",
+            "size": 255234,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-04T19:18:54.000Z"
+          },
+          {
+            "name": "2.jpg",
+            "type": "file",
+            "path": "3_proste_zadania/Formularz z danymi/2.jpg",
+            "size": 253932,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-04T19:18:52.000Z"
+          },
+          {
+            "name": "3.jpg",
+            "type": "file",
+            "path": "3_proste_zadania/Formularz z danymi/3.jpg",
+            "size": 89826,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-04T19:19:00.000Z"
+          },
+          {
+            "name": "zad1.html",
+            "type": "file",
+            "path": "3_proste_zadania/Formularz z danymi/zad1.html",
+            "size": 2686,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-05-10T15:51:11.684Z"
+          }
+        ]
+      },
+      {
+        "name": "Niebieskie",
+        "type": "dir",
+        "path": "3_proste_zadania/Niebieskie",
+        "htmlCount": 1,
+        "mainHtml": "3_proste_zadania/Niebieskie/zad2.html",
+        "totalFiles": 2,
+        "children": [
+          {
+            "name": "zad2.html",
+            "type": "file",
+            "path": "3_proste_zadania/Niebieskie/zad2.html",
+            "size": 1066,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-05-10T15:51:16.636Z"
+          },
+          {
+            "name": "zad2.jpg",
+            "type": "file",
+            "path": "3_proste_zadania/Niebieskie/zad2.jpg",
+            "size": 157430,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-04T19:18:40.000Z"
+          }
+        ]
+      },
+      {
+        "name": "Zielone",
+        "type": "dir",
+        "path": "3_proste_zadania/Zielone",
+        "htmlCount": 1,
+        "mainHtml": "3_proste_zadania/Zielone/zad3.html",
+        "totalFiles": 2,
+        "children": [
+          {
+            "name": "zad3.html",
+            "type": "file",
+            "path": "3_proste_zadania/Zielone/zad3.html",
+            "size": 1014,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-05-10T15:51:22.774Z"
+          },
+          {
+            "name": "zad3.jpg",
+            "type": "file",
+            "path": "3_proste_zadania/Zielone/zad3.jpg",
+            "size": 252088,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-04T19:18:48.000Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "formularze",
+    "type": "dir",
+    "path": "formularze",
+    "htmlCount": 1,
+    "mainHtml": "formularze/index.html",
+    "totalFiles": 1,
+    "children": [
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "formularze/index.html",
+        "size": 5924,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-04-29T18:49:25.407Z"
+      }
+    ]
+  },
+  {
+    "name": "plany_lekcji",
+    "type": "dir",
+    "path": "plany_lekcji",
+    "htmlCount": 2,
+    "mainHtml": "plany_lekcji/plan1/index.html",
+    "totalFiles": 2,
+    "children": [
+      {
+        "name": "plan1",
+        "type": "dir",
+        "path": "plany_lekcji/plan1",
+        "htmlCount": 1,
+        "mainHtml": "plany_lekcji/plan1/index.html",
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "index.html",
+            "type": "file",
+            "path": "plany_lekcji/plan1/index.html",
+            "size": 5184,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2025-12-13T19:12:14.535Z"
+          }
+        ]
+      },
+      {
+        "name": "plan2",
+        "type": "dir",
+        "path": "plany_lekcji/plan2",
+        "htmlCount": 1,
+        "mainHtml": "plany_lekcji/plan2/index.html",
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "index.html",
+            "type": "file",
+            "path": "plany_lekcji/plan2/index.html",
+            "size": 9260,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-01-30T11:18:01.418Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "strona_samouczek",
+    "type": "dir",
+    "path": "strona_samouczek",
+    "htmlCount": 9,
+    "mainHtml": "strona_samouczek/index.html",
+    "totalFiles": 21,
+    "children": [
+      {
+        "name": "img",
+        "type": "dir",
+        "path": "strona_samouczek/img",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 11,
+        "children": [
+          {
+            "name": "audio-demo.jpg",
+            "type": "file",
+            "path": "strona_samouczek/img/audio-demo.jpg",
+            "size": 11671,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-12-04T16:41:54.000Z"
+          },
+          {
+            "name": "email-tutorial.jpg",
+            "type": "file",
+            "path": "strona_samouczek/img/email-tutorial.jpg",
+            "size": 12878,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-12-03T16:22:42.000Z"
+          },
+          {
+            "name": "favicon-maker.jpg",
+            "type": "file",
+            "path": "strona_samouczek/img/favicon-maker.jpg",
+            "size": 14225,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-12-03T15:19:56.000Z"
+          },
+          {
+            "name": "favicon-preview.jpg",
+            "type": "file",
+            "path": "strona_samouczek/img/favicon-preview.jpg",
+            "size": 20158,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-12-03T15:24:26.000Z"
+          },
+          {
+            "name": "favicon-small.png",
+            "type": "file",
+            "path": "strona_samouczek/img/favicon-small.png",
+            "size": 3207,
+            "ext": ".png",
+            "isHtml": false,
+            "mtime": "2018-12-15T18:25:38.000Z"
+          },
+          {
+            "name": "intro-html.png",
+            "type": "file",
+            "path": "strona_samouczek/img/intro-html.png",
+            "size": 44079,
+            "ext": ".png",
+            "isHtml": false,
+            "mtime": "2018-12-15T18:33:34.000Z"
+          },
+          {
+            "name": "link-demo.jpg",
+            "type": "file",
+            "path": "strona_samouczek/img/link-demo.jpg",
+            "size": 11182,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-12-03T16:50:18.000Z"
+          },
+          {
+            "name": "link-states.jpg",
+            "type": "file",
+            "path": "strona_samouczek/img/link-states.jpg",
+            "size": 12733,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-12-03T16:40:16.000Z"
+          },
+          {
+            "name": "quote-demo.png",
+            "type": "file",
+            "path": "strona_samouczek/img/quote-demo.png",
+            "size": 14100,
+            "ext": ".png",
+            "isHtml": false,
+            "mtime": "2018-12-15T18:17:00.000Z"
+          },
+          {
+            "name": "sample-audio.mp3",
+            "type": "file",
+            "path": "strona_samouczek/img/sample-audio.mp3",
+            "size": 130112,
+            "ext": ".mp3",
+            "isHtml": false,
+            "mtime": "2018-12-04T16:42:06.000Z"
+          },
+          {
+            "name": "video-demo.jpg",
+            "type": "file",
+            "path": "strona_samouczek/img/video-demo.jpg",
+            "size": 22136,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-12-04T16:44:04.000Z"
+          }
+        ]
+      },
+      {
+        "name": "alt_i_start.html",
+        "type": "file",
+        "path": "strona_samouczek/alt_i_start.html",
+        "size": 1891,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-05-10T15:57:04.840Z"
+      },
+      {
+        "name": "cytaty.html",
+        "type": "file",
+        "path": "strona_samouczek/cytaty.html",
+        "size": 2550,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-05-10T15:57:04.841Z"
+      },
+      {
+        "name": "hiperlacza.html",
+        "type": "file",
+        "path": "strona_samouczek/hiperlacza.html",
+        "size": 1954,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-05-10T15:57:04.841Z"
+      },
+      {
+        "name": "ikona.html",
+        "type": "file",
+        "path": "strona_samouczek/ikona.html",
+        "size": 2314,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-05-10T15:57:04.844Z"
+      },
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "strona_samouczek/index.html",
+        "size": 1823,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-05-10T15:57:04.844Z"
+      },
+      {
+        "name": "linie_hr.html",
+        "type": "file",
+        "path": "strona_samouczek/linie_hr.html",
+        "size": 2128,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-05-10T15:57:04.845Z"
+      },
+      {
+        "name": "multimedia.html",
+        "type": "file",
+        "path": "strona_samouczek/multimedia.html",
+        "size": 2016,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-05-10T15:57:04.846Z"
+      },
+      {
+        "name": "odsylacze.html",
+        "type": "file",
+        "path": "strona_samouczek/odsylacze.html",
+        "size": 1949,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-05-10T15:57:04.848Z"
+      },
+      {
+        "name": "poczta.html",
+        "type": "file",
+        "path": "strona_samouczek/poczta.html",
+        "size": 2104,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-05-10T15:57:04.849Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "strona_samouczek/style.css",
+        "size": 1690,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2018-12-15T18:14:30.000Z"
+      }
+    ]
+  },
+  {
+    "name": "strona_skra",
+    "type": "dir",
+    "path": "strona_skra",
+    "htmlCount": 21,
+    "mainHtml": "strona_skra/strona_skra/index.html",
+    "totalFiles": 130,
+    "children": [
+      {
+        "name": "strona_skra",
+        "type": "dir",
+        "path": "strona_skra/strona_skra",
+        "htmlCount": 14,
+        "mainHtml": "strona_skra/strona_skra/index.html",
+        "totalFiles": 72,
+        "children": [
+          {
+            "name": "1.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/1.JPG",
+            "size": 19026,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:41:38.000Z"
+          },
+          {
+            "name": "2.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/2.JPG",
+            "size": 15692,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:44:44.000Z"
+          },
+          {
+            "name": "3.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/3.JPG",
+            "size": 18629,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:43:42.000Z"
+          },
+          {
+            "name": "4.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/4.JPG",
+            "size": 18843,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:43:54.000Z"
+          },
+          {
+            "name": "5.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/5.JPG",
+            "size": 18172,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:44:08.000Z"
+          },
+          {
+            "name": "6.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/6.JPG",
+            "size": 17957,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:45:32.000Z"
+          },
+          {
+            "name": "7.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/7.JPG",
+            "size": 17370,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:46:46.000Z"
+          },
+          {
+            "name": "8.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/8.JPG",
+            "size": 18778,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:45:58.000Z"
+          },
+          {
+            "name": "9.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/9.JPG",
+            "size": 18768,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:46:16.000Z"
+          },
+          {
+            "name": "10.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/10.JPG",
+            "size": 18062,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:46:38.000Z"
+          },
+          {
+            "name": "11.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/11.JPG",
+            "size": 18031,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:46:50.000Z"
+          },
+          {
+            "name": "12.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/12.JPG",
+            "size": 17221,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:08:30.000Z"
+          },
+          {
+            "name": "13.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/13.JPG",
+            "size": 17678,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:08:50.000Z"
+          },
+          {
+            "name": "14.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/14.JPG",
+            "size": 16405,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:09:12.000Z"
+          },
+          {
+            "name": "15.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/15.JPG",
+            "size": 17350,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:11:34.000Z"
+          },
+          {
+            "name": "16.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/16.JPG",
+            "size": 17957,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:48:06.000Z"
+          },
+          {
+            "name": "17.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/17.JPG",
+            "size": 18953,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:48:22.000Z"
+          },
+          {
+            "name": "18.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/18.JPG",
+            "size": 16174,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:11:50.000Z"
+          },
+          {
+            "name": "19.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/19.JPG",
+            "size": 17645,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:12:04.000Z"
+          },
+          {
+            "name": "20.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/20.JPG",
+            "size": 18005,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:12:16.000Z"
+          },
+          {
+            "name": "21.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/21.JPG",
+            "size": 17749,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:12:26.000Z"
+          },
+          {
+            "name": "22.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/22.JPG",
+            "size": 18325,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:12:38.000Z"
+          },
+          {
+            "name": "23.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/23.JPG",
+            "size": 17130,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:14:36.000Z"
+          },
+          {
+            "name": "24.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/24.JPG",
+            "size": 17752,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:14:52.000Z"
+          },
+          {
+            "name": "25.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/25.JPG",
+            "size": 18119,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:15:04.000Z"
+          },
+          {
+            "name": "26.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/26.JPG",
+            "size": 16807,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:15:14.000Z"
+          },
+          {
+            "name": "aktu.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/aktu.html",
+            "size": 3311,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-29T18:52:48.704Z"
+          },
+          {
+            "name": "aktu2.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/aktu2.html",
+            "size": 4028,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-26T17:39:59.471Z"
+          },
+          {
+            "name": "aktu3.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/aktu3.html",
+            "size": 3498,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-29T18:52:48.704Z"
+          },
+          {
+            "name": "aktu4.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/aktu4.html",
+            "size": 2814,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-29T18:52:48.703Z"
+          },
+          {
+            "name": "as.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra/as.jpg",
+            "size": 174936,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T19:45:06.000Z"
+          },
+          {
+            "name": "atak.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/atak.JPG",
+            "size": 28226,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:52:36.000Z"
+          },
+          {
+            "name": "el.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra/el.jpg",
+            "size": 192493,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T19:15:36.000Z"
+          },
+          {
+            "name": "elko.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/elko.JPG",
+            "size": 4615,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-12-03T17:53:38.000Z"
+          },
+          {
+            "name": "h.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra/h.jpg",
+            "size": 385644,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T19:47:36.000Z"
+          },
+          {
+            "name": "hal.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra/hal.jpg",
+            "size": 34613,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T10:44:28.000Z"
+          },
+          {
+            "name": "index.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/index.html",
+            "size": 3749,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-26T17:39:23.821Z"
+          },
+          {
+            "name": "Kadra.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/Kadra.html",
+            "size": 2557,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-26T17:39:23.823Z"
+          },
+          {
+            "name": "kk.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra/kk.jpg",
+            "size": 128001,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T19:43:54.000Z"
+          },
+          {
+            "name": "kkk.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/kkk.JPG",
+            "size": 18458,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:18:30.000Z"
+          },
+          {
+            "name": "kontakt.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/kontakt.html",
+            "size": 3184,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-26T17:39:23.789Z"
+          },
+          {
+            "name": "libero.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/libero.JPG",
+            "size": 28145,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:52:58.000Z"
+          },
+          {
+            "name": "logo.png",
+            "type": "file",
+            "path": "strona_skra/strona_skra/logo.png",
+            "size": 24420,
+            "ext": ".png",
+            "isHtml": false,
+            "mtime": "2018-10-27T10:35:40.000Z"
+          },
+          {
+            "name": "mapa.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/mapa.JPG",
+            "size": 28351,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-17T09:34:10.000Z"
+          },
+          {
+            "name": "neew.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/neew.html",
+            "size": 3475,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-29T18:52:48.703Z"
+          },
+          {
+            "name": "o.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra/o.jpg",
+            "size": 97941,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T08:07:26.000Z"
+          },
+          {
+            "name": "package.json",
+            "type": "file",
+            "path": "strona_skra/strona_skra/package.json",
+            "size": 215,
+            "ext": ".json",
+            "isHtml": false,
+            "mtime": "2026-06-25T13:41:55.417Z"
+          },
+          {
+            "name": "przyjecie.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/przyjecie.JPG",
+            "size": 50855,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:53:22.000Z"
+          },
+          {
+            "name": "q.png",
+            "type": "file",
+            "path": "strona_skra/strona_skra/q.png",
+            "size": 66621,
+            "ext": ".png",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:03:30.000Z"
+          },
+          {
+            "name": "qq.ico",
+            "type": "file",
+            "path": "strona_skra/strona_skra/qq.ico",
+            "size": 207322,
+            "ext": ".ico",
+            "isHtml": false,
+            "mtime": "2018-10-28T09:26:40.000Z"
+          },
+          {
+            "name": "qw.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra/qw.jpg",
+            "size": 244036,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T18:53:30.000Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "strona_skra/strona_skra/README.md",
+            "size": 3808,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-06-25T13:45:11.910Z"
+          },
+          {
+            "name": "relo.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/relo.JPG",
+            "size": 8663,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-12-03T17:40:30.000Z"
+          },
+          {
+            "name": "s.css",
+            "type": "file",
+            "path": "strona_skra/strona_skra/s.css",
+            "size": 5908,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2026-02-02T18:36:41.325Z"
+          },
+          {
+            "name": "skroty.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/skroty.html",
+            "size": 3025,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-06-25T13:42:15.722Z"
+          },
+          {
+            "name": "srodek.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/srodek.JPG",
+            "size": 39716,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:54:04.000Z"
+          },
+          {
+            "name": "ss.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/ss.JPG",
+            "size": 102181,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T18:49:34.000Z"
+          },
+          {
+            "name": "sypa.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/sypa.JPG",
+            "size": 33346,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:53:38.000Z"
+          },
+          {
+            "name": "szta.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/szta.JPG",
+            "size": 32350,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T20:29:00.000Z"
+          },
+          {
+            "name": "tab.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/tab.JPG",
+            "size": 70378,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-17T09:01:22.000Z"
+          },
+          {
+            "name": "tabela.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/tabela.html",
+            "size": 1679,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-26T17:39:23.758Z"
+          },
+          {
+            "name": "tllo.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra/tllo.jpg",
+            "size": 1540355,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T08:20:30.000Z"
+          },
+          {
+            "name": "tło.png",
+            "type": "file",
+            "path": "strona_skra/strona_skra/tło.png",
+            "size": 514067,
+            "ext": ".png",
+            "isHtml": false,
+            "mtime": "2018-10-27T10:34:08.000Z"
+          },
+          {
+            "name": "ttt.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra/ttt.jpg",
+            "size": 49396,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:27:22.000Z"
+          },
+          {
+            "name": "www.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/www.JPG",
+            "size": 13881,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T12:24:10.000Z"
+          },
+          {
+            "name": "www.png",
+            "type": "file",
+            "path": "strona_skra/strona_skra/www.png",
+            "size": 51275,
+            "ext": ".png",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:06:28.000Z"
+          },
+          {
+            "name": "wwwww.JPG",
+            "type": "file",
+            "path": "strona_skra/strona_skra/wwwww.JPG",
+            "size": 72297,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T20:27:58.000Z"
+          },
+          {
+            "name": "wyniki.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/wyniki.html",
+            "size": 2209,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-26T17:39:23.837Z"
+          },
+          {
+            "name": "wyniki2.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/wyniki2.html",
+            "size": 2133,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-26T17:39:23.841Z"
+          },
+          {
+            "name": "wyniki3.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/wyniki3.html",
+            "size": 2224,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-26T17:39:59.453Z"
+          },
+          {
+            "name": "wyniki4.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra/wyniki4.html",
+            "size": 1955,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-26T17:39:59.442Z"
+          },
+          {
+            "name": "zdj.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra/zdj.jpg",
+            "size": 333169,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T10:43:58.000Z"
+          }
+        ]
+      },
+      {
+        "name": "strona_skra_2",
+        "type": "dir",
+        "path": "strona_skra/strona_skra_2",
+        "htmlCount": 7,
+        "mainHtml": "strona_skra/strona_skra_2/index.html",
+        "totalFiles": 58,
+        "children": [
+          {
+            "name": "artur_szalpuk.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/artur_szalpuk.jpg",
+            "size": 174936,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T19:45:06.000Z"
+          },
+          {
+            "name": "atakujacy.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/atakujacy.jpg",
+            "size": 28226,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:52:36.000Z"
+          },
+          {
+            "name": "bg_content.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/bg_content.jpg",
+            "size": 97941,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T08:07:26.000Z"
+          },
+          {
+            "name": "bg_header.png",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/bg_header.png",
+            "size": 514067,
+            "ext": ".png",
+            "isHtml": false,
+            "mtime": "2018-10-27T10:34:08.000Z"
+          },
+          {
+            "name": "bg_pattern.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/bg_pattern.jpg",
+            "size": 49396,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:27:22.000Z"
+          },
+          {
+            "name": "druzyna_skra.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/druzyna_skra.jpg",
+            "size": 333169,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T10:43:58.000Z"
+          },
+          {
+            "name": "favicon.ico",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/favicon.ico",
+            "size": 207322,
+            "ext": ".ico",
+            "isHtml": false,
+            "mtime": "2018-10-28T09:26:40.000Z"
+          },
+          {
+            "name": "hala_energia.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/hala_energia.jpg",
+            "size": 385644,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T19:47:36.000Z"
+          },
+          {
+            "name": "index.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/index.html",
+            "size": 3372,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-06-24T13:31:47.301Z"
+          },
+          {
+            "name": "kadra.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kadra.html",
+            "size": 2679,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-06-24T13:31:55.721Z"
+          },
+          {
+            "name": "karol_klos.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/karol_klos.jpg",
+            "size": 128001,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T19:43:54.000Z"
+          },
+          {
+            "name": "kolejka_01.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_01.jpg",
+            "size": 19026,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:41:38.000Z"
+          },
+          {
+            "name": "kolejka_02.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_02.jpg",
+            "size": 15692,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:44:44.000Z"
+          },
+          {
+            "name": "kolejka_03.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_03.jpg",
+            "size": 18629,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:43:42.000Z"
+          },
+          {
+            "name": "kolejka_04.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_04.jpg",
+            "size": 18843,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:43:54.000Z"
+          },
+          {
+            "name": "kolejka_05.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_05.jpg",
+            "size": 18172,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:44:08.000Z"
+          },
+          {
+            "name": "kolejka_06.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_06.jpg",
+            "size": 17957,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:45:32.000Z"
+          },
+          {
+            "name": "kolejka_07.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_07.jpg",
+            "size": 17370,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-28T07:46:46.000Z"
+          },
+          {
+            "name": "kolejka_08.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_08.jpg",
+            "size": 18778,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:45:58.000Z"
+          },
+          {
+            "name": "kolejka_09.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_09.jpg",
+            "size": 18768,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:46:16.000Z"
+          },
+          {
+            "name": "kolejka_10.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_10.jpg",
+            "size": 18062,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:46:38.000Z"
+          },
+          {
+            "name": "kolejka_11.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_11.jpg",
+            "size": 18031,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:46:50.000Z"
+          },
+          {
+            "name": "kolejka_12.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_12.jpg",
+            "size": 17221,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:08:30.000Z"
+          },
+          {
+            "name": "kolejka_13.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_13.jpg",
+            "size": 17678,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:08:50.000Z"
+          },
+          {
+            "name": "kolejka_14.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_14.jpg",
+            "size": 16405,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:09:12.000Z"
+          },
+          {
+            "name": "kolejka_15.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_15.jpg",
+            "size": 17350,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:11:34.000Z"
+          },
+          {
+            "name": "kolejka_16.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_16.jpg",
+            "size": 17957,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:48:06.000Z"
+          },
+          {
+            "name": "kolejka_17.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_17.jpg",
+            "size": 18953,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T19:48:22.000Z"
+          },
+          {
+            "name": "kolejka_18.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_18.jpg",
+            "size": 16174,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:11:50.000Z"
+          },
+          {
+            "name": "kolejka_19.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_19.jpg",
+            "size": 17645,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:12:04.000Z"
+          },
+          {
+            "name": "kolejka_20.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_20.jpg",
+            "size": 18005,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:12:16.000Z"
+          },
+          {
+            "name": "kolejka_21.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_21.jpg",
+            "size": 17749,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:12:26.000Z"
+          },
+          {
+            "name": "kolejka_22.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_22.jpg",
+            "size": 18325,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:12:38.000Z"
+          },
+          {
+            "name": "kolejka_23.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_23.jpg",
+            "size": 17130,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:14:36.000Z"
+          },
+          {
+            "name": "kolejka_24.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_24.jpg",
+            "size": 17752,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:14:52.000Z"
+          },
+          {
+            "name": "kolejka_25.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_25.jpg",
+            "size": 18119,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:15:04.000Z"
+          },
+          {
+            "name": "kolejka_26.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kolejka_26.jpg",
+            "size": 16807,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-16T20:15:14.000Z"
+          },
+          {
+            "name": "kontakt.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/kontakt.html",
+            "size": 3724,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-06-24T13:32:06.699Z"
+          },
+          {
+            "name": "layout.js",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/layout.js",
+            "size": 4091,
+            "ext": ".js",
+            "isHtml": false,
+            "mtime": "2026-06-24T13:31:10.839Z"
+          },
+          {
+            "name": "libero.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/libero.jpg",
+            "size": 28145,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:52:58.000Z"
+          },
+          {
+            "name": "logo_skra.png",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/logo_skra.png",
+            "size": 51275,
+            "ext": ".png",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:06:28.000Z"
+          },
+          {
+            "name": "news_olsztyn.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/news_olsztyn.jpg",
+            "size": 244036,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T18:53:30.000Z"
+          },
+          {
+            "name": "news_superpuchar.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/news_superpuchar.jpg",
+            "size": 192493,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T19:15:36.000Z"
+          },
+          {
+            "name": "news.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/news.html",
+            "size": 13466,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-06-24T13:39:32.909Z"
+          },
+          {
+            "name": "package.json",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/package.json",
+            "size": 327,
+            "ext": ".json",
+            "isHtml": false,
+            "mtime": "2026-06-25T13:34:09.775Z"
+          },
+          {
+            "name": "przyjmujacy.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/przyjmujacy.jpg",
+            "size": 50855,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:53:22.000Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/README.md",
+            "size": 2353,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-06-25T13:34:14.418Z"
+          },
+          {
+            "name": "rozgrywajacy.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/rozgrywajacy.jpg",
+            "size": 33346,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:53:38.000Z"
+          },
+          {
+            "name": "server.js",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/server.js",
+            "size": 1971,
+            "ext": ".js",
+            "isHtml": false,
+            "mtime": "2026-06-25T13:34:05.683Z"
+          },
+          {
+            "name": "sklep_skra.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/sklep_skra.jpg",
+            "size": 13881,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T12:24:10.000Z"
+          },
+          {
+            "name": "skroty.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/skroty.html",
+            "size": 3569,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-06-24T13:31:16.007Z"
+          },
+          {
+            "name": "srodkowi.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/srodkowi.jpg",
+            "size": 39716,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T17:54:04.000Z"
+          },
+          {
+            "name": "style.css",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/style.css",
+            "size": 21863,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2026-06-24T13:39:48.718Z"
+          },
+          {
+            "name": "sztab_skra.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/sztab_skra.jpg",
+            "size": 32350,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T20:29:00.000Z"
+          },
+          {
+            "name": "tabela_plusliga.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/tabela_plusliga.jpg",
+            "size": 70378,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-11-17T09:01:22.000Z"
+          },
+          {
+            "name": "tabela.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/tabela.html",
+            "size": 1468,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-06-24T13:32:03.021Z"
+          },
+          {
+            "name": "wyniki.html",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/wyniki.html",
+            "size": 5235,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-06-24T13:35:44.774Z"
+          },
+          {
+            "name": "zawodnicy_skra.jpg",
+            "type": "file",
+            "path": "strona_skra/strona_skra_2/zawodnicy_skra.jpg",
+            "size": 72297,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-10-27T20:27:58.000Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "strona_tutorial",
+    "type": "dir",
+    "path": "strona_tutorial",
+    "htmlCount": 1,
+    "mainHtml": "strona_tutorial/index.html",
+    "totalFiles": 5,
+    "children": [
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "strona_tutorial/index.html",
+        "size": 7618,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-06-25T13:26:22.824Z"
+      },
+      {
+        "name": "package.json",
+        "type": "file",
+        "path": "strona_tutorial/package.json",
+        "size": 158,
+        "ext": ".json",
+        "isHtml": false,
+        "mtime": "2026-06-25T13:32:11.685Z"
+      },
+      {
+        "name": "panda.jpg",
+        "type": "file",
+        "path": "strona_tutorial/panda.jpg",
+        "size": 284422,
+        "ext": ".jpg",
+        "isHtml": false,
+        "mtime": "2018-05-15T11:34:30.000Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "strona_tutorial/README.md",
+        "size": 3515,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-06-25T13:32:16.984Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "strona_tutorial/style.css",
+        "size": 2644,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-06-25T13:23:38.113Z"
+      }
+    ]
+  },
+  {
+    "name": "strony_siatkowka",
+    "type": "dir",
+    "path": "strony_siatkowka",
+    "htmlCount": 2,
+    "mainHtml": "strony_siatkowka/strona_siatkowka/index.html",
+    "totalFiles": 15,
+    "children": [
+      {
+        "name": "strona_siatkowka",
+        "type": "dir",
+        "path": "strony_siatkowka/strona_siatkowka",
+        "htmlCount": 1,
+        "mainHtml": "strony_siatkowka/strona_siatkowka/index.html",
+        "totalFiles": 6,
+        "children": [
+          {
+            "name": "index.html",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka/index.html",
+            "size": 12778,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-06-27T20:11:06.932Z"
+          },
+          {
+            "name": "mecz-polska-iran.jpg",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka/mecz-polska-iran.jpg",
+            "size": 57394,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-09-17T11:27:16.000Z"
+          },
+          {
+            "name": "package-lock.json",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka/package-lock.json",
+            "size": 31240,
+            "ext": ".json",
+            "isHtml": false,
+            "mtime": "2026-06-27T20:16:06.067Z"
+          },
+          {
+            "name": "package.json",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka/package.json",
+            "size": 281,
+            "ext": ".json",
+            "isHtml": false,
+            "mtime": "2026-06-27T20:15:14.260Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka/README.md",
+            "size": 2750,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-06-27T20:15:38.103Z"
+          },
+          {
+            "name": "style.css",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka/style.css",
+            "size": 24683,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2026-06-27T20:21:26.199Z"
+          }
+        ]
+      },
+      {
+        "name": "strona_siatkowka_2",
+        "type": "dir",
+        "path": "strony_siatkowka/strona_siatkowka_2",
+        "htmlCount": 1,
+        "mainHtml": "strony_siatkowka/strona_siatkowka_2/index.html",
+        "totalFiles": 9,
+        "children": [
+          {
+            "name": "3.jpg",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_2/3.jpg",
+            "size": 14191,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-09-22T19:55:28.000Z"
+          },
+          {
+            "name": "4.jpg",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_2/4.jpg",
+            "size": 9675,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-09-22T19:53:12.000Z"
+          },
+          {
+            "name": "holandia_reprezentacja.jpg",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_2/holandia_reprezentacja.jpg",
+            "size": 59375,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-09-22T14:51:20.000Z"
+          },
+          {
+            "name": "index.html",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_2/index.html",
+            "size": 7028,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-06-25T13:54:43.100Z"
+          },
+          {
+            "name": "kolejka_grupa_a.jpg",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_2/kolejka_grupa_a.jpg",
+            "size": 9176,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-09-22T20:06:10.000Z"
+          },
+          {
+            "name": "kolejka_grupa_b.jpg",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_2/kolejka_grupa_b.jpg",
+            "size": 10093,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-09-22T19:52:52.000Z"
+          },
+          {
+            "name": "kolejka_grupa_c.jpg",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_2/kolejka_grupa_c.jpg",
+            "size": 9079,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-09-22T20:13:48.000Z"
+          },
+          {
+            "name": "mecze_holendrow.jpg",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_2/mecze_holendrow.jpg",
+            "size": 23217,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-09-22T18:55:20.000Z"
+          },
+          {
+            "name": "nimir_abdel_aziz.jpg",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_2/nimir_abdel_aziz.jpg",
+            "size": 136327,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-09-22T14:56:12.000Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "uklady",
+    "type": "dir",
+    "path": "uklady",
+    "htmlCount": 9,
+    "mainHtml": "uklady/example/index.html",
+    "totalFiles": 12,
+    "children": [
+      {
+        "name": "example",
+        "type": "dir",
+        "path": "uklady/example",
+        "htmlCount": 3,
+        "mainHtml": "uklady/example/index.html",
+        "totalFiles": 4,
+        "children": [
+          {
+            "name": "index.html",
+            "type": "file",
+            "path": "uklady/example/index.html",
+            "size": 768,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2025-12-12T20:29:36.103Z"
+          },
+          {
+            "name": "kontakt.html",
+            "type": "file",
+            "path": "uklady/example/kontakt.html",
+            "size": 809,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2025-12-12T20:29:40.519Z"
+          },
+          {
+            "name": "onas.html",
+            "type": "file",
+            "path": "uklady/example/onas.html",
+            "size": 746,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2025-12-12T20:29:43.982Z"
+          },
+          {
+            "name": "style.css",
+            "type": "file",
+            "path": "uklady/example/style.css",
+            "size": 862,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2025-12-12T20:29:31.831Z"
+          }
+        ]
+      },
+      {
+        "name": "example2",
+        "type": "dir",
+        "path": "uklady/example2",
+        "htmlCount": 4,
+        "mainHtml": "uklady/example2/index.html",
+        "totalFiles": 5,
+        "children": [
+          {
+            "name": "index.html",
+            "type": "file",
+            "path": "uklady/example2/index.html",
+            "size": 1101,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2025-12-12T20:40:34.218Z"
+          },
+          {
+            "name": "strona1.html",
+            "type": "file",
+            "path": "uklady/example2/strona1.html",
+            "size": 1026,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2025-12-12T20:40:40.009Z"
+          },
+          {
+            "name": "strona2.html",
+            "type": "file",
+            "path": "uklady/example2/strona2.html",
+            "size": 1015,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2025-12-12T20:40:44.254Z"
+          },
+          {
+            "name": "strona3.html",
+            "type": "file",
+            "path": "uklady/example2/strona3.html",
+            "size": 1029,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2025-12-12T20:40:47.735Z"
+          },
+          {
+            "name": "style.css",
+            "type": "file",
+            "path": "uklady/example2/style.css",
+            "size": 1857,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2025-12-12T20:40:29.992Z"
+          }
+        ]
+      },
+      {
+        "name": "tabele_i_divy",
+        "type": "dir",
+        "path": "uklady/tabele_i_divy",
+        "htmlCount": 2,
+        "mainHtml": "uklady/tabele_i_divy/divy.html",
+        "totalFiles": 3,
+        "children": [
+          {
+            "name": "divy.html",
+            "type": "file",
+            "path": "uklady/tabele_i_divy/divy.html",
+            "size": 3504,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-26T17:49:03.379Z"
+          },
+          {
+            "name": "reklama.jpg",
+            "type": "file",
+            "path": "uklady/tabele_i_divy/reklama.jpg",
+            "size": 29349,
+            "ext": ".jpg",
+            "isHtml": false,
+            "mtime": "2018-09-12T07:02:30.000Z"
+          },
+          {
+            "name": "tabele.html",
+            "type": "file",
+            "path": "uklady/tabele_i_divy/tabele.html",
+            "size": 3060,
+            "ext": ".html",
+            "isHtml": true,
+            "mtime": "2026-04-26T17:49:03.404Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "uklady_marquee",
+    "type": "dir",
+    "path": "uklady_marquee",
+    "htmlCount": 1,
+    "mainHtml": "uklady_marquee/index.html",
+    "totalFiles": 2,
+    "children": [
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "uklady_marquee/index.html",
+        "size": 5254,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2025-12-12T21:08:22.003Z"
+      },
+      {
+        "name": "panda.jpg",
+        "type": "file",
+        "path": "uklady_marquee/panda.jpg",
+        "size": 284422,
+        "ext": ".jpg",
+        "isHtml": false,
+        "mtime": "2018-05-15T11:34:30.000Z"
+      }
+    ]
+  },
+  {
+    "name": "uklady_obrazek",
+    "type": "dir",
+    "path": "uklady_obrazek",
+    "htmlCount": 1,
+    "mainHtml": "uklady_obrazek/index.html",
+    "totalFiles": 3,
+    "children": [
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "uklady_obrazek/index.html",
+        "size": 2109,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-06-24T13:45:49.277Z"
+      },
+      {
+        "name": "obrazek.png",
+        "type": "file",
+        "path": "uklady_obrazek/obrazek.png",
+        "size": 189340,
+        "ext": ".png",
+        "isHtml": false,
+        "mtime": "2026-01-26T20:01:41.037Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "uklady_obrazek/style.css",
+        "size": 2491,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-06-24T13:46:16.233Z"
+      }
+    ]
+  }
+];
+    const expandedFolders = new Set();
+
+    function formatSize(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    function getFileIcon(ext, isHtml) {
+      if (isHtml) return '🌐';
+      if (['.css'].includes(ext)) return '🎨';
+      if (['.js', '.json'].includes(ext)) return '📜';
+      if (['.jpg', '.jpeg', '.png', '.gif', '.svg', '.ico'].includes(ext)) return '🖼️';
+      if (['.md', '.txt'].includes(ext)) return '📝';
+      return '📄';
+    }
+
+    function showToast(text, icon = '📦', duration = 3000) {
+      const toast = document.getElementById('zip-toast');
+      document.getElementById('zip-toast-icon').textContent = icon;
+      document.getElementById('zip-toast-text').textContent = text;
+      toast.style.display = 'flex';
+      if (duration > 0) {
+        setTimeout(() => {
+          toast.style.display = 'none';
+        }, duration);
+      }
+    }
+
+    function getFolderFiles(folderPath, nodes = TREE_DATA) {
+      let targetNode = null;
+      function findDir(items) {
+        for (const item of items) {
+          if (item.type === 'dir') {
+            if (item.path === folderPath) {
+              targetNode = item;
+              return;
+            }
+            if (item.children) findDir(item.children);
+          }
+        }
+      }
+      findDir(nodes);
+
+      const files = [];
+      if (!targetNode) return files;
+
+      function collect(item) {
+        if (item.type === 'file') {
+          files.push(item.path);
+        } else if (item.type === 'dir' && item.children) {
+          for (const child of item.children) {
+            collect(child);
+          }
+        }
+      }
+      collect(targetNode);
+      return files;
+    }
+
+    async function downloadProjectZip(folderPath, folderName, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      if (typeof JSZip === 'undefined') {
+        alert('Biblioteka JSZip nie została jeszcze załadowana.');
+        return;
+      }
+
+      const files = getFolderFiles(folderPath);
+      if (files.length === 0) {
+        alert('Ten folder nie zawiera plików do spakowania.');
+        return;
+      }
+
+      const btn = event ? event.currentTarget : null;
+      if (btn) btn.classList.add('loading');
+
+      showToast(`Pakowanie ${files.length} plików dla "${folderName}"...`, '⏳', 0);
+
+      try {
+        const zip = new JSZip();
+        const folderZip = zip.folder(folderName);
+
+        for (const filePath of files) {
+          const subPath = filePath.startsWith(folderPath + '/') ? filePath.substring(folderPath.length + 1) : filePath;
+          
+          try {
+            const response = await fetch(encodeURI(filePath));
+            if (!response.ok) throw new Error(`Błąd pobierania ${filePath}`);
+            const blob = await response.blob();
+            folderZip.file(subPath, blob);
+          } catch (fetchErr) {
+            console.warn('Błąd pobierania pliku do ZIP:', filePath, fetchErr);
+          }
+        }
+
+        showToast(`Generowanie pliku ${folderName}.zip...`, '⚙️', 0);
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+
+        const downloadUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = `${folderName}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(downloadUrl);
+
+        showToast(`Pobrano ${folderName}.zip!`, '✅', 3000);
+      } catch (err) {
+        console.error('Błąd tworzenia ZIP:', err);
+        showToast('Nie udało się utworzyć ZIP.', '❌', 3000);
+      } finally {
+        if (btn) btn.classList.remove('loading');
+      }
+    }
+
+    function renderTree(nodes, level = 0) {
+      let html = '';
+      for (const node of nodes) {
+        const indentStyle = `style="padding-left: ${level * 20 + 8}px;"`;
+        
+        if (node.type === 'dir') {
+          const isExpanded = expandedFolders.has(node.path);
+          const safePath = node.path.replace(/'/g, "\\'");
+          const safeName = node.name.replace(/'/g, "\\'");
+          
+          html += `
+            <div class="tree-node">
+              <div class="tree-row is-dir" ${indentStyle} onclick="toggleFolder('${safePath}')">
+                <span class="folder-toggle ${isExpanded ? 'expanded' : ''}">▶</span>
+                <span class="node-icon">${isExpanded ? '📂' : '📁'}</span>
+                <span class="node-name">${escapeHtml(node.name)}</span>
+                <div class="node-meta">
+                  <div class="action-group">
+                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Pobierz ten folder/projekt jako ZIP">
+                      📦 ZIP
+                    </button>
+                    ${node.mainHtml ? `<a href="${encodeURI(node.mainHtml)}" class="launch-btn" onclick="event.stopPropagation()">▶ Otwórz</a>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="tree-children ${isExpanded ? 'open' : ''}" style="--level: ${level + 1}">
+                ${node.children ? renderTree(node.children, level + 1) : ''}
+              </div>
+            </div>
+          `;
+        } else {
+          const isHtml = node.isHtml;
+          const fileIcon = getFileIcon(node.ext, isHtml);
+          const linkUrl = encodeURI(node.path);
+
+          html += `
+            <div class="tree-node">
+              <a href="${linkUrl}" class="tree-row is-file ${isHtml ? 'is-html-file' : ''}" ${indentStyle}>
+                <span style="width: 18px; display:inline-block;"></span>
+                <span class="node-icon">${fileIcon}</span>
+                <span class="node-name">${escapeHtml(node.name)}</span>
+                <div class="node-meta">
+                  <span>${formatSize(node.size)}</span>
+                  ${isHtml ? `<span class="launch-btn">🚀 Uruchom</span>` : ''}
+                </div>
+              </a>
+            </div>
+          `;
+        }
+      }
+      return html;
+    }
+
+    function updateView() {
+      const container = document.getElementById('content-container');
+      container.innerHTML = `<div class="tree-container">${renderTree(TREE_DATA)}</div>`;
+    }
+
+    window.toggleFolder = function(folderPath) {
+      if (expandedFolders.has(folderPath)) {
+        expandedFolders.delete(folderPath);
+      } else {
+        expandedFolders.add(folderPath);
+      }
+      updateView();
+    };
+
+    function expandAll() {
+      function walk(items) {
+        for (const item of items) {
+          if (item.type === 'dir') {
+            expandedFolders.add(item.path);
+            if (item.children) walk(item.children);
+          }
+        }
+      }
+      walk(TREE_DATA);
+      updateView();
+    }
+
+    function collapseAll() {
+      expandedFolders.clear();
+      updateView();
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    document.getElementById('expand-all-btn').addEventListener('click', expandAll);
+    document.getElementById('collapse-all-btn').addEventListener('click', collapseAll);
+
+    for (const item of TREE_DATA) {
+      if (item.type === 'dir') {
+        expandedFolders.add(item.path);
+      }
+    }
+
+    updateView();
+  </script>
+</body>
+</html>

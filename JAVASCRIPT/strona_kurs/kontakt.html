@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Kontakt – wypełnij ankietę dotyczącą kursu GIMP 2." />
+    <title>GIMP 2 – Kontakt</title>
+    <link rel="stylesheet" href="style.css?v=2" type="text/css" />
+    <link rel="stylesheet" href="css/fontello.css" type="text/css" />
+    <link rel="shortcut icon" href="assets/img/re.ico" type="image/x-icon" />
+</head>
+
+<body>
+
+    <div id="form-wrapper">
+
+        <div id="form-banner">
+            UŻYTKOWNIKU! PROSZĘ CIĘ O WYPEŁNIENIE ANKIETY
+        </div>
+
+        <div id="form-box">
+            <form action="mailto:kontakt@example.com" method="post" enctype="text/plain">
+
+                <p><b>Czy podoba Ci się strona, na której znajdowałeś się przed chwilą?</b></p>
+                <div class="radio-group">
+                    <label for="radio-yes" class="form-label-inline">
+                        <input required type="radio" name="answer1" value="TAK" id="radio-yes" /> TAK
+                    </label>
+                    <label for="radio-no" class="form-label-inline">
+                        <input required type="radio" name="answer1" value="NIE" id="radio-no" /> NIE
+                    </label>
+                </div>
+
+                <p><b>Co zmieniłbyś/abyś w tej stronie?</b></p>
+                <div class="checkbox-group">
+                    <label for="check-banner" class="form-label-inline">
+                        <input type="checkbox" name="answer2" value="baner" id="check-banner" /> Baner
+                    </label>
+                    <label for="check-bg" class="form-label-inline">
+                        <input type="checkbox" name="answer3" value="tlo" id="check-bg" /> Tło
+                    </label>
+                    <label for="check-content" class="form-label-inline">
+                        <input type="checkbox" name="answer4" value="tresc" id="check-content" /> Treść
+                    </label>
+                    <label for="check-font" class="form-label-inline">
+                        <input type="checkbox" name="answer5" value="czcionka" id="check-font" /> Czcionka
+                    </label>
+                    <label for="check-layout" class="form-label-inline">
+                        <input type="checkbox" name="answer6" value="budowa" id="check-layout" /> Budowa strony
+                    </label>
+                </div>
+
+                <p><b>Chciałbyś się z nami czymś podzielić? Masz pytanie? Napisz!</b></p>
+                <p>
+                    <textarea rows="10" name="message" id="message-area"
+                        placeholder="Wpisz swoją wiadomość tutaj..."></textarea>
+                </p>
+
+                <div class="form-buttons">
+                    <input type="submit" value="Wyślij" />
+                    <input type="reset" value="Wyczyść" />
+                </div>
+
+            </form>
+
+            <div class="back-btn-container">
+                <a href="index.html" class="btn-back">
+                    ← Powrót na stronę główną
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

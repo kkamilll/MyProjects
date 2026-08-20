@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proste Zadania JavaScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0a0d14;
+      --bg-card: #101522;
+      --border-subtle: #1e263c;
+      --accent-cyan: #00e5ff;
+      --text-main: #e2e8f0;
+      --text-muted: #8492a6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    h1 {
+      font-family: 'Fira Code', monospace;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    p.desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .tasks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .task-card {
+      background: #161c2e;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .task-card:hover {
+      border-color: var(--accent-cyan);
+      background: #1c243b;
+      transform: translateX(4px);
+    }
+    .task-title {
+      font-family: 'Fira Code', monospace;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .task-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .btn-run {
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      color: var(--accent-cyan);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ Proste Zadania JS</h1>
+    <p class="desc">Wybierz zadanie, aby je uruchomić w przeglądarce:</p>
+    <div class="tasks-list">
+      <a href="1.html" class="task-card">
+        <div>
+          <div class="task-title">Zadanie 1</div>
+          <div class="task-desc">Sprawdzenie czy liczba > 100 i podzielna przez 3</div>
+        </div>
+        <span class="btn-run">▶ Uruchom 1.html</span>
+      </a>
+      <a href="2.html" class="task-card">
+        <div>
+          <div class="task-title">Zadanie 2</div>
+          <div class="task-desc">Sortowanie 5 liczb w kolejności malejącej</div>
+        </div>
+        <span class="btn-run">▶ Uruchom 2.html</span>
+      </a>
+      <a href="3.html" class="task-card">
+        <div>
+          <div class="task-title">Zadanie 3</div>
+          <div class="task-desc">Kwalifikacja wzrostu (niski, średni, wysoki)</div>
+        </div>
+        <span class="btn-run">▶ Uruchom 3.html</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

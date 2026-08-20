@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pl-PL">
+  <head>
+    <title>Formularze</title>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <font size="5" color="red">
+      <p align="center">
+        <u> <b> TEST WPROWADZANIA DANYCH DO FORMULARZA I PRZESYŁANIA </b> </u>
+      </p></font
+    >
+    <br />
+
+    <font size="4" color="blue">
+      <form>
+        Twoje Imię
+        <input type="text" id="imie" name="IMIE" size="20" />
+        Twoje Nazwisko
+        <input type="text" id="nazwisko" name="NAZW" size="50" />
+        <br />
+        Hasło do strony (max 8 znaków)
+        <input type="password" name="haslo" maxlength="8" />
+        <hr />
+        <br />
+        <br />
+        <fieldset style="width: 25%; height: 45">
+          <legend>Płeć</legend>
+          Kobieta
+          <input type="radio" id="plec_k" name="plec" value="Kobieta" checked />
+          Mężczyzna<input type="radio" id="plec_m" name="plec" value="Mezczyzna" />
+        </fieldset>
+
+        <br />
+        <br />
+        Twój e-mail
+        <input type="text" id="mail" name="mail" size="70" />
+        Zawód:
+        <select name="ZAWOD" id="zawod">
+          <option>Bezrobotny</option>
+          <option selected="">Uczeń</option>
+          <option>Nauczyciel</option>
+          <option>Biznesmen</option>
+          <option>Urzędnik</option>
+          <option>Zawód wolny</option>
+        </select>
+        <br />
+        <br />
+        Znajomość języków obcych:
+        <br />
+        <input
+          type="checkbox"
+          name="jezyk"
+          id="jezyk"
+          value="angielski"
+          checked=""
+        />
+        angielski
+        <input type="checkbox" name="jezyk" id="jezyk_niem" value="niemiecki" />
+        niemiecki
+        <input type="checkbox" name="jezyk" id="jezyk_fran" value="francuski" />
+        francuski
+        <input type="checkbox" name="jezyk" id="jezyk_wlo" value="wloski" />
+        wloski
+        <input type="checkbox" name="jezyk" id="jezyk_chin" value="chinski" />
+        chinski
+        <br />
+        <br />
+        Dodaj swoją opinię
+        <br />
+        <center>
+          <textarea name="komentarz1" id="kom1"> </textarea>
+        </center>
+        <br />
+        <br />
+        Dodaj swoją opinię
+        <br />
+        <center>
+          <textarea name="komentarz2" id="kom2" rows="8" cols="50"> </textarea>
+        </center>
+        <p align="center">
+          <input type="submit" value="Wyślij do nas informacje" />
+          <input type="reset" value="usuń wszystkie informacje" />
+        </p>
+      </form>
+    </font>
+  </body>
+</html>

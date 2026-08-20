@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pl-PL">
+<head>
+    <meta charset="UTF-8">
+    <title>Formularz w tabelach – Tutorial z wyjaśnieniami</title>
+    <style>
+        /* Ogólne style strony */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+        }
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Tabele */
+        table {
+            border-collapse: collapse; /* Usuwa podwójne linie między komórkami */
+            width: 60%; /* Szerokość tabeli */
+            margin: 20px auto; /* Wyśrodkowanie tabeli */
+            background-color: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* Lekki cień */
+        }
+
+        td {
+            padding: 10px; /* Odstęp w komórkach */
+            border: 1px solid #ccc; /* Ramka wokół komórki */
+            vertical-align: top; /* Wyrównanie tekstu do góry */
+        }
+
+        /* Pola formularza */
+        input[type="text"], input[type="password"], select {
+            width: 100%; /* Pola wypełniają całą komórkę */
+            padding: 5px;
+            box-sizing: border-box; /* Uwzględnia padding w szerokości */
+        }
+
+        /* Przycisk wysyłania */
+        input[type="submit"], input[type="image"] {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px; /* Zaokrąglone rogi */
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3; /* Efekt po najechaniu */
+        }
+
+        p {
+            text-align: center;
+            margin: 10px 0 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Formularz w tabelach – Tutorial z wyjaśnieniami</h2>
+
+<form>
+
+<!-- KROK 1: Imię -->
+<table>
+    <tr>
+        <td>Podaj imię:</td>
+        <td><input type="text" name="imie"></td>
+    </tr>
+    <tr>
+        <td>Podaj imię (max 6 znaków):</td>
+        <td><input type="text" name="imie" maxlength="6"></td>
+    </tr>
+    <tr>
+        <td>Twoje imię (domyślna wartość):</td>
+        <td><input type="text" name="imie" value="Mario"></td>
+    </tr>
+</table>
+<p>Wyjaśnienie: używamy <code>input type="text"</code> do wpisania tekstu. <code>maxlength</code> ogranicza liczbę znaków, <code>value</code> ustawia domyślną wartość.</p>
+
+<!-- KROK 2: Hasło -->
+<table>
+    <tr>
+        <td>Hasło:</td>
+        <td><input type="password" name="haslo" value="tajnehaslo"></td>
+    </tr>
+</table>
+<p>Wyjaśnienie: <code>input type="password"</code> ukrywa znaki wpisywane w polu.</p>
+
+<!-- KROK 3: Płeć (radio buttons) -->
+<table>
+    <tr>
+        <td>Płeć:</td>
+        <td>
+            <input type="radio" name="plec" value="Mezczyzna"> Mężczyzna<br>
+            <input type="radio" name="plec" value="Kobieta"> Kobieta
+        </td>
+    </tr>
+</table>
+<p>Wyjaśnienie: Radio buttons pozwalają wybrać tylko jedną opcję z grupy. Ważne, aby wszystkie miały tę samą nazwę <code>name="plec"</code>.</p>
+
+<!-- KROK 4: Wiek -->
+<table>
+    <tr>
+        <td>Ile masz lat?</td>
+        <td>
+            <input type="radio" name="wiek" value="&lt;15"> &lt;15<br>
+            <input type="radio" name="wiek" value="15-19"> 15-19<br>
+            <input type="radio" name="wiek" value="20-29"> 20-29<br>
+            <input type="radio" name="wiek" value="30-39"> 30-39<br>
+            <input type="radio" name="wiek" value="40-60"> 40-60<br>
+            <input type="radio" name="wiek" value="&gt;60"> &gt;60
+        </td>
+    </tr>
+</table>
+<p>Wyjaśnienie: Podobnie jak wcześniej, wszystkie radio buttons w jednej grupie mają tę samą nazwę <code>name="wiek"</code>.</p>
+
+<!-- KROK 5: Rodzaj muzyki (checkboxy) -->
+<table>
+    <tr>
+        <td>Jaką muzykę lubisz?</td>
+        <td>
+            <input type="checkbox" name="muzyka" value="POP"> POP<br>
+            <input type="checkbox" name="muzyka" value="RAP"> RAP<br>
+            <input type="checkbox" name="muzyka" value="Muzyka klubowa"> Muzyka klubowa<br>
+            <input type="checkbox" name="muzyka" value="Techno"> Techno<br>
+            <input type="checkbox" name="muzyka" value="Country"> Country<br>
+            <input type="checkbox" name="muzyka" value="Klasyczna"> Klasyczna<br>
+            Inna: <input type="text" name="inna">
+        </td>
+    </tr>
+</table>
+<p>Wyjaśnienie: Checkboxy pozwalają wybrać wiele opcji. Dodatkowe pole <code>input type="text"</code> umożliwia wpisanie własnej odpowiedzi.</p>
+
+<!-- KROK 6: Wybór przeglądarki -->
+<table>
+    <tr>
+        <td>Jakiej przeglądarki używasz?</td>
+        <td>
+            <select name="przegladarka">
+                <option>Google Chrome</option>
+                <option>Opera</option>
+                <option>Internet Explorer</option>
+                <option>Mozilla</option>
+            </select>
+        </td>
+    </tr>
+</table>
+<p>Wyjaśnienie: Lista rozwijana (<code>select</code>) pozwala wybrać jedną opcję.</p>
+
+<!-- KROK 7: Lista rozwijana z widocznymi opcjami -->
+<table>
+    <tr>
+        <td>Język:</td>
+        <td>
+            <select name="jezyk" size="3">
+                <option>Polski</option>
+                <option>Angielski</option>
+                <option>Niemiecki</option>
+            </select>
+        </td>
+    </tr>
+</table>
+<p>Wyjaśnienie: Atrybut <code>size="3"</code> pokazuje trzy opcje naraz (listbox).</p>
+
+<!-- KROK 8: Przycisk Wyślij -->
+<table>
+    <tr>
+        <td colspan="2" style="text-align:center;">
+            <input type="submit" value="Wyślij">
+        </td>
+    </tr>
+</table>
+<p>Wyjaśnienie: <code>input type="submit"</code> wysyła dane formularza.</p>
+
+</form>
+
+</body>
+</html>
