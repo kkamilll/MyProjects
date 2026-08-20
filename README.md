@@ -1,70 +1,102 @@
-# 🚀 Web Development Projects
+# 🚀 Web Development Projects Workspace
 
-Kolekcja projektów, ćwiczeń i aplikacji webowych z zakresu **HTML5**, **CSS3** oraz **JavaScript (ES6+)**.
+A comprehensive collection of frontend web development projects, interactive exercises, and web applications built with **HTML5**, **CSS3**, and **Modern JavaScript (ES6+)**.
 
 ---
 
-## 📂 Struktura Repozytorium
+## 📂 Repository Structure
 
-Repozytorium jest podzielone na dwa niezależne moduły:
+The repository is organized into two independent, fully featured project modules:
 
 ```text
 MyProjects/
-├── index.html                  # 🌐 Główny Hub / Landing page (GitHub Pages)
+├── index.html                  # 🌐 Main Hub & Landing Page (Optimized for GitHub Pages)
+├── package.json                # Root package metadata & development scripts
 │
-├── HTML with CSS/              # 🎨 Projekty i ćwiczenia HTML & CSS
-│   ├── index.html              # Dedykowany portal podglądu projektów HTML/CSS
-│   ├── 3_proste_zadania/       # Podstawowe zadania strukturalne
-│   ├── formularze/             # Formularze i elementy interaktywne
-│   ├── plany_lekcji/           # Tabele i plany lekcji
-│   ├── strona_samouczek/       # Samouczek HTML/CSS
-│   ├── strona_skra/            # Strona tematyczna (Klub Skra)
-│   ├── strona_tutorial/        # Przewodnik krok po kroku
-│   ├── strony_siatkowka/       # Układy stron o siatkówce
-│   ├── uklady/                 # Układy CSS (Flexbox, float)
-│   ├── uklady_marquee/         # Animacje i przewijanie
-│   └── uklady_obrazek/         # Kompozycje z grafiką i tekstem
+├── HTML with CSS/              # 🎨 HTML & CSS Projects & Layouts
+│   ├── index.html              # Dedicated Directory Tree Explorer for HTML/CSS
+│   ├── 3_proste_zadania/       # Form data inputs & radio styling
+│   ├── formularze/             # Comprehensive HTML5 forms & custom controls
+│   ├── plany_lekcji/           # Timetables built with HTML tables & CSS Grid
+│   ├── strona_samouczek/       # Interactive HTML tag reference & tutorials
+│   ├── strona_skra/            # Volleyball club theme websites (v1 & v2)
+│   ├── strona_tutorial/        # Step-by-step layout & graphic integration
+│   ├── strony_siatkowka/       # Match and tournament standings layouts
+│   ├── uklady/                 # CSS layouts (Flexbox, float, tables vs divs)
+│   ├── uklady_marquee/         # Marquee animations & text scrolling
+│   └── uklady_obrazek/         # Image alignment & card containers
 │
-└── JAVASCRIPT/                 # ⚡ Projekty i aplikacje JavaScript
-    ├── index.html              # Dedykowany portal podglądu projektów JS
-    ├── kalkulator/             # Aplikacja kalkulatora z obsługą klawiatury
-    ├── proste_zadania/         # Zadania algorytmiczne i logika
-    ├── strona_kurs/            # Modułowa strona kursu z multimediami
-    └── strona_test/            # Interaktywne testy i skrypty DOM
+└── JAVASCRIPT/                 # ⚡ JavaScript Applications & Algorithms
+    ├── index.html              # Dedicated Directory Tree Explorer & Live Previews
+    ├── kalkulator/             # Modern OOP Calculator with operation history
+    ├── proste_zadania/         # Algorithmic tasks & DOM manipulation exercises
+    ├── strona_kurs/            # Multi-page multimedia web portal
+    └── strona_test/            # Interactive sandboxes & utility scripts
 ```
 
 ---
 
 ## 🎨 1. HTML & CSS Module
 
-Moduł poświęcony semantyce HTML5, nowoczesnemu stylowaniu CSS3, technikom layoutu (**CSS Grid**, **Flexbox**) oraz responsywności.
+Dedicated to HTML5 semantics, modern CSS3 styling, layout systems (**CSS Grid**, **Flexbox**), and responsive web design.
 
-- **Dedykowany Portal:** Otwórz `HTML with CSS/index.html`, aby przeglądać i testować wszystkie zadania w wygodnym, interaktywnym interfejsie.
-- **Kluczowe zagadnienia:**
-  - Semantyka HTML5 (`<header>`, `<nav>`, `<main>`, `<article>`, `<footer>`)
-  - Formularze z walidacją
-  - Stylizacja tabel i układów flex/grid
-  - Pozycjonowanie i responsywność
+- **Standalone Explorer:** Open `HTML with CSS/index.html` to browse, launch, and test every exercise in an interactive interface.
+- **Key Topics:**
+  - Semantic HTML5 structure (`<header>`, `<nav>`, `<main>`, `<article>`, `<footer>`)
+  - Form validation and accessible UI controls
+  - Advanced table styling and fluid grid layouts
+  - Responsive positioning and modern CSS variables
 
 ---
 
 ## ⚡ 2. JavaScript Module
 
-Moduł zawierający zadania algorytmiczne, manipulację drzewem DOM, obsługę zdarzeń oraz pełne aplikacje w czystym JavaScript (Vanilla JS).
+Focuses on algorithmic challenges, DOM manipulation, event handling, and standalone apps built with Vanilla JavaScript (ES6+).
 
-- **Dedykowany Portal:** Otwórz `JAVASCRIPT/index.html`, aby uruchamiać skrypty i podglądać kod w czasie rzeczywistym.
-- **Główne projekty:**
-  - **Kalkulator:** Zaawansowany kalkulator z obsługą historii działań, operacjami matematycznymi i klawiaturą numeryczną.
-  - **Zadania algorytmiczne:** Praktyczne ćwiczenia z pętli, warunków, tablic i funkcji.
-  - **Strona kursowa & testowa:** Dynamiczne renderowanie treści i obsługa interfejsu.
+- **Standalone Explorer:** Open `JAVASCRIPT/index.html` to run scripts and preview live applications in real time.
+- **Featured Projects:**
+  - **Modern Calculator Pro:** Object-oriented calculator with complete keyboard support, dynamic scaling, and operation logs.
+  - **DOM & Algorithm Challenges:** Targeted exercises on loops, conditions, arrays, and event bubbling.
+  - **Multimedia Course Portal:** Dynamic content rendering, animations, and interactive forms.
 
 ---
 
-## 🌐 Uruchomienie lokalne
+## 🚀 Quick Start & Running Locally
 
-1. Sklonuj repozytorium:
-   ```bash
-   git clone https://github.com/<twoj-username>/<nazwa-repozytorium>.git
-   cd <nazwa-repozytorium>
-   ```
-2. Otwórz `index.html` w przeglądarce (lub użyj rozszerzenia Live Server w VS Code).
+### Option A: Using NPM Scripts (Recommended)
+
+Run the local static development server:
+
+```bash
+# Start local live server:
+npm run dev
+# or
+npm start
+```
+
+### Option B: Open Directly in Browser
+
+Double-click `index.html` or launch it from the command line:
+
+```powershell
+# Windows PowerShell:
+start index.html
+```
+
+---
+
+## 📜 Available NPM Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` / `npm start` | Launches a fast local static server on the root directory |
+| `npm run scan` | Scans all directories and updates project metadata & tree indexes |
+| `npm run scan:html` | Re-indexes the HTML & CSS project tree |
+| `npm run scan:js` | Re-indexes the JavaScript project tree |
+| `npm run build` | Builds and syncs project trees |
+
+---
+
+## 📄 License
+
+Distributed under the ISC License. Created by [Kamil](https://github.com/kkamilll).

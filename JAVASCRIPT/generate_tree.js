@@ -127,11 +127,11 @@ const treeData = scannedTree.children;
 fs.writeFileSync(path.join(root, 'tree_data.json'), JSON.stringify(treeData, null, 2), 'utf-8');
 
 const htmlContent = `<!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PROJEKTY JAVASCRIPT</title>
+  <title>JavaScript Projects Explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -582,20 +582,20 @@ const htmlContent = `<!DOCTYPE html>
       <div class="header-banner">
         <div class="logo-group">
           <div class="status-dot"></div>
-          <div class="header-title">PROJEKTY JAVASCRIPT</div>
+          <div class="header-title">JAVASCRIPT PROJECTS</div>
         </div>
 
         <div class="toolbar">
           <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input type="text" id="filter-input" placeholder="Szukaj..." autocomplete="off">
+            <input type="text" id="filter-input" placeholder="Search files..." autocomplete="off">
           </div>
           <div class="btn-group">
-            <button class="tool-btn" id="expand-all-btn" title="Rozwiń wszystkie foldery">
-              <span class="icon-sym">+</span> Rozwiń
+            <button class="tool-btn" id="expand-all-btn" title="Expand all folders">
+              <span class="icon-sym">+</span> Expand
             </button>
-            <button class="tool-btn" id="collapse-all-btn" title="Zwiń wszystkie foldery">
-              <span class="icon-sym">−</span> Zwiń
+            <button class="tool-btn" id="collapse-all-btn" title="Collapse all folders">
+              <span class="icon-sym">−</span> Collapse
             </button>
           </div>
         </div>
@@ -609,7 +609,7 @@ const htmlContent = `<!DOCTYPE html>
 
   <div id="zip-toast">
     <span id="zip-toast-icon">📦</span>
-    <span id="zip-toast-text">Pobieranie archiwum ZIP...</span>
+    <span id="zip-toast-text">Preparing ZIP archive...</span>
   </div>
 
   <script>
@@ -718,13 +718,13 @@ const htmlContent = `<!DOCTYPE html>
             folderZip.file(subPath, blob);
             addedCount++;
           } catch (fetchErr) {
-            console.warn('Uwaga przy pobieraniu pliku:', filePath, fetchErr);
+            console.warn('Warning fetching file:', filePath, fetchErr);
             folderZip.file(subPath, \`/* \${subPath} */\`);
             addedCount++;
           }
         }
 
-        showToast(\`Generowanie pliku \${folderName}.zip...\`, '⚙️', 0);
+        showToast(\`Generating \${folderName}.zip...\`, '⚙️', 0);
         const zipBlob = await zip.generateAsync({ type: 'blob' });
 
         const downloadUrl = URL.createObjectURL(zipBlob);
@@ -737,10 +737,10 @@ const htmlContent = `<!DOCTYPE html>
         
         setTimeout(() => URL.revokeObjectURL(downloadUrl), 15000);
 
-        showToast(\`Pobrano \${folderName}.zip (\${addedCount} plików)!\`, '✅', 3500);
+        showToast(\`Downloaded \${folderName}.zip (\${addedCount} files)!\`, '✅', 3500);
       } catch (err) {
-        console.error('Błąd tworzenia ZIP:', err);
-        showToast('Nie udało się utworzyć ZIP.', '❌', 3000);
+        console.error('Error creating ZIP:', err);
+        showToast('Failed to create ZIP archive.', '❌', 3000);
       } finally {
         if (btn) btn.classList.remove('loading');
       }
@@ -792,10 +792,10 @@ const htmlContent = `<!DOCTYPE html>
                 <span class="node-name">\${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <div class="action-group">
-                    <button class="zip-btn" onclick="downloadProjectZip('\${safePath}', '\${safeName}', event)" title="Pobierz jako ZIP">
+                    <button class="zip-btn" onclick="downloadProjectZip('\${safePath}', '\${safeName}', event)" title="Download as ZIP">
                       📦 ZIP
                     </button>
-                    \${node.mainHtml ? \`<a href="\${encodeURI(node.mainHtml)}" class="launch-btn" onclick="event.stopPropagation()">▶ Otwórz</a>\` : ''}
+                    \${node.mainHtml ? \`<a href="\${encodeURI(node.mainHtml)}" class="launch-btn" onclick="event.stopPropagation()">▶ Open</a>\` : ''}
                   </div>
                 </div>
               </div>
@@ -820,7 +820,7 @@ const htmlContent = `<!DOCTYPE html>
                 <span class="node-name">\${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <span class="file-size">\${formatSize(node.size)}</span>
-                  \${isHtml ? \`<span class="launch-btn">🚀 Uruchom</span>\` : ''}
+                  \${isHtml ? \`<span class="launch-btn">🚀 Launch</span>\` : ''}
                 </div>
               </a>
             </div>
@@ -835,7 +835,7 @@ const htmlContent = `<!DOCTYPE html>
       const filtered = filterTreeNodes(TREE_DATA, currentFilter);
       
       if (filtered.length === 0) {
-        container.innerHTML = \`<div class="empty-search">🔍 Nie znaleziono plików ani folderów pasujących do "\${escapeHtml(currentFilter)}"</div>\`;
+        container.innerHTML = \`<div class="empty-search">🔍 No files or folders match "\${escapeHtml(currentFilter)}"</div>\`;
       } else {
         container.innerHTML = \`<div class="tree-container">\${renderTree(filtered)}</div>\`;
       }

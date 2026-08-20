@@ -1,0 +1,24 @@
+{
+  "name": "frontend-web-projects",
+  "version": "1.0.0",
+  "description": "Unified workspace for HTML5, CSS3, and JavaScript projects with interactive dashboards and live previews",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y serve .",
+    "start": "npx -y serve .",
+    "scan:html": "node \"HTML with CSS/generate_portal.js\"",
+    "scan:js": "node JAVASCRIPT/generate_tree.js",
+    "scan": "npm run scan:html && npm run scan:js",
+    "build": "npm run scan"
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "javascript",
+    "frontend",
+    "portfolio",
+    "web-development"
+  ],
+  "author": "Kamil",
+  "license": "ISC"
+}

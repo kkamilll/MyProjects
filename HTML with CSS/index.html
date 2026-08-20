@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projekty HTML & CSS</title>
+  <title>HTML & CSS Projects Explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -364,13 +364,13 @@
       <div class="header-banner">
         <div class="logo-group">
           <div class="status-dot"></div>
-          <div class="header-title">PROJEKTY HTML & CSS</div>
+          <div class="header-title">HTML & CSS PROJECTS</div>
         </div>
 
         <div class="toolbar">
           <div class="btn-group">
-            <button class="tool-btn" id="expand-all-btn" title="Rozwiń wszystkie foldery">➕ Rozwiń</button>
-            <button class="tool-btn" id="collapse-all-btn" title="Zwiń wszystkie foldery">➖ Zwiń</button>
+            <button class="tool-btn" id="expand-all-btn" title="Expand all folders">➕ Expand</button>
+            <button class="tool-btn" id="collapse-all-btn" title="Collapse all folders">➖ Collapse</button>
           </div>
         </div>
       </div>
@@ -383,7 +383,7 @@
 
   <div id="zip-toast">
     <span id="zip-toast-icon">📦</span>
-    <span id="zip-toast-text">Pobieranie archiwum ZIP...</span>
+    <span id="zip-toast-text">Preparing ZIP archive...</span>
   </div>
 
   <script>
@@ -2479,20 +2479,20 @@
       }
 
       if (typeof JSZip === 'undefined') {
-        alert('Biblioteka JSZip nie została jeszcze załadowana.');
+        showToast('JSZip library is not loaded yet.', '⚠️', 3000);
         return;
       }
 
       const files = getFolderFiles(folderPath);
       if (files.length === 0) {
-        alert('Ten folder nie zawiera plików do spakowania.');
+        showToast('No files to package in this folder.', '⚠️', 3000);
         return;
       }
 
       const btn = event ? event.currentTarget : null;
       if (btn) btn.classList.add('loading');
 
-      showToast(`Pakowanie ${files.length} plików dla "${folderName}"...`, '⏳', 0);
+      showToast(`Packaging ${files.length} files for "${folderName}"...`, '⏳', 0);
 
       try {
         const zip = new JSZip();
@@ -2503,15 +2503,15 @@
           
           try {
             const response = await fetch(encodeURI(filePath));
-            if (!response.ok) throw new Error(`Błąd pobierania ${filePath}`);
+            if (!response.ok) throw new Error(`Failed to fetch ${filePath}`);
             const blob = await response.blob();
             folderZip.file(subPath, blob);
           } catch (fetchErr) {
-            console.warn('Błąd pobierania pliku do ZIP:', filePath, fetchErr);
+            console.warn('Warning fetching file for ZIP:', filePath, fetchErr);
           }
         }
 
-        showToast(`Generowanie pliku ${folderName}.zip...`, '⚙️', 0);
+        showToast(`Generating ${folderName}.zip...`, '⚙️', 0);
         const zipBlob = await zip.generateAsync({ type: 'blob' });
 
         const downloadUrl = URL.createObjectURL(zipBlob);
@@ -2521,12 +2521,12 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(downloadUrl);
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 15000);
 
-        showToast(`Pobrano ${folderName}.zip!`, '✅', 3000);
+        showToast(`Downloaded ${folderName}.zip!`, '✅', 3000);
       } catch (err) {
-        console.error('Błąd tworzenia ZIP:', err);
-        showToast('Nie udało się utworzyć ZIP.', '❌', 3000);
+        console.error('Error creating ZIP:', err);
+        showToast('Failed to create ZIP archive.', '❌', 3000);
       } finally {
         if (btn) btn.classList.remove('loading');
       }
@@ -2550,10 +2550,10 @@
                 <span class="node-name">${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <div class="action-group">
-                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Pobierz ten folder/projekt jako ZIP">
+                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Download this folder/project as ZIP">
                       📦 ZIP
                     </button>
-                    ${node.mainHtml ? `<a href="${encodeURI(node.mainHtml)}" class="launch-btn" onclick="event.stopPropagation()">▶ Otwórz</a>` : ''}
+                    ${node.mainHtml ? `<a href="${encodeURI(node.mainHtml)}" class="launch-btn" onclick="event.stopPropagation()">▶ Open</a>` : ''}
                   </div>
                 </div>
               </div>
@@ -2575,7 +2575,7 @@
                 <span class="node-name">${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <span>${formatSize(node.size)}</span>
-                  ${isHtml ? `<span class="launch-btn">🚀 Uruchom</span>` : ''}
+                  ${isHtml ? `<span class="launch-btn">🚀 Launch</span>` : ''}
                 </div>
               </a>
             </div>
