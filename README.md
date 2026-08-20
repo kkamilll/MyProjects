@@ -1,6 +1,6 @@
 # 🚀 Web Development Projects Workspace
 
-A comprehensive collection of frontend web development projects, interactive exercises, and web applications built with **HTML5**, **CSS3**, and **Modern JavaScript (ES6+)**.
+Collection of HTML5, CSS3, and JavaScript projects with interactive live previews and modern UI layouts.
 
 ---
 

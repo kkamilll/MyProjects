@@ -1,7 +1,7 @@
 {
   "name": "frontend-web-projects",
   "version": "1.0.0",
-  "description": "Unified workspace for HTML5, CSS3, and JavaScript projects with interactive dashboards and live previews",
+  "description": "Collection of HTML5, CSS3, and JavaScript projects with interactive live previews and modern UI layouts.",
   "main": "index.html",
   "scripts": {
     "dev": "npx -y serve .",
