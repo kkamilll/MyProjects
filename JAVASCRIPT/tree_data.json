@@ -11,19 +11,19 @@
         "name": "index.html",
         "type": "file",
         "path": "kalkulator/index.html",
-        "size": 1481,
+        "size": 4533,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-02-16T17:40:22.717Z"
+        "mtime": "2026-08-22T11:23:45.040Z"
       },
       {
         "name": "README.md",
         "type": "file",
         "path": "kalkulator/README.md",
-        "size": 1987,
+        "size": 1939,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-06-29T20:35:07.773Z"
+        "mtime": "2026-08-22T10:59:59.440Z"
       },
       {
         "name": "script.js",
@@ -57,37 +57,37 @@
         "name": "1.html",
         "type": "file",
         "path": "proste_zadania/1.html",
-        "size": 3005,
+        "size": 3545,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T11:24:43.944Z"
+        "mtime": "2026-08-22T11:23:00.891Z"
       },
       {
         "name": "2.html",
         "type": "file",
         "path": "proste_zadania/2.html",
-        "size": 3670,
+        "size": 4172,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T11:24:50.789Z"
+        "mtime": "2026-08-22T11:23:06.970Z"
       },
       {
         "name": "3.html",
         "type": "file",
         "path": "proste_zadania/3.html",
-        "size": 4649,
+        "size": 5070,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T11:24:59.372Z"
+        "mtime": "2026-08-22T11:23:15.811Z"
       },
       {
         "name": "index.html",
         "type": "file",
         "path": "proste_zadania/index.html",
-        "size": 3676,
+        "size": 6116,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T11:16:11.946Z"
+        "mtime": "2026-08-22T11:22:52.441Z"
       },
       {
         "name": "README.md",
@@ -669,64 +669,64 @@
         "name": "druga.html",
         "type": "file",
         "path": "strona_kurs/druga.html",
-        "size": 3089,
+        "size": 14803,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:20.131Z"
+        "mtime": "2026-08-22T11:25:17.217Z"
       },
       {
         "name": "film.html",
         "type": "file",
         "path": "strona_kurs/film.html",
-        "size": 3293,
+        "size": 15007,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:42.009Z"
+        "mtime": "2026-08-22T11:25:17.222Z"
       },
       {
         "name": "fotomontaz.html",
         "type": "file",
         "path": "strona_kurs/fotomontaz.html",
-        "size": 2913,
+        "size": 14627,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:32.363Z"
+        "mtime": "2026-08-22T11:25:17.223Z"
       },
       {
         "name": "fraktale.html",
         "type": "file",
         "path": "strona_kurs/fraktale.html",
-        "size": 2581,
+        "size": 14295,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:28.168Z"
+        "mtime": "2026-08-22T11:25:17.223Z"
       },
       {
         "name": "glowna.html",
         "type": "file",
         "path": "strona_kurs/glowna.html",
-        "size": 4184,
+        "size": 15898,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:11.989Z"
+        "mtime": "2026-08-22T11:25:17.224Z"
       },
       {
         "name": "index.html",
         "type": "file",
         "path": "strona_kurs/index.html",
-        "size": 10322,
+        "size": 33269,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T12:08:34.899Z"
+        "mtime": "2026-08-22T11:25:17.225Z"
       },
       {
         "name": "kontakt.html",
         "type": "file",
         "path": "strona_kurs/kontakt.html",
-        "size": 3304,
+        "size": 26251,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T12:08:13.450Z"
+        "mtime": "2026-08-22T11:25:17.226Z"
       },
       {
         "name": "main.css",
@@ -741,10 +741,10 @@
         "name": "pierwsza.html",
         "type": "file",
         "path": "strona_kurs/pierwsza.html",
-        "size": 4003,
+        "size": 15717,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:16.180Z"
+        "mtime": "2026-08-22T11:25:17.227Z"
       },
       {
         "name": "przygot_mapy1.pdf",
@@ -786,28 +786,28 @@
         "name": "tabela.html",
         "type": "file",
         "path": "strona_kurs/tabela.html",
-        "size": 2237,
+        "size": 13951,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:35.925Z"
+        "mtime": "2026-08-22T11:25:17.227Z"
       },
       {
         "name": "trzecia.html",
         "type": "file",
         "path": "strona_kurs/trzecia.html",
-        "size": 3348,
+        "size": 15062,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:24.375Z"
+        "mtime": "2026-08-22T11:25:17.228Z"
       },
       {
         "name": "zdjecia.html",
         "type": "file",
         "path": "strona_kurs/zdjecia.html",
-        "size": 5597,
+        "size": 10875,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:38:46.963Z"
+        "mtime": "2026-08-22T11:25:17.228Z"
       }
     ]
   },
@@ -823,10 +823,10 @@
         "name": "index.html",
         "type": "file",
         "path": "strona_test/index.html",
-        "size": 17830,
+        "size": 23358,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-01-29T21:02:07.617Z"
+        "mtime": "2026-08-22T11:25:48.387Z"
       },
       {
         "name": "README.md",
@@ -850,20 +850,11 @@
         "name": "style.css",
         "type": "file",
         "path": "strona_test/style.css",
-        "size": 2009,
+        "size": 3882,
         "ext": ".css",
         "isHtml": false,
-        "mtime": "2026-01-29T21:02:20.797Z"
+        "mtime": "2026-08-22T11:25:54.852Z"
       }
     ]
-  },
-  {
-    "name": "README.md",
-    "type": "file",
-    "path": "README.md",
-    "size": 5138,
-    "ext": ".md",
-    "isHtml": false,
-    "mtime": "2026-08-19T12:08:07.743Z"
   }
 ]

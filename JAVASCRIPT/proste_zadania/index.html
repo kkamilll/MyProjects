@@ -9,12 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #0a0d14;
-      --bg-card: #101522;
-      --border-subtle: #1e263c;
+      --bg-base: #06090f;
+      --bg-surface: #0a0e17;
+      --bg-card: #0f1523;
+      --border-subtle: #17263c;
       --accent-cyan: #00e5ff;
-      --text-main: #e2e8f0;
-      --text-muted: #8492a6;
+      --accent-emerald: #00f59b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -28,102 +30,175 @@
       justify-content: center;
       padding: 20px;
     }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 15%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
     .container {
-      max-width: 600px;
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
       width: 100%;
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
     h1 {
       font-family: 'Fira Code', monospace;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       color: #fff;
-      margin-bottom: 8px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+    }
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-family: 'Fira Code', monospace;
+      padding: 4px 10px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .back-link:hover {
+      color: #fff;
+      background: rgba(0, 229, 255, 0.15);
     }
     p.desc {
       color: var(--text-muted);
       font-size: 0.9rem;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .tasks-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
     .task-card {
-      background: #161c2e;
+      background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 16px;
+      border-radius: 10px;
+      padding: 16px 20px;
       transition: all 0.2s ease;
-      text-decoration: none;
+      cursor: pointer;
       color: inherit;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
     .task-card:hover {
       border-color: var(--accent-cyan);
-      background: #1c243b;
+      background: #141c2e;
       transform: translateX(4px);
     }
     .task-title {
       font-family: 'Fira Code', monospace;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       color: #fff;
       margin-bottom: 4px;
     }
     .task-desc {
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
     .btn-run {
       background: rgba(0, 229, 255, 0.12);
-      border: 1px solid rgba(0, 229, 255, 0.4);
+      border: 1px solid rgba(0, 229, 255, 0.45);
       color: var(--accent-cyan);
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 6px;
       font-family: 'Fira Code', monospace;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-run:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>⚡ Proste Zadania JS</h1>
+    <div class="header-row">
+      <h1>⚡ Proste Zadania JS</h1>
+      <a href="../" class="back-link" onclick="goBack(event)">← JavaScript Hub</a>
+    </div>
     <p class="desc">Wybierz zadanie, aby je uruchomić w przeglądarce:</p>
     <div class="tasks-list">
-      <a href="1.html" class="task-card">
+      <div class="task-card" onclick="runTask('1.html')">
         <div>
           <div class="task-title">Zadanie 1</div>
-          <div class="task-desc">Sprawdzenie czy liczba > 100 i podzielna przez 3</div>
+          <div class="task-desc">Sprawdzenie czy liczba &gt; 100 i podzielna przez 3</div>
         </div>
-        <span class="btn-run">▶ Uruchom 1.html</span>
-      </a>
-      <a href="2.html" class="task-card">
+        <button class="btn-run" onclick="runTask('1.html', event)">▶ Uruchom 1.html</button>
+      </div>
+
+      <div class="task-card" onclick="runTask('2.html')">
         <div>
           <div class="task-title">Zadanie 2</div>
           <div class="task-desc">Sortowanie 5 liczb w kolejności malejącej</div>
         </div>
-        <span class="btn-run">▶ Uruchom 2.html</span>
-      </a>
-      <a href="3.html" class="task-card">
+        <button class="btn-run" onclick="runTask('2.html', event)">▶ Uruchom 2.html</button>
+      </div>
+
+      <div class="task-card" onclick="runTask('3.html')">
         <div>
           <div class="task-title">Zadanie 3</div>
           <div class="task-desc">Kwalifikacja wzrostu (niski, średni, wysoki)</div>
         </div>
-        <span class="btn-run">▶ Uruchom 3.html</span>
-      </a>
+        <button class="btn-run" onclick="runTask('3.html', event)">▶ Uruchom 3.html</button>
+      </div>
     </div>
   </div>
+
+  <script>
+    function runTask(file, event) {
+      if (event) {
+        event.stopPropagation();
+      }
+      const pathname = window.location.pathname;
+      if (pathname.endsWith('/proste_zadania') || pathname.endsWith('proste_zadania')) {
+        window.location.href = window.location.pathname + '/' + file;
+      } else if (pathname.endsWith('index.html') || pathname.endsWith('/')) {
+        window.location.href = file;
+      } else {
+        window.location.href = './' + file;
+      }
+    }
+
+    function goBack(event) {
+      event.preventDefault();
+      const pathname = window.location.pathname;
+      if (pathname.includes('/proste_zadania')) {
+        const base = pathname.substring(0, pathname.indexOf('/proste_zadania'));
+        window.location.href = base + '/index.html';
+      } else {
+        window.location.href = '../index.html';
+      }
+    }
+  </script>
 </body>
 </html>

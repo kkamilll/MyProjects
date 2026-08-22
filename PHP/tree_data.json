@@ -1,0 +1,840 @@
+[
+  {
+    "name": "licznik_stron",
+    "type": "dir",
+    "path": "licznik_stron",
+    "phpCount": 3,
+    "htmlCount": 0,
+    "mainFile": "licznik_stron/index.php",
+    "totalFiles": 12,
+    "children": [
+      {
+        "name": "bazy_danych",
+        "type": "dir",
+        "path": "licznik_stron/bazy_danych",
+        "phpCount": 0,
+        "htmlCount": 0,
+        "mainFile": null,
+        "totalFiles": 4,
+        "children": [
+          {
+            "name": "init-db.sql",
+            "type": "file",
+            "path": "licznik_stron/bazy_danych/init-db.sql",
+            "size": 910,
+            "ext": ".sql",
+            "isPhp": false,
+            "isHtml": false,
+            "mtime": "2026-07-13T21:49:13.204Z"
+          },
+          {
+            "name": "licznik.sql",
+            "type": "file",
+            "path": "licznik_stron/bazy_danych/licznik.sql",
+            "size": 1575,
+            "ext": ".sql",
+            "isPhp": false,
+            "isHtml": false,
+            "mtime": "2026-07-13T21:47:47.679Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "licznik_stron/bazy_danych/README.md",
+            "size": 659,
+            "ext": ".md",
+            "isPhp": false,
+            "isHtml": false,
+            "mtime": "2026-08-22T10:59:39.434Z"
+          },
+          {
+            "name": "test.sql",
+            "type": "file",
+            "path": "licznik_stron/bazy_danych/test.sql",
+            "size": 3079,
+            "ext": ".sql",
+            "isPhp": false,
+            "isHtml": false,
+            "mtime": "2020-10-20T06:50:02.000Z"
+          }
+        ]
+      },
+      {
+        "name": "docker-compose.yml",
+        "type": "file",
+        "path": "licznik_stron/docker-compose.yml",
+        "size": 472,
+        "ext": ".yml",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T21:52:20.881Z"
+      },
+      {
+        "name": "Dockerfile",
+        "type": "file",
+        "path": "licznik_stron/Dockerfile",
+        "size": 288,
+        "ext": "",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T21:49:16.697Z"
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "licznik_stron/index.php",
+        "size": 1695,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:36:14.634Z"
+      },
+      {
+        "name": "licznik.php",
+        "type": "file",
+        "path": "licznik_stron/licznik.php",
+        "size": 1916,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T21:49:05.159Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "licznik_stron/README.md",
+        "size": 2766,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:59:29.434Z"
+      },
+      {
+        "name": "rejestracja.php",
+        "type": "file",
+        "path": "licznik_stron/rejestracja.php",
+        "size": 9997,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T21:49:09.073Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "licznik_stron/run.bat",
+        "size": 746,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:44:41.332Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "licznik_stron/style.css",
+        "size": 8071,
+        "ext": ".css",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:25:10.583Z"
+      }
+    ]
+  },
+  {
+    "name": "logowanie",
+    "type": "dir",
+    "path": "logowanie",
+    "phpCount": 6,
+    "htmlCount": 0,
+    "mainFile": "logowanie/index.php",
+    "totalFiles": 10,
+    "children": [
+      {
+        "name": "dashboard.php",
+        "type": "file",
+        "path": "logowanie/dashboard.php",
+        "size": 5539,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:46.266Z"
+      },
+      {
+        "name": "db_connection.php",
+        "type": "file",
+        "path": "logowanie/db_connection.php",
+        "size": 2596,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:22.407Z"
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "logowanie/index.php",
+        "size": 171,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:26.570Z"
+      },
+      {
+        "name": "login.php",
+        "type": "file",
+        "path": "logowanie/login.php",
+        "size": 4289,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:32.848Z"
+      },
+      {
+        "name": "logout.php",
+        "type": "file",
+        "path": "logowanie/logout.php",
+        "size": 336,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:51.128Z"
+      },
+      {
+        "name": "pracownicy.sql",
+        "type": "file",
+        "path": "logowanie/pracownicy.sql",
+        "size": 1457,
+        "ext": ".sql",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:11.444Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "logowanie/README.md",
+        "size": 1966,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:59:45.172Z"
+      },
+      {
+        "name": "rejestracja.php",
+        "type": "file",
+        "path": "logowanie/rejestracja.php",
+        "size": 5131,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:39.399Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "logowanie/run.bat",
+        "size": 600,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:08:05.934Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "logowanie/style.css",
+        "size": 7770,
+        "ext": ".css",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:08:01.329Z"
+      }
+    ]
+  },
+  {
+    "name": "notes_app",
+    "type": "dir",
+    "path": "notes_app",
+    "phpCount": 12,
+    "htmlCount": 0,
+    "mainFile": "notes_app/index.php",
+    "totalFiles": 19,
+    "children": [
+      {
+        "name": "assets",
+        "type": "dir",
+        "path": "notes_app/assets",
+        "phpCount": 0,
+        "htmlCount": 0,
+        "mainFile": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "css",
+            "type": "dir",
+            "path": "notes_app/assets/css",
+            "phpCount": 0,
+            "htmlCount": 0,
+            "mainFile": null,
+            "totalFiles": 1,
+            "children": [
+              {
+                "name": "style.css",
+                "type": "file",
+                "path": "notes_app/assets/css/style.css",
+                "size": 824,
+                "ext": ".css",
+                "isPhp": false,
+                "isHtml": false,
+                "mtime": "2026-07-13T20:17:41.537Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "config",
+        "type": "dir",
+        "path": "notes_app/config",
+        "phpCount": 1,
+        "htmlCount": 0,
+        "mainFile": "notes_app/config/db_connection.php",
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "db_connection.php",
+            "type": "file",
+            "path": "notes_app/config/db_connection.php",
+            "size": 329,
+            "ext": ".php",
+            "isPhp": true,
+            "isHtml": false,
+            "mtime": "2026-07-13T20:17:57.454Z"
+          }
+        ]
+      },
+      {
+        "name": "add_note.php",
+        "type": "file",
+        "path": "notes_app/add_note.php",
+        "size": 1267,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:19:21.459Z"
+      },
+      {
+        "name": "change_password.php",
+        "type": "file",
+        "path": "notes_app/change_password.php",
+        "size": 2458,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:18:45.907Z"
+      },
+      {
+        "name": "db_connection.php",
+        "type": "file",
+        "path": "notes_app/db_connection.php",
+        "size": 341,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-12T17:04:48.390Z"
+      },
+      {
+        "name": "delete_note.php",
+        "type": "file",
+        "path": "notes_app/delete_note.php",
+        "size": 274,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T22:22:14.213Z"
+      },
+      {
+        "name": "docker-compose.yml",
+        "type": "file",
+        "path": "notes_app/docker-compose.yml",
+        "size": 504,
+        "ext": ".yml",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:17:30.141Z"
+      },
+      {
+        "name": "Dockerfile",
+        "type": "file",
+        "path": "notes_app/Dockerfile",
+        "size": 238,
+        "ext": "",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-12T17:04:50.399Z"
+      },
+      {
+        "name": "edit_note.php",
+        "type": "file",
+        "path": "notes_app/edit_note.php",
+        "size": 1699,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T22:22:01.703Z"
+      },
+      {
+        "name": "home.php",
+        "type": "file",
+        "path": "notes_app/home.php",
+        "size": 1453,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:19:05.260Z"
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "notes_app/index.php",
+        "size": 142,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:18:00.676Z"
+      },
+      {
+        "name": "init.sql",
+        "type": "file",
+        "path": "notes_app/init.sql",
+        "size": 464,
+        "ext": ".sql",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:17:21.335Z"
+      },
+      {
+        "name": "login.php",
+        "type": "file",
+        "path": "notes_app/login.php",
+        "size": 1735,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:18:26.894Z"
+      },
+      {
+        "name": "logout.php",
+        "type": "file",
+        "path": "notes_app/logout.php",
+        "size": 81,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2023-11-20T17:03:29.829Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "notes_app/README.md",
+        "size": 2311,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:59:50.605Z"
+      },
+      {
+        "name": "register.php",
+        "type": "file",
+        "path": "notes_app/register.php",
+        "size": 2228,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:18:12.697Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "notes_app/run.bat",
+        "size": 732,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:44:45.800Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "notes_app/style.css",
+        "size": 830,
+        "ext": ".css",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2023-11-20T17:03:22.087Z"
+      },
+      {
+        "name": "view_note.php",
+        "type": "file",
+        "path": "notes_app/view_note.php",
+        "size": 896,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T22:22:28.635Z"
+      }
+    ]
+  },
+  {
+    "name": "PHP_overview",
+    "type": "dir",
+    "path": "PHP_overview",
+    "phpCount": 24,
+    "htmlCount": 2,
+    "mainFile": "PHP_overview/index.php",
+    "totalFiles": 34,
+    "children": [
+      {
+        "name": "advanced_functions.php",
+        "type": "file",
+        "path": "PHP_overview/advanced_functions.php",
+        "size": 3365,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:27:55.440Z"
+      },
+      {
+        "name": "animal_hotel.html",
+        "type": "file",
+        "path": "PHP_overview/animal_hotel.html",
+        "size": 5363,
+        "ext": ".html",
+        "isPhp": false,
+        "isHtml": true,
+        "mtime": "2026-07-08T17:17:34.334Z"
+      },
+      {
+        "name": "arrays_tutorial.php",
+        "type": "file",
+        "path": "PHP_overview/arrays_tutorial.php",
+        "size": 3299,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:29:57.110Z"
+      },
+      {
+        "name": "baza.json",
+        "type": "file",
+        "path": "PHP_overview/baza.json",
+        "size": 1432,
+        "ext": ".json",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2019-11-04T16:54:22.000Z"
+      },
+      {
+        "name": "binary_converter.php",
+        "type": "file",
+        "path": "PHP_overview/binary_converter.php",
+        "size": 2401,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:10:34.251Z"
+      },
+      {
+        "name": "car_parts.php",
+        "type": "file",
+        "path": "PHP_overview/car_parts.php",
+        "size": 6645,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:07:02.994Z"
+      },
+      {
+        "name": "construction_calc.php",
+        "type": "file",
+        "path": "PHP_overview/construction_calc.php",
+        "size": 5738,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:06:54.841Z"
+      },
+      {
+        "name": "custom_functions.php",
+        "type": "file",
+        "path": "PHP_overview/custom_functions.php",
+        "size": 3063,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:42.388Z"
+      },
+      {
+        "name": "exercises.php",
+        "type": "file",
+        "path": "PHP_overview/exercises.php",
+        "size": 2252,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:07:56.945Z"
+      },
+      {
+        "name": "form.php",
+        "type": "file",
+        "path": "PHP_overview/form.php",
+        "size": 1469,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:46.417Z"
+      },
+      {
+        "name": "functions.php",
+        "type": "file",
+        "path": "PHP_overview/functions.php",
+        "size": 6471,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:46:23.555Z"
+      },
+      {
+        "name": "guess_game.php",
+        "type": "file",
+        "path": "PHP_overview/guess_game.php",
+        "size": 2006,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:06:25.498Z"
+      },
+      {
+        "name": "img_car_parts.png",
+        "type": "file",
+        "path": "PHP_overview/img_car_parts.png",
+        "size": 566284,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:05:50.455Z"
+      },
+      {
+        "name": "img_pet_hotel.png",
+        "type": "file",
+        "path": "PHP_overview/img_pet_hotel.png",
+        "size": 709427,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:06:15.947Z"
+      },
+      {
+        "name": "img_registration.png",
+        "type": "file",
+        "path": "PHP_overview/img_registration.png",
+        "size": 579596,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:06:03.783Z"
+      },
+      {
+        "name": "img_renovation.png",
+        "type": "file",
+        "path": "PHP_overview/img_renovation.png",
+        "size": 741263,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:05:38.298Z"
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "PHP_overview/index.php",
+        "size": 3633,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:15:38.486Z"
+      },
+      {
+        "name": "json_parsing.php",
+        "type": "file",
+        "path": "PHP_overview/json_parsing.php",
+        "size": 1432,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:31:45.839Z"
+      },
+      {
+        "name": "loops.php",
+        "type": "file",
+        "path": "PHP_overview/loops.php",
+        "size": 2070,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:35.763Z"
+      },
+      {
+        "name": "math_quiz.php",
+        "type": "file",
+        "path": "PHP_overview/math_quiz.php",
+        "size": 5351,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:24:13.214Z"
+      },
+      {
+        "name": "oop_tutorial.php",
+        "type": "file",
+        "path": "PHP_overview/oop_tutorial.php",
+        "size": 7174,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:29:33.940Z"
+      },
+      {
+        "name": "process.php",
+        "type": "file",
+        "path": "PHP_overview/process.php",
+        "size": 3294,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:44.401Z"
+      },
+      {
+        "name": "pyramid.php",
+        "type": "file",
+        "path": "PHP_overview/pyramid.php",
+        "size": 2084,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:39.501Z"
+      },
+      {
+        "name": "quadratic.php",
+        "type": "file",
+        "path": "PHP_overview/quadratic.php",
+        "size": 2405,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:27:57.464Z"
+      },
+      {
+        "name": "random_color.html",
+        "type": "file",
+        "path": "PHP_overview/random_color.html",
+        "size": 1434,
+        "ext": ".html",
+        "isPhp": false,
+        "isHtml": true,
+        "mtime": "2026-07-08T14:30:15.624Z"
+      },
+      {
+        "name": "random_loop.php",
+        "type": "file",
+        "path": "PHP_overview/random_loop.php",
+        "size": 1471,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:13:25.336Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "PHP_overview/README.md",
+        "size": 2891,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:59:23.325Z"
+      },
+      {
+        "name": "rectangle.php",
+        "type": "file",
+        "path": "PHP_overview/rectangle.php",
+        "size": 1801,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:22:57.245Z"
+      },
+      {
+        "name": "registration_form.php",
+        "type": "file",
+        "path": "PHP_overview/registration_form.php",
+        "size": 4258,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:07:11.997Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "PHP_overview/run.bat",
+        "size": 182,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:44:35.850Z"
+      },
+      {
+        "name": "simple_loops.php",
+        "type": "file",
+        "path": "PHP_overview/simple_loops.php",
+        "size": 1568,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:16:00.823Z"
+      },
+      {
+        "name": "squares.php",
+        "type": "file",
+        "path": "PHP_overview/squares.php",
+        "size": 2022,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:48:36.519Z"
+      },
+      {
+        "name": "students_app.php",
+        "type": "file",
+        "path": "PHP_overview/students_app.php",
+        "size": 7908,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:31:51.259Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "PHP_overview/style.css",
+        "size": 3873,
+        "ext": ".css",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:12:33.027Z"
+      }
+    ]
+  }
+]

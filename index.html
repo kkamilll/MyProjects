@@ -3,26 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Frontend Projects Hub | HTML, CSS & JavaScript</title>
-  <meta name="description" content="Collection of HTML5, CSS3, and JavaScript projects with interactive live previews and modern UI layouts.">
+  <title>HTML | JavaScript | PHP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     :root {
-      --bg-primary: #0a0e17;
-      --bg-card: rgba(18, 26, 43, 0.75);
-      --bg-card-hover: rgba(28, 40, 65, 0.85);
-      --border-color: rgba(255, 255, 255, 0.08);
-      --border-glow-html: rgba(239, 68, 68, 0.35);
-      --border-glow-js: rgba(245, 158, 11, 0.35);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-html: #ff5722;
-      --accent-css: #29b6f6;
-      --accent-js: #f7df1e;
-      --accent-js-glow: #eab308;
+      --bg-base: #06090f;
+      --card-bg: rgba(10, 14, 23, 0.85);
+      --card-border: #151d2d;
+      --html-color: #ff5722;
+      --html-glow: rgba(255, 87, 34, 0.35);
+      --js-color: #f7df1e;
+      --js-glow: rgba(247, 223, 30, 0.35);
+      --php-color: #8892bf;
+      --php-glow: rgba(136, 146, 191, 0.4);
+      --text-color: #ffffff;
     }
 
     * {
@@ -32,335 +29,187 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-color);
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Dynamic background glow */
-    .bg-glow {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-      background: 
-        radial-gradient(circle at 20% 20%, rgba(239, 68, 68, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.05) 0%, transparent 60%);
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem;
-      position: relative;
-      z-index: 1;
-      width: 100%;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 3.5rem;
-    }
-
-    .badge {
-      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      border-radius: 9999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-      backdrop-filter: blur(10px);
-    }
-
-    .badge i {
-      color: #38bdf8;
-    }
-
-    h1 {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
-
-    /* Grid layout for portals */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
-      margin-bottom: 3.5rem;
-    }
-
-    .hub-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 2.5rem 2rem;
-      text-decoration: none;
-      color: inherit;
+      justify-content: center;
       position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      backdrop-filter: blur(16px);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      padding: 2rem 1.5rem;
       overflow: hidden;
     }
 
-    .hub-card::before {
-      content: '';
-      position: absolute;
+    body::before {
+      content: "";
+      position: fixed;
       inset: 0;
-      border-radius: 24px;
-      padding: 2px;
-      background: linear-gradient(135deg, transparent, transparent);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      transition: all 0.35s ease;
-      opacity: 0;
+      background: 
+        radial-gradient(circle at 20% 15%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .hub-card:hover {
-      transform: translateY(-6px);
-      background: var(--bg-card-hover);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
-    }
-
-    .hub-card.html-card:hover {
-      border-color: var(--border-glow-html);
-      box-shadow: 0 20px 45px -15px rgba(239, 68, 68, 0.25);
-    }
-
-    .hub-card.js-card:hover {
-      border-color: var(--border-glow-js);
-      box-shadow: 0 20px 45px -15px rgba(245, 158, 11, 0.25);
-    }
-
-    .card-icon-wrapper {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      margin-bottom: 1.75rem;
-      position: relative;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-color);
-      transition: transform 0.35s ease;
-    }
-
-    .hub-card:hover .card-icon-wrapper {
-      transform: scale(1.08) rotate(3deg);
-    }
-
-    .html-card .card-icon-wrapper {
-      color: #ff6b4a;
-      background: rgba(255, 107, 74, 0.1);
-      border-color: rgba(255, 107, 74, 0.2);
-    }
-
-    .js-card .card-icon-wrapper {
-      color: #facc15;
-      background: rgba(250, 204, 21, 0.1);
-      border-color: rgba(250, 204, 21, 0.2);
-    }
-
-    .card-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .card-desc {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      line-height: 1.6;
-      margin-bottom: 1.75rem;
-      flex-grow: 1;
-    }
-
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 2rem;
-    }
-
-    .tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.3rem 0.75rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      color: #cbd5e1;
-      letter-spacing: 0.02em;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .html-card .card-footer {
-      color: #ff6b4a;
-    }
-
-    .js-card .card-footer {
-      color: #facc15;
-    }
-
-    .action-arrow {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.05);
-      transition: all 0.3s ease;
-    }
-
-    .hub-card:hover .action-arrow {
-      transform: translateX(5px);
-      background: currentColor;
-      color: #0a0e17;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      color: #64748b;
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border-color);
+    .container {
       position: relative;
       z-index: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
     }
 
-    footer a {
-      color: #94a3b8;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      width: 100%;
+    }
+
+    .menu-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 4rem 2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
       text-decoration: none;
-      transition: color 0.2s;
+      color: var(--text-color);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
     }
 
-    footer a:hover {
-      color: #f8fafc;
+    .menu-card .icon-wrap {
+      width: 90px;
+      height: 90px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .menu-card .title {
+      font-family: 'Fira Code', monospace;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    /* HTML card style */
+    .menu-card.html {
+      border-color: rgba(255, 87, 34, 0.2);
+    }
+    .menu-card.html .icon-wrap {
+      background: rgba(255, 87, 34, 0.12);
+      color: var(--html-color);
+      border: 1px solid rgba(255, 87, 34, 0.3);
+    }
+    .menu-card.html:hover {
+      transform: translateY(-6px);
+      border-color: var(--html-color);
+      box-shadow: 0 15px 40px -10px var(--html-glow);
+    }
+    .menu-card.html:hover .icon-wrap {
+      transform: scale(1.08);
+    }
+
+    /* JavaScript card style */
+    .menu-card.js {
+      border-color: rgba(247, 223, 30, 0.2);
+    }
+    .menu-card.js .icon-wrap {
+      background: rgba(247, 223, 30, 0.12);
+      color: var(--js-color);
+      border: 1px solid rgba(247, 223, 30, 0.3);
+    }
+    .menu-card.js:hover {
+      transform: translateY(-6px);
+      border-color: var(--js-color);
+      box-shadow: 0 15px 40px -10px var(--js-glow);
+    }
+    .menu-card.js:hover .icon-wrap {
+      transform: scale(1.08);
+    }
+
+    /* PHP card style */
+    .menu-card.php {
+      border-color: rgba(136, 146, 191, 0.25);
+    }
+    .menu-card.php .icon-wrap {
+      background: rgba(136, 146, 191, 0.12);
+      color: var(--php-color);
+      border: 1px solid rgba(136, 146, 191, 0.35);
+    }
+    .menu-card.php:hover {
+      transform: translateY(-6px);
+      border-color: var(--php-color);
+      box-shadow: 0 15px 40px -10px var(--php-glow);
+    }
+    .menu-card.php:hover .icon-wrap {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        gap: 1.25rem;
+      }
+      .menu-card {
+        padding: 2.5rem 1.5rem;
+      }
+      .menu-card .title {
+        font-size: 1.5rem;
+      }
+      .menu-card .icon-wrap {
+        width: 75px;
+        height: 75px;
+        font-size: 2.2rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="bg-glow"></div>
 
   <main class="container">
-    <header>
-      <div class="badge">
-        <i class="fa-solid fa-code"></i>
-        <span>Portfolio & Workspace</span>
-      </div>
-      <h1>Web Development Projects</h1>
-      <p class="subtitle">Select a module below to launch its dedicated interactive directory dashboard with live previews.</p>
-    </header>
-
-    <div class="cards-grid">
-      <!-- HTML & CSS Card -->
-      <a href="./HTML%20with%20CSS/index.html" class="hub-card html-card" id="card-html-css">
-        <div>
-          <div class="card-icon-wrapper">
-            <i class="fa-brands fa-html5"></i>
-          </div>
-          <div class="card-title">
-            <span>HTML & CSS</span>
-          </div>
-          <p class="card-desc">
-            Responsive layouts, web forms, class timetables, Flexbox & CSS Grid techniques, tutorials, and semantic designs.
-          </p>
-          <div class="card-tags">
-            <span class="tag">HTML5</span>
-            <span class="tag">CSS3</span>
-            <span class="tag">Flexbox</span>
-            <span class="tag">Grid</span>
-            <span class="tag">Layouts</span>
-          </div>
+    <div class="grid">
+      <!-- HTML -->
+      <a href="./HTML%20with%20CSS/index.html" class="menu-card html" id="menu-html">
+        <div class="icon-wrap">
+          <i class="fa-brands fa-html5"></i>
         </div>
-        <div class="card-footer">
-          <span>Launch HTML & CSS Portal</span>
-          <div class="action-arrow">
-            <i class="fa-solid fa-arrow-right"></i>
-          </div>
-        </div>
+        <span class="title">HTML</span>
       </a>
 
-      <!-- JavaScript Card -->
-      <a href="./JAVASCRIPT/index.html" class="hub-card js-card" id="card-javascript">
-        <div>
-          <div class="card-icon-wrapper">
-            <i class="fa-brands fa-js"></i>
-          </div>
-          <div class="card-title">
-            <span>JavaScript</span>
-          </div>
-          <p class="card-desc">
-            Interactive web apps, OOP calculators, algorithmic challenges, DOM manipulation, course modules, and test sandboxes.
-          </p>
-          <div class="card-tags">
-            <span class="tag">ES6+</span>
-            <span class="tag">DOM Manipulation</span>
-            <span class="tag">Algorithms</span>
-            <span class="tag">Apps</span>
-          </div>
+      <!-- JavaScript -->
+      <a href="./JAVASCRIPT/index.html" class="menu-card js" id="menu-javascript">
+        <div class="icon-wrap">
+          <i class="fa-brands fa-js"></i>
         </div>
-        <div class="card-footer">
-          <span>Launch JavaScript Portal</span>
-          <div class="action-arrow">
-            <i class="fa-solid fa-arrow-right"></i>
-          </div>
+        <span class="title">JavaScript</span>
+      </a>
+
+      <!-- PHP -->
+      <a href="./PHP/index.html" class="menu-card php" id="menu-php">
+        <div class="icon-wrap">
+          <i class="fa-brands fa-php"></i>
         </div>
+        <span class="title">PHP</span>
       </a>
     </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Kamil &bull; Frontend Web Development Repository</p>
-  </footer>
 </body>
 </html>

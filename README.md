@@ -1,19 +1,19 @@
 # 🚀 Web Development Projects Workspace
 
-Collection of HTML5, CSS3, and JavaScript projects with interactive live previews and modern UI layouts.
+Comprehensive collection of **HTML5**, **CSS3**, **JavaScript**, and **PHP & MySQL** projects with interactive live explorers, code viewers, and modern UI layouts.
 
 ---
 
 ## 📂 Repository Structure
 
-The repository is organized into two independent, fully featured project modules:
+The workspace is organized into three independent, fully featured project modules:
 
 ```text
 MyProjects/
-├── index.html                  # 🌐 Main Hub & Landing Page (Optimized for GitHub Pages)
+├── index.html                  # 🌐 Main Hub & Landing Page (HTML, JS, PHP modules)
 ├── package.json                # Root package metadata & development scripts
 │
-├── HTML with CSS/              # 🎨 HTML & CSS Projects & Layouts
+├── HTML with CSS/              # 🎨 1. HTML & CSS Projects & Layouts
 │   ├── index.html              # Dedicated Directory Tree Explorer for HTML/CSS
 │   ├── 3_proste_zadania/       # Form data inputs & radio styling
 │   ├── formularze/             # Comprehensive HTML5 forms & custom controls
@@ -26,12 +26,20 @@ MyProjects/
 │   ├── uklady_marquee/         # Marquee animations & text scrolling
 │   └── uklady_obrazek/         # Image alignment & card containers
 │
-└── JAVASCRIPT/                 # ⚡ JavaScript Applications & Algorithms
-    ├── index.html              # Dedicated Directory Tree Explorer & Live Previews
-    ├── kalkulator/             # Modern OOP Calculator with operation history
-    ├── proste_zadania/         # Algorithmic tasks & DOM manipulation exercises
-    ├── strona_kurs/            # Multi-page multimedia web portal
-    └── strona_test/            # Interactive sandboxes & utility scripts
+├── JAVASCRIPT/                 # ⚡ 2. JavaScript Applications & Algorithms
+│   ├── index.html              # Dedicated Directory Tree Explorer & Live Previews
+│   ├── kalkulator/             # Modern OOP Calculator with operation history
+│   ├── proste_zadania/         # Algorithmic tasks & DOM manipulation exercises
+│   ├── strona_kurs/            # Multi-page multimedia web portal
+│   └── strona_test/            # Interactive sandboxes & utility scripts
+│
+└── PHP/                        # 🐘 3. PHP, MySQL & Backend Applications
+    ├── index.html              # Dedicated PHP Projects Explorer & Code Inspector
+    ├── README.md               # Comprehensive PHP module guide & setup instructions
+    ├── PHP_overview/           # 30+ educational scripts (OOP, forms, games, algorithms, JSON)
+    ├── licznik_stron/          # Visitor IP counter & user registration with MySQL & Docker
+    ├── logowanie/              # Employee auth system (bcrypt password hashing, sessions, SQL)
+    └── notes_app/              # Fullstack CRUD Notes App with Docker Compose & MySQL
 ```
 
 ---
@@ -61,9 +69,22 @@ Focuses on algorithmic challenges, DOM manipulation, event handling, and standal
 
 ---
 
+## 🐘 3. PHP & Backend Module
+
+Focuses on server-side scripting, relational databases (MySQL), authentication, cryptography, and containerized deployment with Docker.
+
+- **Standalone Explorer:** Open `PHP/index.html` to browse the interactive project tree, inspect source code, read project docs, and copy quick-start commands.
+- **Featured Projects:**
+  - **PHP Overview:** 30+ practical and educational scripts covering OOP, custom functions, array manipulations, JSON parsing, games, and calculators.
+  - **Visitor Counter & Registration (`licznik_stron`):** IP tracking and registration form built with secure `mysqli` Prepared Statements and Docker.
+  - **Authentication System (`logowanie`):** Session-based login/registration with secure `password_hash()` (bcrypt) and MySQL database.
+  - **Notes App (`notes_app`):** Complete CRUD application containerized with Docker Compose (Apache + PHP 8 + MySQL 8).
+
+---
+
 ## 🚀 Quick Start & Running Locally
 
-### Option A: Using NPM Scripts (Recommended)
+### Option A: Using NPM Scripts (Recommended for Static Exploration)
 
 Run the local static development server:
 
@@ -74,13 +95,18 @@ npm run dev
 npm start
 ```
 
-### Option B: Open Directly in Browser
+### Option B: Running PHP Projects
 
-Double-click `index.html` or launch it from the command line:
+You can run individual PHP projects using the built-in server or Docker:
 
 ```powershell
-# Windows PowerShell:
-start index.html
+# Built-in PHP server (e.g. for PHP_overview):
+cd "PHP/PHP_overview"
+php -S localhost:8000
+
+# Docker Compose (e.g. for notes_app or licznik_stron):
+cd "PHP/notes_app"
+docker compose up -d --build
 ```
 
 ---
@@ -90,10 +116,11 @@ start index.html
 | Command | Description |
 |---|---|
 | `npm run dev` / `npm start` | Launches a fast local static server on the root directory |
-| `npm run scan` | Scans all directories and updates project metadata & tree indexes |
+| `npm run scan` | Scans all directories (HTML, JS, PHP) and updates project metadata & tree indexes |
 | `npm run scan:html` | Re-indexes the HTML & CSS project tree |
 | `npm run scan:js` | Re-indexes the JavaScript project tree |
-| `npm run build` | Builds and syncs project trees |
+| `npm run scan:php` | Re-indexes the PHP project tree and updates the PHP portal |
+| `npm run build` | Builds and syncs all project trees |
 
 ---
 

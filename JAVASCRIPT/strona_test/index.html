@@ -2,32 +2,224 @@
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>40 pytań dla kumatych informatyków</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
+    <style>
+      :root {
+        --bg-base: #06090f;
+        --bg-surface: #0a0e17;
+        --bg-card: #0f1523;
+        --border-subtle: #17263c;
+        --border-hover: #00e5ff;
+        --accent-cyan: #00e5ff;
+        --accent-emerald: #00f59b;
+        --accent-rose: #f43f5e;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+      }
+      body {
+        background-color: var(--bg-base);
+        color: var(--text-main);
+        min-height: 100vh;
+        padding: 40px 20px;
+        line-height: 1.6;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: 
+          radial-gradient(circle at 20% 15%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+          linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+        background-size: 100% 100%, 32px 32px, 32px 32px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 860px;
+        margin: 0 auto;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 36px 40px;
+        box-shadow: 0 15px 45px rgba(0,0,0,0.6);
+      }
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-family: 'Fira Code', monospace;
+        padding: 6px 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        transition: all 0.2s;
+      }
+      .back-btn:hover {
+        color: #fff;
+        border-color: var(--accent-cyan);
+        background: rgba(0, 229, 255, 0.1);
+      }
+      .badge {
+        font-family: 'Fira Code', monospace;
+        font-size: 0.8rem;
+        color: var(--accent-cyan);
+        background: rgba(0, 229, 255, 0.1);
+        border: 1px solid rgba(0, 229, 255, 0.3);
+        padding: 4px 10px;
+        border-radius: 20px;
+      }
+      .logo {
+        text-align: left;
+        font-family: 'Fira Code', monospace;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #fff;
+        letter-spacing: -0.5px;
+      }
+      .question {
+        margin-bottom: 20px;
+        padding: 20px 24px;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+      .question:hover {
+        border-color: rgba(0, 229, 255, 0.4);
+      }
+      .question p {
+        font-family: 'Fira Code', monospace;
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 14px;
+        color: #ffffff;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        margin-bottom: 6px;
+        cursor: pointer;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid transparent;
+        color: var(--text-muted);
+        transition: all 0.15s ease;
+        font-size: 0.93rem;
+      }
+      label:hover {
+        background-color: rgba(0, 229, 255, 0.06);
+        border-color: rgba(0, 229, 255, 0.2);
+        color: #ffffff;
+      }
+      input[type="radio"] {
+        accent-color: var(--accent-cyan);
+        width: 17px;
+        height: 17px;
+        cursor: pointer;
+      }
+      .buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 35px;
+      }
+      input[type="submit"],
+      input[type="reset"] {
+        flex: 1;
+        padding: 14px 25px;
+        font-size: 0.95rem;
+        font-family: 'Fira Code', monospace;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      input[type="submit"] {
+        background: var(--accent-cyan);
+        color: #06090f;
+        box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+      }
+      input[type="submit"]:hover {
+        background: #38bdf8;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 229, 255, 0.5);
+      }
+      input[type="reset"] {
+        background: rgba(244, 63, 94, 0.15);
+        color: var(--accent-rose);
+        border: 1px solid rgba(244, 63, 94, 0.4);
+      }
+      input[type="reset"]:hover {
+        background: rgba(244, 63, 94, 0.25);
+        color: #fff;
+      }
+      #result {
+        margin-top: 30px;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        font-family: 'Fira Code', monospace;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--accent-emerald);
+        background: rgba(0, 245, 155, 0.1);
+        border: 1px solid rgba(0, 245, 155, 0.3);
+        display: none;
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 20px;
+        }
+        .buttons {
+          flex-direction: column;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="container">
-      <header class="logo">Test dla nie byle kogo z CMD i Linuxa!</header>
+      <div class="top-bar">
+        <a href="../" class="back-btn">← JavaScript Hub</a>
+        <span class="badge">40 Pytań • CMD & Linux</span>
+      </div>
+
+      <header class="logo">💻 Test z CMD i Linuxa dla Informatyków</header>
 
       <form id="quizForm">
         <div class="question">
           <p>1. Jaka jest komenda w cmd na dodanie użytkownika?</p>
-          <label
-            ><input type="radio" name="q1" value="a" /> „nazwa” user net
-            /add</label
-          >
-          <label
-            ><input type="radio" name="q1" value="b" /> net user „nazwa”
-            /add</label
-          >
-          <label
-            ><input type="radio" name="q1" value="c" /> „nazwa” net user
-            /add</label
-          >
-          <label
-            ><input type="radio" name="q1" value="d" /> user net „nazwa”
-            /add</label
-          >
+          <label><input type="radio" name="q1" value="a" /> „nazwa” user net /add</label>
+          <label><input type="radio" name="q1" value="b" /> net user „nazwa” /add</label>
+          <label><input type="radio" name="q1" value="c" /> „nazwa” net user /add</label>
+          <label><input type="radio" name="q1" value="d" /> user net „nazwa” /add</label>
         </div>
 
         <div class="question">
@@ -120,9 +312,7 @@
 
         <div class="question">
           <p>13. Defragmentacja dysku</p>
-          <label
-            ><input type="radio" name="q13" value="a" /> defragmentacja</label
-          >
+          <label><input type="radio" name="q13" value="a" /> defragmentacja</label>
           <label><input type="radio" name="q13" value="b" /> fragdisk</label>
           <label><input type="radio" name="q13" value="c" /> defragdisk</label>
           <label><input type="radio" name="q13" value="d" /> defrag</label>
@@ -220,9 +410,7 @@
           <p>25. HDMI przesyła</p>
           <label><input type="radio" name="q25" value="a" /> audio</label>
           <label><input type="radio" name="q25" value="b" /> video</label>
-          <label
-            ><input type="radio" name="q25" value="c" /> audio i video</label
-          >
+          <label><input type="radio" name="q25" value="c" /> audio i video</label>
           <label><input type="radio" name="q25" value="d" /> analog</label>
         </div>
 
@@ -237,15 +425,9 @@
         <div class="question">
           <p>27. Przyspieszenie dostępu do plików</p>
           <label><input type="radio" name="q27" value="a" /> szyfrowanie</label>
-          <label
-            ><input type="radio" name="q27" value="b" /> fragmentacja</label
-          >
-          <label
-            ><input type="radio" name="q27" value="c" /> defragmentacja</label
-          >
-          <label
-            ><input type="radio" name="q27" value="d" /> partycjonowanie</label
-          >
+          <label><input type="radio" name="q27" value="b" /> fragmentacja</label>
+          <label><input type="radio" name="q27" value="c" /> defragmentacja</label>
+          <label><input type="radio" name="q27" value="d" /> partycjonowanie</label>
         </div>
 
         <div class="question">
@@ -261,9 +443,7 @@
           <label><input type="radio" name="q29" value="a" /> TV</label>
           <label><input type="radio" name="q29" value="b" /> czytnika</label>
           <label><input type="radio" name="q29" value="c" /> napędu</label>
-          <label
-            ><input type="radio" name="q29" value="d" /> kart graficznych</label
-          >
+          <label><input type="radio" name="q29" value="d" /> kart graficznych</label>
         </div>
 
         <div class="question">
@@ -292,45 +472,25 @@
 
         <div class="question">
           <p>33. Wyłączenie automatycznych aktualizacji</p>
-          <label
-            ><input type="radio" name="q33" value="a" /> pobieranie bez
-            instalacji</label
-          >
-          <label
-            ><input type="radio" name="q33" value="b" /> blokada
-            wszystkiego</label
-          >
-          <label
-            ><input type="radio" name="q33" value="c" /> blokada
-            pobierania</label
-          >
-          <label
-            ><input type="radio" name="q33" value="d" /> tylko
-            powiadomienie</label
-          >
+          <label><input type="radio" name="q33" value="a" /> pobieranie bez instalacji</label>
+          <label><input type="radio" name="q33" value="b" /> blokada wszystkiego</label>
+          <label><input type="radio" name="q33" value="c" /> blokada pobierania</label>
+          <label><input type="radio" name="q33" value="d" /> tylko powiadomienie</label>
         </div>
 
         <div class="question">
           <p>34. Bezpieczeństwo przy rejestrze</p>
-          <label
-            ><input type="radio" name="q34" value="a" /> kopia dokumentów</label
-          >
-          <label
-            ><input type="radio" name="q34" value="b" /> eksport rejestru</label
-          >
+          <label><input type="radio" name="q34" value="a" /> kopia dokumentów</label>
+          <label><input type="radio" name="q34" value="b" /> eksport rejestru</label>
           <label><input type="radio" name="q34" value="c" /> skan dysku</label>
-          <label
-            ><input type="radio" name="q34" value="d" /> skan wirusów</label
-          >
+          <label><input type="radio" name="q34" value="d" /> skan wirusów</label>
         </div>
 
         <div class="question">
           <p>35. Element jednostki centralnej</p>
           <label><input type="radio" name="q35" value="a" /> klawiatura</label>
           <label><input type="radio" name="q35" value="b" /> monitor</label>
-          <label
-            ><input type="radio" name="q35" value="c" /> płyta główna</label
-          >
+          <label><input type="radio" name="q35" value="c" /> płyta główna</label>
           <label><input type="radio" name="q35" value="d" /> głośnik</label>
         </div>
 
@@ -338,9 +498,7 @@
           <p>36. BIOS to</p>
           <label><input type="radio" name="q36" value="a" /> system</label>
           <label><input type="radio" name="q36" value="b" /> program GPU</label>
-          <label
-            ><input type="radio" name="q36" value="c" /> firmware płyty</label
-          >
+          <label><input type="radio" name="q36" value="c" /> firmware płyty</label>
           <label><input type="radio" name="q36" value="d" /> sterownik</label>
         </div>
 
@@ -377,8 +535,8 @@
         </div>
 
         <div class="buttons">
-          <input type="submit" value="Sprawdź wynik" />
-          <input type="reset" value="Wyczyść" />
+          <input type="submit" value="⚡ Sprawdź wynik" />
+          <input type="reset" value="🔄 Wyczyść formularz" />
         </div>
       </form>
 
@@ -386,5 +544,16 @@
     </div>
 
     <script src="script.js"></script>
+    <script>
+      const formEl = document.getElementById("quizForm");
+      const resEl = document.getElementById("result");
+      formEl.addEventListener("submit", function() {
+        resEl.style.display = "block";
+        resEl.scrollIntoView({ behavior: 'smooth' });
+      });
+      formEl.addEventListener("reset", function() {
+        resEl.style.display = "none";
+      });
+    </script>
   </body>
 </html>

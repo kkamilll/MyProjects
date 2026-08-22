@@ -1,15 +1,6 @@
-# 🏐 Volleyball Tournament Standings & Team Hub (v2)
+# 🏐 Netherlands Volleyball Team & Tournament Hub
 
-An expanded multi-page tournament portal featuring group schedules, team lineups, and player profiles.
-
----
-
-## ✨ Highlights
-- Match breakdowns and group stage standings (Groups A, B, and C).
-- Team profile highlighting the Netherlands men's national volleyball team and captain Nimir Abdel-Aziz.
-- Clean CSS table and card-based layout structure.
-
----
+A multi-page national team portal featuring player biographies, tournament tables (Group A, B, C), and game recaps.
 
 ## 🚀 How to Run
 Open `index.html` in your web browser.

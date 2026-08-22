@@ -7,6 +7,507 @@
     <title>GIMP 2 – Lekcja 1: Warstwy</title>
     <link rel="stylesheet" type="text/css" href="s.css" />
     <link rel="shortcut icon" href="assets/img/re.ico" type="image/x-icon" />
+<style>
+
+/* Inlined s.css */
+/* ============================================================
+   GIMP 2 – Lesson Pages Stylesheet (s.css)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Josefin+Sans:wght@600;700&display=swap');
+
+:root {
+    --bg-gradient: radial-gradient(circle at 10% 20%, rgba(13, 37, 26, 1) 0%, rgba(5, 12, 9, 1) 90%);
+    --card-bg: rgba(255, 255, 255, 0.02);
+    --card-border: 1px solid rgba(255, 255, 255, 0.08);
+    
+    --color-primary: #00f5d4;    /* Mint accent */
+    --color-secondary: #00bbf9;  /* Blue accent */
+    --color-text: #f8fafc;
+    --color-text-muted: #94a3b8;
+    
+    --shadow-md: 0 10px 40px rgba(0, 0, 0, 0.45);
+    --shadow-glow: 0 0 20px rgba(0, 245, 212, 0.25);
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--color-text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 30px 15px;
+    counter-reset: sum;
+}
+
+/* ---------- Page Wrapper (CSS Grid Layout) ---------- */
+#page-wrapper {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-areas:
+        "header header"
+        "title title"
+        "sidebar content"
+        "footer footer";
+    max-width: 1080px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.02);
+    border: var(--card-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+/* Direct child routing for Grid (handles HTML wrapping links around header) */
+#page-wrapper > a {
+    grid-area: header;
+    display: block;
+    width: 100%;
+    text-decoration: none;
+}
+
+#site-header {
+    background-image: url("assets/img/t.png");
+    background-size: cover;
+    background-position: center;
+    min-height: 180px;
+    transition: filter 0.3s ease;
+    cursor: pointer;
+}
+
+#site-header:hover {
+    filter: brightness(1.08);
+}
+
+#site-title {
+    grid-area: title;
+    background: linear-gradient(90deg, #165b38, #27ae60);
+    text-align: center;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    padding: 10px 0;
+    letter-spacing: 3px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Sidebar ---------- */
+#sidebar {
+    grid-area: sidebar;
+    background: rgba(0, 0, 0, 0.15);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    align-self: start;
+}
+
+.nav-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 18px 0 10px;
+    color: var(--color-primary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+ul.nav-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 12px 25px;
+}
+
+ul.nav-menu li {
+    display: block;
+}
+
+ul.nav-menu a {
+    display: block;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+ul.nav-menu a:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: #ffffff;
+    border-left-color: var(--color-secondary);
+    padding-left: 20px;
+}
+
+/* Active Page Highlight */
+ul.nav-menu a.active {
+    background: rgba(0, 245, 212, 0.08);
+    color: var(--color-primary);
+    border-left-color: var(--color-primary);
+    box-shadow: inset 2px 0 10px rgba(0, 245, 212, 0.05);
+}
+
+/* ---------- Content Area ---------- */
+#content {
+    grid-area: content;
+    background: rgba(255, 255, 255, 0.005);
+    padding: 35px;
+    min-height: 550px;
+    overflow-y: auto;
+}
+
+h2 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg, #ffffff, var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h3 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.35rem;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+p {
+    margin-bottom: 20px;
+    color: #cbd5e1;
+}
+
+/* Anchor links */
+#content a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+#content a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* ---------- Images in Content ---------- */
+#content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    margin: 20px 0;
+    display: inline-block;
+}
+
+/* Grid layout for images in lesson 2 & fraktale */
+.images-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.images-row img {
+    margin: 0 !important;
+}
+
+/* ---------- Info Box & Tables ---------- */
+#info-box {
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: var(--card-border);
+    border-radius: 14px;
+}
+
+#info-table {
+    width: 100% !important;
+    max-width: 420px;
+    margin: 20px 0;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+#info-table th,
+#info-table td {
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+#info-table th {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--color-primary);
+    font-weight: 600;
+    width: 45%;
+}
+
+#info-table td {
+    color: #e2e8f0;
+}
+
+/* Wikipedia Link Button in Table */
+button {
+    border: 0;
+    border-radius: 30px;
+    height: 40px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: #0b1a13;
+    font-size: 0.85rem;
+    padding: 0 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 10px rgba(0, 245, 212, 0.15);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 245, 212, 0.3);
+    filter: brightness(1.1);
+}
+
+/* ---------- Grid Homework Table (`tabela.html`) ---------- */
+.grid-table-container {
+    overflow-x: auto;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.grid-table-container table {
+    border-collapse: collapse;
+    width: 100% !important;
+    max-width: 600px;
+    height: 450px !important;
+    margin: 0 auto;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.grid-table-container td {
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.01);
+    transition: all 0.3s ease;
+}
+
+.grid-table-container td:hover {
+    background: rgba(0, 245, 212, 0.05);
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 15px rgba(0, 245, 212, 0.1);
+}
+
+/* ---------- Video Section ---------- */
+video {
+    border-radius: 16px;
+    border: var(--card-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: #000;
+    width: 100% !important;
+    max-width: 640px;
+}
+
+/* ---------- Quiz Styles (`film.html`) ---------- */
+.quiz-section {
+    background: rgba(255, 255, 255, 0.02);
+    border: var(--card-border);
+    border-radius: 16px;
+    padding: 25px;
+    max-width: 640px;
+    margin: 30px auto 10px;
+}
+
+.quiz-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.quiz-option-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+    color: var(--color-text-muted);
+}
+
+.quiz-option-label:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Hidden inputs but style trigger labels */
+.quiz-section input[type="checkbox"] {
+    display: none;
+}
+
+#a:checked ~ .quiz-options label[for="a"],
+#b:checked ~ .quiz-options label[for="b"],
+#c:checked ~ .quiz-options label[for="c"],
+#d:checked ~ .quiz-options label[for="d"],
+#e:checked ~ .quiz-options label[for="e"],
+#f:checked ~ .quiz-options label[for="f"] {
+    background: rgba(0, 245, 212, 0.12);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    box-shadow: 0 0 15px rgba(0, 245, 212, 0.1);
+}
+
+/* CSS Counter Calculation display */
+.quiz-result {
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 15px;
+    color: #e2e8f0;
+}
+
+#a:checked { counter-increment: sum 64; }
+#b:checked { counter-increment: sum 16; }
+#c:checked { counter-increment: sum -32; }
+#d:checked { counter-increment: sum 128; }
+#e:checked { counter-increment: sum 4; }
+#f:checked { counter-increment: sum -8; }
+
+.sum::before {
+    content: 'Wynik sumy CSS: ' counter(sum);
+    color: var(--color-secondary);
+}
+
+#a:checked ~ #b:checked ~ #c:not(:checked) ~ #d:not(:checked) ~ #e:not(:checked) ~ #f:checked ~ .quiz-result .sum::after {
+    content: ' 🎉 Gratulacje! Poprawna odpowiedź (72)';
+    color: var(--color-primary);
+    display: block;
+    margin-top: 10px;
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
+    animation: bounce 0.5s ease infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-4px); }
+}
+
+/* ---------- Footer ---------- */
+#page-footer {
+    grid-area: footer;
+    background: rgba(0, 0, 0, 0.25);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: center;
+    padding: 15px;
+}
+
+#page-footer a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+#page-footer a:hover {
+    color: #ffffff;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadein {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.anim-fadein {
+    animation: fadein 1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+/* ---------- Responsiveness ---------- */
+@media (max-width: 820px) {
+    #page-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "title"
+            "sidebar"
+            "content"
+            "footer";
+        margin: 10px;
+    }
+    
+    #sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        position: relative;
+    }
+    
+    ul.nav-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 15px 15px;
+    }
+    
+    ul.nav-menu a {
+        padding: 8px 14px;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        border-radius: 6px;
+    }
+    
+    ul.nav-menu a:hover {
+        border-left-color: transparent;
+        border-bottom-color: var(--color-secondary);
+        padding-left: 14px;
+    }
+    
+    ul.nav-menu a.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--color-primary);
+    }
+    
+    #content {
+        padding: 20px;
+    }
+}
+
+</style>
 </head>
 
 <body>

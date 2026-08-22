@@ -1,0 +1,19 @@
+{
+  "name": "php-projects-explorer",
+  "version": "1.0.0",
+  "description": "Interactive PHP Projects Explorer, Code Inspector & Documentation Portal",
+  "main": "index.html",
+  "scripts": {
+    "scan": "node generate_portal.js",
+    "build": "npm run scan"
+  },
+  "keywords": [
+    "php",
+    "mysql",
+    "backend",
+    "docker",
+    "portfolio"
+  ],
+  "author": "Kamil",
+  "license": "ISC"
+}

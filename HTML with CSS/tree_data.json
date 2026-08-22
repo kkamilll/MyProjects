@@ -5,7 +5,7 @@
     "path": "3_proste_zadania",
     "htmlCount": 3,
     "mainHtml": "3_proste_zadania/Formularz z danymi/zad1.html",
-    "totalFiles": 8,
+    "totalFiles": 12,
     "children": [
       {
         "name": "Formularz z danymi",
@@ -13,7 +13,7 @@
         "path": "3_proste_zadania/Formularz z danymi",
         "htmlCount": 1,
         "mainHtml": "3_proste_zadania/Formularz z danymi/zad1.html",
-        "totalFiles": 4,
+        "totalFiles": 5,
         "children": [
           {
             "name": "1.jpg",
@@ -43,6 +43,15 @@
             "mtime": "2018-10-04T19:19:00.000Z"
           },
           {
+            "name": "README.md",
+            "type": "file",
+            "path": "3_proste_zadania/Formularz z danymi/README.md",
+            "size": 246,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:01:51.010Z"
+          },
+          {
             "name": "zad1.html",
             "type": "file",
             "path": "3_proste_zadania/Formularz z danymi/zad1.html",
@@ -59,8 +68,17 @@
         "path": "3_proste_zadania/Niebieskie",
         "htmlCount": 1,
         "mainHtml": "3_proste_zadania/Niebieskie/zad2.html",
-        "totalFiles": 2,
+        "totalFiles": 3,
         "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "3_proste_zadania/Niebieskie/README.md",
+            "size": 215,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:01:54.929Z"
+          },
           {
             "name": "zad2.html",
             "type": "file",
@@ -87,8 +105,17 @@
         "path": "3_proste_zadania/Zielone",
         "htmlCount": 1,
         "mainHtml": "3_proste_zadania/Zielone/zad3.html",
-        "totalFiles": 2,
+        "totalFiles": 3,
         "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "3_proste_zadania/Zielone/README.md",
+            "size": 215,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:01:58.645Z"
+          },
           {
             "name": "zad3.html",
             "type": "file",
@@ -108,6 +135,15 @@
             "mtime": "2018-10-04T19:18:48.000Z"
           }
         ]
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "3_proste_zadania/README.md",
+        "size": 735,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:20.550Z"
       }
     ]
   },
@@ -117,7 +153,7 @@
     "path": "formularze",
     "htmlCount": 1,
     "mainHtml": "formularze/index.html",
-    "totalFiles": 1,
+    "totalFiles": 2,
     "children": [
       {
         "name": "index.html",
@@ -127,6 +163,15 @@
         "ext": ".html",
         "isHtml": true,
         "mtime": "2026-04-29T18:49:25.407Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "formularze/README.md",
+        "size": 582,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:27.317Z"
       }
     ]
   },
@@ -136,7 +181,7 @@
     "path": "plany_lekcji",
     "htmlCount": 2,
     "mainHtml": "plany_lekcji/plan1/index.html",
-    "totalFiles": 2,
+    "totalFiles": 5,
     "children": [
       {
         "name": "plan1",
@@ -144,7 +189,7 @@
         "path": "plany_lekcji/plan1",
         "htmlCount": 1,
         "mainHtml": "plany_lekcji/plan1/index.html",
-        "totalFiles": 1,
+        "totalFiles": 2,
         "children": [
           {
             "name": "index.html",
@@ -154,6 +199,15 @@
             "ext": ".html",
             "isHtml": true,
             "mtime": "2025-12-13T19:12:14.535Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "plany_lekcji/plan1/README.md",
+            "size": 202,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:02.623Z"
           }
         ]
       },
@@ -163,7 +217,7 @@
         "path": "plany_lekcji/plan2",
         "htmlCount": 1,
         "mainHtml": "plany_lekcji/plan2/index.html",
-        "totalFiles": 1,
+        "totalFiles": 2,
         "children": [
           {
             "name": "index.html",
@@ -173,8 +227,26 @@
             "ext": ".html",
             "isHtml": true,
             "mtime": "2026-01-30T11:18:01.418Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "plany_lekcji/plan2/README.md",
+            "size": 229,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:05.949Z"
           }
         ]
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "plany_lekcji/README.md",
+        "size": 559,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:31.942Z"
       }
     ]
   },
@@ -184,7 +256,7 @@
     "path": "strona_samouczek",
     "htmlCount": 9,
     "mainHtml": "strona_samouczek/index.html",
-    "totalFiles": 21,
+    "totalFiles": 22,
     "children": [
       {
         "name": "img",
@@ -299,82 +371,91 @@
         "name": "alt_i_start.html",
         "type": "file",
         "path": "strona_samouczek/alt_i_start.html",
-        "size": 1891,
+        "size": 3610,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.840Z"
+        "mtime": "2026-08-22T11:25:17.232Z"
       },
       {
         "name": "cytaty.html",
         "type": "file",
         "path": "strona_samouczek/cytaty.html",
-        "size": 2550,
+        "size": 4289,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.841Z"
+        "mtime": "2026-08-22T11:25:17.232Z"
       },
       {
         "name": "hiperlacza.html",
         "type": "file",
         "path": "strona_samouczek/hiperlacza.html",
-        "size": 1954,
+        "size": 3671,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.841Z"
+        "mtime": "2026-08-22T11:25:17.233Z"
       },
       {
         "name": "ikona.html",
         "type": "file",
         "path": "strona_samouczek/ikona.html",
-        "size": 2314,
+        "size": 4068,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.844Z"
+        "mtime": "2026-08-22T11:25:17.233Z"
       },
       {
         "name": "index.html",
         "type": "file",
         "path": "strona_samouczek/index.html",
-        "size": 1823,
+        "size": 3558,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.844Z"
+        "mtime": "2026-08-22T11:25:17.234Z"
       },
       {
         "name": "linie_hr.html",
         "type": "file",
         "path": "strona_samouczek/linie_hr.html",
-        "size": 2128,
+        "size": 3862,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.845Z"
+        "mtime": "2026-08-22T11:25:17.234Z"
       },
       {
         "name": "multimedia.html",
         "type": "file",
         "path": "strona_samouczek/multimedia.html",
-        "size": 2016,
+        "size": 3717,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.846Z"
+        "mtime": "2026-08-22T11:25:17.235Z"
       },
       {
         "name": "odsylacze.html",
         "type": "file",
         "path": "strona_samouczek/odsylacze.html",
-        "size": 1949,
+        "size": 3665,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.848Z"
+        "mtime": "2026-08-22T11:25:17.235Z"
       },
       {
         "name": "poczta.html",
         "type": "file",
         "path": "strona_samouczek/poczta.html",
-        "size": 2104,
+        "size": 3836,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.849Z"
+        "mtime": "2026-08-22T11:25:17.236Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "strona_samouczek/README.md",
+        "size": 987,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:36.577Z"
       },
       {
         "name": "style.css",
@@ -393,7 +474,7 @@
     "path": "strona_skra",
     "htmlCount": 21,
     "mainHtml": "strona_skra/strona_skra/index.html",
-    "totalFiles": 130,
+    "totalFiles": 129,
     "children": [
       {
         "name": "strona_skra",
@@ -401,7 +482,7 @@
         "path": "strona_skra/strona_skra",
         "htmlCount": 14,
         "mainHtml": "strona_skra/strona_skra/index.html",
-        "totalFiles": 72,
+        "totalFiles": 71,
         "children": [
           {
             "name": "1.JPG",
@@ -641,37 +722,37 @@
             "name": "aktu.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu.html",
-            "size": 3311,
+            "size": 9388,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-29T18:52:48.704Z"
+            "mtime": "2026-08-22T11:25:17.238Z"
           },
           {
             "name": "aktu2.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu2.html",
-            "size": 4028,
+            "size": 9706,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:59.471Z"
+            "mtime": "2026-08-22T11:25:17.238Z"
           },
           {
             "name": "aktu3.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu3.html",
-            "size": 3498,
+            "size": 9555,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-29T18:52:48.704Z"
+            "mtime": "2026-08-22T11:25:17.239Z"
           },
           {
             "name": "aktu4.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu4.html",
-            "size": 2814,
+            "size": 8826,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-29T18:52:48.703Z"
+            "mtime": "2026-08-22T11:25:17.239Z"
           },
           {
             "name": "as.jpg",
@@ -731,19 +812,19 @@
             "name": "index.html",
             "type": "file",
             "path": "strona_skra/strona_skra/index.html",
-            "size": 3749,
+            "size": 9323,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.821Z"
+            "mtime": "2026-08-22T11:25:17.240Z"
           },
           {
             "name": "Kadra.html",
             "type": "file",
             "path": "strona_skra/strona_skra/Kadra.html",
-            "size": 2557,
+            "size": 8265,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.823Z"
+            "mtime": "2026-08-22T11:25:17.240Z"
           },
           {
             "name": "kk.jpg",
@@ -767,10 +848,10 @@
             "name": "kontakt.html",
             "type": "file",
             "path": "strona_skra/strona_skra/kontakt.html",
-            "size": 3184,
+            "size": 8793,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.789Z"
+            "mtime": "2026-08-22T11:25:17.241Z"
           },
           {
             "name": "libero.JPG",
@@ -803,10 +884,10 @@
             "name": "neew.html",
             "type": "file",
             "path": "strona_skra/strona_skra/neew.html",
-            "size": 3475,
+            "size": 9531,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-29T18:52:48.703Z"
+            "mtime": "2026-08-22T11:25:17.242Z"
           },
           {
             "name": "o.jpg",
@@ -816,15 +897,6 @@
             "ext": ".jpg",
             "isHtml": false,
             "mtime": "2018-10-28T08:07:26.000Z"
-          },
-          {
-            "name": "package.json",
-            "type": "file",
-            "path": "strona_skra/strona_skra/package.json",
-            "size": 215,
-            "ext": ".json",
-            "isHtml": false,
-            "mtime": "2026-06-25T13:41:55.417Z"
           },
           {
             "name": "przyjecie.JPG",
@@ -866,10 +938,10 @@
             "name": "README.md",
             "type": "file",
             "path": "strona_skra/strona_skra/README.md",
-            "size": 3808,
+            "size": 220,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-06-25T13:45:11.910Z"
+            "mtime": "2026-08-22T11:02:09.869Z"
           },
           {
             "name": "relo.JPG",
@@ -893,10 +965,10 @@
             "name": "skroty.html",
             "type": "file",
             "path": "strona_skra/strona_skra/skroty.html",
-            "size": 3025,
+            "size": 8517,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-25T13:42:15.722Z"
+            "mtime": "2026-08-22T11:25:17.242Z"
           },
           {
             "name": "srodek.JPG",
@@ -947,10 +1019,10 @@
             "name": "tabela.html",
             "type": "file",
             "path": "strona_skra/strona_skra/tabela.html",
-            "size": 1679,
+            "size": 7439,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.758Z"
+            "mtime": "2026-08-22T11:25:17.243Z"
           },
           {
             "name": "tllo.jpg",
@@ -1010,37 +1082,37 @@
             "name": "wyniki.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki.html",
-            "size": 2209,
+            "size": 7933,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.837Z"
+            "mtime": "2026-08-22T11:25:17.243Z"
           },
           {
             "name": "wyniki2.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki2.html",
-            "size": 2133,
+            "size": 7853,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.841Z"
+            "mtime": "2026-08-22T11:25:17.244Z"
           },
           {
             "name": "wyniki3.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki3.html",
-            "size": 2224,
+            "size": 7948,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:59.453Z"
+            "mtime": "2026-08-22T11:25:17.245Z"
           },
           {
             "name": "wyniki4.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki4.html",
-            "size": 1955,
+            "size": 7697,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:59.442Z"
+            "mtime": "2026-08-22T11:25:17.245Z"
           },
           {
             "name": "zdj.jpg",
@@ -1059,7 +1131,7 @@
         "path": "strona_skra/strona_skra_2",
         "htmlCount": 7,
         "mainHtml": "strona_skra/strona_skra_2/index.html",
-        "totalFiles": 58,
+        "totalFiles": 57,
         "children": [
           {
             "name": "artur_szalpuk.jpg",
@@ -1137,19 +1209,19 @@
             "name": "index.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/index.html",
-            "size": 3372,
+            "size": 25279,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:31:47.301Z"
+            "mtime": "2026-08-22T11:25:17.246Z"
           },
           {
             "name": "kadra.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/kadra.html",
-            "size": 2679,
+            "size": 24586,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:31:55.721Z"
+            "mtime": "2026-08-22T11:25:17.247Z"
           },
           {
             "name": "karol_klos.jpg",
@@ -1398,19 +1470,19 @@
             "name": "kontakt.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/kontakt.html",
-            "size": 3724,
+            "size": 25359,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:32:06.699Z"
+            "mtime": "2026-08-22T11:25:17.247Z"
           },
           {
             "name": "layout.js",
             "type": "file",
             "path": "strona_skra/strona_skra_2/layout.js",
-            "size": 4091,
+            "size": 4045,
             "ext": ".js",
             "isHtml": false,
-            "mtime": "2026-06-24T13:31:10.839Z"
+            "mtime": "2026-08-20T15:18:36.508Z"
           },
           {
             "name": "libero.jpg",
@@ -1452,19 +1524,10 @@
             "name": "news.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/news.html",
-            "size": 13466,
+            "size": 35373,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:39:32.909Z"
-          },
-          {
-            "name": "package.json",
-            "type": "file",
-            "path": "strona_skra/strona_skra_2/package.json",
-            "size": 327,
-            "ext": ".json",
-            "isHtml": false,
-            "mtime": "2026-06-25T13:34:09.775Z"
+            "mtime": "2026-08-22T11:25:17.248Z"
           },
           {
             "name": "przyjmujacy.jpg",
@@ -1479,10 +1542,10 @@
             "name": "README.md",
             "type": "file",
             "path": "strona_skra/strona_skra_2/README.md",
-            "size": 2353,
+            "size": 200,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-06-25T13:34:14.418Z"
+            "mtime": "2026-08-22T11:02:13.513Z"
           },
           {
             "name": "rozgrywajacy.jpg",
@@ -1515,10 +1578,10 @@
             "name": "skroty.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/skroty.html",
-            "size": 3569,
+            "size": 25476,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:31:16.007Z"
+            "mtime": "2026-08-22T11:25:17.248Z"
           },
           {
             "name": "srodkowi.jpg",
@@ -1560,19 +1623,19 @@
             "name": "tabela.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/tabela.html",
-            "size": 1468,
+            "size": 23375,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:32:03.021Z"
+            "mtime": "2026-08-22T11:25:17.249Z"
           },
           {
             "name": "wyniki.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/wyniki.html",
-            "size": 5235,
+            "size": 27142,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:35:44.774Z"
+            "mtime": "2026-08-22T11:25:17.250Z"
           },
           {
             "name": "zawodnicy_skra.jpg",
@@ -1584,6 +1647,15 @@
             "mtime": "2018-10-27T20:27:58.000Z"
           }
         ]
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "strona_skra/README.md",
+        "size": 687,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:40.730Z"
       }
     ]
   },
@@ -1593,25 +1665,16 @@
     "path": "strona_tutorial",
     "htmlCount": 1,
     "mainHtml": "strona_tutorial/index.html",
-    "totalFiles": 5,
+    "totalFiles": 4,
     "children": [
       {
         "name": "index.html",
         "type": "file",
         "path": "strona_tutorial/index.html",
-        "size": 7618,
+        "size": 10306,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-25T13:26:22.824Z"
-      },
-      {
-        "name": "package.json",
-        "type": "file",
-        "path": "strona_tutorial/package.json",
-        "size": 158,
-        "ext": ".json",
-        "isHtml": false,
-        "mtime": "2026-06-25T13:32:11.685Z"
+        "mtime": "2026-08-22T11:25:17.251Z"
       },
       {
         "name": "panda.jpg",
@@ -1626,10 +1689,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_tutorial/README.md",
-        "size": 3515,
+        "size": 1584,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-06-25T13:32:16.984Z"
+        "mtime": "2026-08-22T11:01:17.690Z"
       },
       {
         "name": "style.css",
@@ -1648,7 +1711,7 @@
     "path": "strony_siatkowka",
     "htmlCount": 2,
     "mainHtml": "strony_siatkowka/strona_siatkowka/index.html",
-    "totalFiles": 15,
+    "totalFiles": 16,
     "children": [
       {
         "name": "strona_siatkowka",
@@ -1656,16 +1719,16 @@
         "path": "strony_siatkowka/strona_siatkowka",
         "htmlCount": 1,
         "mainHtml": "strony_siatkowka/strona_siatkowka/index.html",
-        "totalFiles": 6,
+        "totalFiles": 4,
         "children": [
           {
             "name": "index.html",
             "type": "file",
             "path": "strony_siatkowka/strona_siatkowka/index.html",
-            "size": 12778,
+            "size": 37505,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-27T20:11:06.932Z"
+            "mtime": "2026-08-22T11:25:17.251Z"
           },
           {
             "name": "mecz-polska-iran.jpg",
@@ -1675,24 +1738,6 @@
             "ext": ".jpg",
             "isHtml": false,
             "mtime": "2018-09-17T11:27:16.000Z"
-          },
-          {
-            "name": "package-lock.json",
-            "type": "file",
-            "path": "strony_siatkowka/strona_siatkowka/package-lock.json",
-            "size": 31240,
-            "ext": ".json",
-            "isHtml": false,
-            "mtime": "2026-06-27T20:16:06.067Z"
-          },
-          {
-            "name": "package.json",
-            "type": "file",
-            "path": "strony_siatkowka/strona_siatkowka/package.json",
-            "size": 281,
-            "ext": ".json",
-            "isHtml": false,
-            "mtime": "2026-06-27T20:15:14.260Z"
           },
           {
             "name": "README.md",
@@ -1715,12 +1760,31 @@
         ]
       },
       {
+        "name": "strona_siatkowka_1",
+        "type": "dir",
+        "path": "strony_siatkowka/strona_siatkowka_1",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_1/README.md",
+            "size": 185,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:17.965Z"
+          }
+        ]
+      },
+      {
         "name": "strona_siatkowka_2",
         "type": "dir",
         "path": "strony_siatkowka/strona_siatkowka_2",
         "htmlCount": 1,
         "mainHtml": "strony_siatkowka/strona_siatkowka_2/index.html",
-        "totalFiles": 9,
+        "totalFiles": 10,
         "children": [
           {
             "name": "3.jpg",
@@ -1802,8 +1866,26 @@
             "ext": ".jpg",
             "isHtml": false,
             "mtime": "2018-09-22T14:56:12.000Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_2/README.md",
+            "size": 228,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:22.443Z"
           }
         ]
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "strony_siatkowka/README.md",
+        "size": 630,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:46.091Z"
       }
     ]
   },
@@ -1813,7 +1895,7 @@
     "path": "uklady",
     "htmlCount": 9,
     "mainHtml": "uklady/example/index.html",
-    "totalFiles": 12,
+    "totalFiles": 16,
     "children": [
       {
         "name": "example",
@@ -1821,34 +1903,43 @@
         "path": "uklady/example",
         "htmlCount": 3,
         "mainHtml": "uklady/example/index.html",
-        "totalFiles": 4,
+        "totalFiles": 5,
         "children": [
           {
             "name": "index.html",
             "type": "file",
             "path": "uklady/example/index.html",
-            "size": 768,
+            "size": 1674,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:29:36.103Z"
+            "mtime": "2026-08-22T11:25:17.253Z"
           },
           {
             "name": "kontakt.html",
             "type": "file",
             "path": "uklady/example/kontakt.html",
-            "size": 809,
+            "size": 1715,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:29:40.519Z"
+            "mtime": "2026-08-22T11:25:17.253Z"
           },
           {
             "name": "onas.html",
             "type": "file",
             "path": "uklady/example/onas.html",
-            "size": 746,
+            "size": 1652,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:29:43.982Z"
+            "mtime": "2026-08-22T11:25:17.254Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady/example/README.md",
+            "size": 240,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:26.197Z"
           },
           {
             "name": "style.css",
@@ -1867,43 +1958,52 @@
         "path": "uklady/example2",
         "htmlCount": 4,
         "mainHtml": "uklady/example2/index.html",
-        "totalFiles": 5,
+        "totalFiles": 6,
         "children": [
           {
             "name": "index.html",
             "type": "file",
             "path": "uklady/example2/index.html",
-            "size": 1101,
+            "size": 3100,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:40:34.218Z"
+            "mtime": "2026-08-22T11:25:17.254Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady/example2/README.md",
+            "size": 197,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:30.051Z"
           },
           {
             "name": "strona1.html",
             "type": "file",
             "path": "uklady/example2/strona1.html",
-            "size": 1026,
+            "size": 3021,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:40:40.009Z"
+            "mtime": "2026-08-22T11:25:17.255Z"
           },
           {
             "name": "strona2.html",
             "type": "file",
             "path": "uklady/example2/strona2.html",
-            "size": 1015,
+            "size": 3010,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:40:44.254Z"
+            "mtime": "2026-08-22T11:25:17.256Z"
           },
           {
             "name": "strona3.html",
             "type": "file",
             "path": "uklady/example2/strona3.html",
-            "size": 1029,
+            "size": 3024,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:40:47.735Z"
+            "mtime": "2026-08-22T11:25:17.256Z"
           },
           {
             "name": "style.css",
@@ -1922,7 +2022,7 @@
         "path": "uklady/tabele_i_divy",
         "htmlCount": 2,
         "mainHtml": "uklady/tabele_i_divy/divy.html",
-        "totalFiles": 3,
+        "totalFiles": 4,
         "children": [
           {
             "name": "divy.html",
@@ -1932,6 +2032,15 @@
             "ext": ".html",
             "isHtml": true,
             "mtime": "2026-04-26T17:49:03.379Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady/tabele_i_divy/README.md",
+            "size": 254,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:34.020Z"
           },
           {
             "name": "reklama.jpg",
@@ -1952,6 +2061,15 @@
             "mtime": "2026-04-26T17:49:03.404Z"
           }
         ]
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "uklady/README.md",
+        "size": 813,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:55.619Z"
       }
     ]
   },
@@ -1961,8 +2079,46 @@
     "path": "uklady_marquee",
     "htmlCount": 1,
     "mainHtml": "uklady_marquee/index.html",
-    "totalFiles": 2,
+    "totalFiles": 5,
     "children": [
+      {
+        "name": "uklad_1",
+        "type": "dir",
+        "path": "uklady_marquee/uklad_1",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady_marquee/uklad_1/README.md",
+            "size": 196,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:37.686Z"
+          }
+        ]
+      },
+      {
+        "name": "uklad_2",
+        "type": "dir",
+        "path": "uklady_marquee/uklad_2",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady_marquee/uklad_2/README.md",
+            "size": 202,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:41.347Z"
+          }
+        ]
+      },
       {
         "name": "index.html",
         "type": "file",
@@ -1980,6 +2136,15 @@
         "ext": ".jpg",
         "isHtml": false,
         "mtime": "2018-05-15T11:34:30.000Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "uklady_marquee/README.md",
+        "size": 347,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:59.295Z"
       }
     ]
   },
@@ -1989,16 +2154,73 @@
     "path": "uklady_obrazek",
     "htmlCount": 1,
     "mainHtml": "uklady_obrazek/index.html",
-    "totalFiles": 3,
+    "totalFiles": 7,
     "children": [
+      {
+        "name": "uklad_1",
+        "type": "dir",
+        "path": "uklady_obrazek/uklad_1",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady_obrazek/uklad_1/README.md",
+            "size": 193,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:45.121Z"
+          }
+        ]
+      },
+      {
+        "name": "uklad_2",
+        "type": "dir",
+        "path": "uklady_obrazek/uklad_2",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady_obrazek/uklad_2/README.md",
+            "size": 185,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:48.639Z"
+          }
+        ]
+      },
+      {
+        "name": "uklad_3",
+        "type": "dir",
+        "path": "uklady_obrazek/uklad_3",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady_obrazek/uklad_3/README.md",
+            "size": 198,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:52.523Z"
+          }
+        ]
+      },
       {
         "name": "index.html",
         "type": "file",
         "path": "uklady_obrazek/index.html",
-        "size": 2109,
+        "size": 4644,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-24T13:45:49.277Z"
+        "mtime": "2026-08-22T11:25:17.257Z"
       },
       {
         "name": "obrazek.png",
@@ -2008,6 +2230,15 @@
         "ext": ".png",
         "isHtml": false,
         "mtime": "2026-01-26T20:01:41.037Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "uklady_obrazek/README.md",
+        "size": 443,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:20:03.951Z"
       },
       {
         "name": "style.css",

@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
   <style>
     :root {
       --bg-base: #06090f;
@@ -129,7 +130,7 @@
       gap: 0.8rem;
     }
 
-    /* Wyszukiwarka */
+    /* Search box */
     .search-box {
       position: relative;
       display: flex;
@@ -186,6 +187,7 @@
       align-items: center;
       gap: 0.4rem;
       transition: all 0.15s ease;
+      text-decoration: none;
     }
 
     .tool-btn:hover {
@@ -224,21 +226,22 @@
     .tree-row {
       display: flex;
       align-items: center;
-      padding: 0.42rem 0.75rem;
+      padding: 0.38rem 0.75rem;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: background 0.15s ease;
       gap: 0.6rem;
-      text-decoration: none;
       color: inherit;
-      min-height: 42px;
+      min-height: 38px;
+      width: 100%;
+      flex-wrap: nowrap;
     }
 
     .tree-row:hover {
       background: var(--bg-hover);
     }
 
-    /* Strzałka rozwijania */
+    /* Toggle arrow */
     .folder-toggle {
       width: 14px;
       height: 14px;
@@ -250,11 +253,18 @@
       line-height: 1;
       transition: transform 0.15s ease;
       user-select: none;
+      flex-shrink: 0;
     }
 
     .folder-toggle.collapsed {
       transform: rotate(-90deg);
       color: #4a5c78;
+    }
+
+    .node-spacer {
+      width: 14px;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     .node-icon {
@@ -276,18 +286,33 @@
     }
 
     .tree-row.is-file .node-name {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .tree-row.is-file.is-executable .node-name {
       color: #38bdf8;
       font-weight: 500;
     }
 
-    .tree-row.is-file:hover .node-name {
+    .tree-row.is-file.is-executable:hover .node-name {
       color: #67e8f9;
+      text-decoration: underline;
+    }
+
+    .tree-row.is-file.is-readme .node-name {
+      color: #f1f5f9;
+      font-weight: 500;
+    }
+
+    .tree-row.is-file.is-readme:hover .node-name {
+      color: var(--accent-cyan);
       text-decoration: underline;
     }
 
     .node-meta {
       margin-left: auto;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 0.75rem;
       flex-shrink: 0;
@@ -306,7 +331,7 @@
       gap: 0.5rem;
     }
 
-    /* Przycisk ZIP (bursztynowy) */
+    /* ZIP button (amber) */
     .zip-btn {
       display: inline-flex;
       align-items: center;
@@ -343,7 +368,7 @@
       100% { opacity: 1; }
     }
 
-    /* Przycisk Otwórz / Uruchom (cyjanowy) */
+    /* Launch / Open button (cyan) */
     .launch-btn {
       display: inline-flex;
       align-items: center;
@@ -369,7 +394,32 @@
       box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
     }
 
-    /* Drzewo dzieci i linia pionowa (Guide Line) */
+    /* README preview badge button */
+    .readme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .readme-badge:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+
+    /* Tree children and Guide Line */
     .tree-children {
       display: none;
       position: relative;
@@ -383,7 +433,6 @@
       position: relative;
     }
 
-    /* Pionowa linia struktury */
     .tree-guide-line {
       position: absolute;
       top: 0;
@@ -393,7 +442,6 @@
       pointer-events: none;
     }
 
-    /* Empty search state */
     .empty-search {
       padding: 2.5rem 1rem;
       text-align: center;
@@ -420,6 +468,179 @@
       z-index: 9999;
     }
 
+    /* README Modal */
+    .preview-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .preview-modal-overlay.open {
+      display: flex;
+    }
+
+    .preview-modal-card {
+      background: #0d121f;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 900px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+      overflow: hidden;
+      animation: modal-appear 0.2s ease-out;
+    }
+
+    @keyframes modal-appear {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .preview-header {
+      padding: 0.9rem 1.25rem;
+      background: #111728;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .preview-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow: hidden;
+    }
+
+    .preview-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-path {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .preview-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex-grow: 1;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    .markdown-body {
+      font-family: var(--font-sans);
+      color: #cbd5e1;
+    }
+
+    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+      color: #ffffff;
+      margin-top: 1.2rem;
+      margin-bottom: 0.6rem;
+      font-family: var(--font-mono);
+    }
+
+    .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.4rem; }
+    .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.3rem; }
+    .markdown-body h3 { font-size: 1.1rem; }
+
+    .markdown-body p, .markdown-body ul, .markdown-body ol {
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body ul, .markdown-body ol {
+      padding-left: 1.5rem;
+    }
+
+    .markdown-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .markdown-body code {
+      font-family: var(--font-mono);
+      background: #060910;
+      border: 1px solid var(--border-line);
+      color: var(--accent-cyan);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    .markdown-body pre {
+      background: #060910;
+      border: 1px solid var(--border-line);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #e2e8f0;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .markdown-body th, .markdown-body td {
+      border: 1px solid var(--border-line);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+
+    .markdown-body th {
+      background: #0f1628;
+      color: #fff;
+    }
+
+    .markdown-body blockquote {
+      border-left: 3px solid var(--accent-cyan);
+      padding-left: 1rem;
+      margin: 1rem 0;
+      color: #94a3b8;
+    }
+
+    .markdown-body hr {
+      border: none;
+      height: 1px;
+      background: var(--border-line);
+      margin: 1.5rem 0;
+    }
+
     @media (max-width: 768px) {
       .app-container {
         padding: 0.5rem;
@@ -439,10 +660,13 @@
         width: 160px;
       }
       .tree-row {
-        padding: 0.4rem 0.5rem;
+        padding: 0.35rem 0.5rem;
       }
       .file-size {
         display: none;
+      }
+      .preview-modal-overlay {
+        padding: 0.5rem;
       }
     }
   </style>
@@ -463,6 +687,9 @@
             <input type="text" id="filter-input" placeholder="Search files..." autocomplete="off">
           </div>
           <div class="btn-group">
+            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Section Documentation">
+              <span class="icon-sym">📝</span> README
+            </button>
             <button class="tool-btn" id="expand-all-btn" title="Expand all folders">
               <span class="icon-sym">+</span> Expand
             </button>
@@ -477,6 +704,29 @@
     <main class="explorer-window">
       <div class="explorer-content" id="content-container"></div>
     </main>
+  </div>
+
+  <!-- README Modal -->
+  <div class="preview-modal-overlay" id="previewModal" onclick="closePreviewModal(event)">
+    <div class="preview-modal-card" onclick="event.stopPropagation()">
+      <div class="preview-header">
+        <div class="preview-title-wrap">
+          <span style="font-size: 1.3rem;">📝</span>
+          <div>
+            <div class="preview-title" id="previewFileName">README.md</div>
+            <div class="preview-path" id="previewFilePath">JAVASCRIPT/README.md</div>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Copy</button>
+          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Download</a>
+          <button class="tool-btn" onclick="closePreviewModal()">❌ Close</button>
+        </div>
+      </div>
+      <div class="preview-body" id="previewBody">
+        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>
+      </div>
+    </div>
   </div>
 
   <div id="zip-toast">
@@ -498,19 +748,19 @@
         "name": "index.html",
         "type": "file",
         "path": "kalkulator/index.html",
-        "size": 1481,
+        "size": 4533,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-02-16T17:40:22.717Z"
+        "mtime": "2026-08-22T11:23:45.040Z"
       },
       {
         "name": "README.md",
         "type": "file",
         "path": "kalkulator/README.md",
-        "size": 1987,
+        "size": 1939,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-06-29T20:35:07.773Z"
+        "mtime": "2026-08-22T10:59:59.440Z"
       },
       {
         "name": "script.js",
@@ -544,37 +794,37 @@
         "name": "1.html",
         "type": "file",
         "path": "proste_zadania/1.html",
-        "size": 3005,
+        "size": 3545,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T11:24:43.944Z"
+        "mtime": "2026-08-22T11:23:00.891Z"
       },
       {
         "name": "2.html",
         "type": "file",
         "path": "proste_zadania/2.html",
-        "size": 3670,
+        "size": 4172,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T11:24:50.789Z"
+        "mtime": "2026-08-22T11:23:06.970Z"
       },
       {
         "name": "3.html",
         "type": "file",
         "path": "proste_zadania/3.html",
-        "size": 4649,
+        "size": 5070,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T11:24:59.372Z"
+        "mtime": "2026-08-22T11:23:15.811Z"
       },
       {
         "name": "index.html",
         "type": "file",
         "path": "proste_zadania/index.html",
-        "size": 3676,
+        "size": 6116,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T11:16:11.946Z"
+        "mtime": "2026-08-22T11:22:52.441Z"
       },
       {
         "name": "README.md",
@@ -1156,64 +1406,64 @@
         "name": "druga.html",
         "type": "file",
         "path": "strona_kurs/druga.html",
-        "size": 3089,
+        "size": 14803,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:20.131Z"
+        "mtime": "2026-08-22T11:25:17.217Z"
       },
       {
         "name": "film.html",
         "type": "file",
         "path": "strona_kurs/film.html",
-        "size": 3293,
+        "size": 15007,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:42.009Z"
+        "mtime": "2026-08-22T11:25:17.222Z"
       },
       {
         "name": "fotomontaz.html",
         "type": "file",
         "path": "strona_kurs/fotomontaz.html",
-        "size": 2913,
+        "size": 14627,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:32.363Z"
+        "mtime": "2026-08-22T11:25:17.223Z"
       },
       {
         "name": "fraktale.html",
         "type": "file",
         "path": "strona_kurs/fraktale.html",
-        "size": 2581,
+        "size": 14295,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:28.168Z"
+        "mtime": "2026-08-22T11:25:17.223Z"
       },
       {
         "name": "glowna.html",
         "type": "file",
         "path": "strona_kurs/glowna.html",
-        "size": 4184,
+        "size": 15898,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:11.989Z"
+        "mtime": "2026-08-22T11:25:17.224Z"
       },
       {
         "name": "index.html",
         "type": "file",
         "path": "strona_kurs/index.html",
-        "size": 10322,
+        "size": 33269,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T12:08:34.899Z"
+        "mtime": "2026-08-22T11:25:17.225Z"
       },
       {
         "name": "kontakt.html",
         "type": "file",
         "path": "strona_kurs/kontakt.html",
-        "size": 3304,
+        "size": 26251,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-19T12:08:13.450Z"
+        "mtime": "2026-08-22T11:25:17.226Z"
       },
       {
         "name": "main.css",
@@ -1228,10 +1478,10 @@
         "name": "pierwsza.html",
         "type": "file",
         "path": "strona_kurs/pierwsza.html",
-        "size": 4003,
+        "size": 15717,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:16.180Z"
+        "mtime": "2026-08-22T11:25:17.227Z"
       },
       {
         "name": "przygot_mapy1.pdf",
@@ -1273,28 +1523,28 @@
         "name": "tabela.html",
         "type": "file",
         "path": "strona_kurs/tabela.html",
-        "size": 2237,
+        "size": 13951,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:35.925Z"
+        "mtime": "2026-08-22T11:25:17.227Z"
       },
       {
         "name": "trzecia.html",
         "type": "file",
         "path": "strona_kurs/trzecia.html",
-        "size": 3348,
+        "size": 15062,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:39:24.375Z"
+        "mtime": "2026-08-22T11:25:17.228Z"
       },
       {
         "name": "zdjecia.html",
         "type": "file",
         "path": "strona_kurs/zdjecia.html",
-        "size": 5597,
+        "size": 10875,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-30T21:38:46.963Z"
+        "mtime": "2026-08-22T11:25:17.228Z"
       }
     ]
   },
@@ -1310,10 +1560,10 @@
         "name": "index.html",
         "type": "file",
         "path": "strona_test/index.html",
-        "size": 17830,
+        "size": 23358,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-01-29T21:02:07.617Z"
+        "mtime": "2026-08-22T11:25:48.387Z"
       },
       {
         "name": "README.md",
@@ -1337,25 +1587,24 @@
         "name": "style.css",
         "type": "file",
         "path": "strona_test/style.css",
-        "size": 2009,
+        "size": 3882,
         "ext": ".css",
         "isHtml": false,
-        "mtime": "2026-01-29T21:02:20.797Z"
+        "mtime": "2026-08-22T11:25:54.852Z"
       }
     ]
-  },
-  {
-    "name": "README.md",
-    "type": "file",
-    "path": "README.md",
-    "size": 5138,
-    "ext": ".md",
-    "isHtml": false,
-    "mtime": "2026-08-19T12:08:07.743Z"
   }
 ];
+    const README_DATA = {
+  "README.md": "# ⚡ JavaScript Projects Explorer\n\n> **My personal collection of JavaScript projects, featured in an interactive directory tree explorer with live previews.**\n\n---\n\n## 🚀 Overview\n\nWelcome to my personal collection of **JavaScript projects**, web applications, and interactive coding exercises! This repository brings together a variety of JavaScript implementations—ranging from practical DOM exercises and algorithmic tasks to full-featured interactive web apps—all organized within a custom **interactive directory tree explorer**.\n\nWith this explorer, you can effortlessly browse the codebase, inspect JavaScript logic alongside HTML/CSS, and preview every application live in real time directly in your browser.\n\n---\n\n## ✨ Key Features of the Explorer\n\n- 🌳 **Interactive Directory Tree:** Browse through all JavaScript project folders and files with a fast, collapsible tree view.\n- 👁️ **Live Interactive Previews:** Instant inline iframe preview to interact with every JavaScript application and script live.\n- 💻 **Source Code Inspector:** Inspect JavaScript (`.js`), HTML, and CSS source code with syntax formatting.\n- 🔍 **Instant Search & Filter:** Quickly filter through exercises, scripts, and components.\n- 🎨 **Modern Dark UI:** Sleek glassmorphism dark theme designed with CSS variables and custom typography.\n- ⚡ **Zero Setup Required:** Pure client-side explorer—open and run directly in any modern browser without heavy toolchains.\n\n---\n\n## 📂 Repository Structure & Projects\n\n```\nJAVASCRIPT/\n├── 📁 kalkulator/          # Modern Glassmorphic Web Calculator (OOP JavaScript)\n├── 📁 proste_zadania/      # Practical JS & DOM manipulation exercises (1.html, 2.html, 3.html, ...)\n├── 📁 strona_kurs/         # Multi-page multimedia web course & educational portal\n├── 📁 strona_test/         # Interactive test & sandbox JavaScript project\n├── 📄 index.html           # Main Directory Tree Explorer & Live Preview Dashboard\n├── 📄 app.js               # Core frontend JavaScript logic for the explorer UI\n├── 📄 style.css            # Dark mode & glassmorphic styling\n├── 📄 generate_tree.js     # Node.js scanner script to index and generate the project tree\n├── 📄 tree_data.json       # Generated metadata and structure of all projects\n└── 📄 package.json         # Project metadata and npm scripts\n```\n\n---\n\n## 🌟 Featured JavaScript Projects\n\n### 1. 🧮 [Modern Calculator Pro](./kalkulator/index.html) (`/kalkulator`)\n- **Description:** An elegant, glassmorphic web calculator engineered with clean Object-Oriented JavaScript.\n- **Highlights:**\n  - `Calculator` ES6 class architecture.\n  - Comprehensive keyboard event handling & state management.\n  - Dynamic display font scaling and precision rounding logic.\n  - Zero-division error handling and boundary limits.\n\n### 2. 📝 [JavaScript & DOM Practice Tasks](./proste_zadania/index.html) (`/proste_zadania`)\n- **Description:** A series of targeted JavaScript exercises focusing on core concepts and DOM interactions.\n- **Highlights:**\n  - Event listeners, event bubbling, and dynamic DOM rendering.\n  - Form validation and input processing.\n  - Fundamental algorithmic tasks and logic building.\n\n### 3. 🎓 [Web Course Portal](./strona_kurs/index.html) (`/strona_kurs`)\n- **Description:** A multi-page educational web portal integrating interactive JavaScript components and media.\n- **Highlights:** Dynamic interactive elements, fractal rendering, galleries, and form handling.\n\n### 4. 🧪 [Interactive Sandbox & Test Page](./strona_test/index.html) (`/strona_test`)\n- **Description:** A dedicated testing ground for prototyping new JavaScript behaviors, DOM utilities, and animations.\n\n---\n\n## 🛠️ Tech Stack\n\n- **Core Logic:** Pure Vanilla JavaScript (ES6+)\n- **Markup & Styling:** HTML5, CSS3 (CSS Grid, Flexbox, Glassmorphism, CSS Custom Properties)\n- **Fonts & Libraries:** Google Fonts (*Inter*, *Fira Code*), JSZip\n- **Automation / Scripting:** Node.js (`generate_tree.js` for project structure indexing)\n\n---\n\n## ⚡ Quick Start & Usage\n\n### 1. Open Directly in Browser\nYou can run the explorer immediately without installing any dependencies:\n\n```powershell\n# Windows PowerShell:\nstart index.html\n```\n\nOr open individual JavaScript projects directly (e.g. `start kalkulator/index.html`).\n\n### 2. Optional: Run with a Local Static Server\nIf you prefer running through a local development server:\n\n```bash\n# Using npx serve:\nnpx serve .\n\n# Or using Python:\npython -m http.server 3000\n```\n\n### 3. Update the Project Tree\nWhenever you add new JavaScript projects, tasks, or files, update the explorer metadata:\n\n```bash\nnpm run scan\n# or\nnpm run build\n```\n\nThis executes `node generate_tree.js` and refreshes `tree_data.json` and the explorer interface.\n\n---\n\n## 📜 Available Scripts\n\n| Command | Action |\n|---|---|\n| `npm run scan` | Scans directories and updates `tree_data.json` & `index.html` |\n| `npm run build` | Alias for `npm run scan` |\n\n---\n\n## 📄 License\n\nThis repository is licensed under the [ISC License](./package.json).\n",
+  "kalkulator/README.md": "# 🧮 Modern Calculator Pro\n\nA sleek, elegant web calculator featuring Glassmorphism styling, full keyboard navigation support, and dynamic font scaling.\n\n---\n\n## 🖥️ Live Preview\nOpen `index.html` directly in your browser — zero setup or dependencies required.\n\n---\n\n## ✨ Features\n\n- **Core Operations:** Addition, subtraction, multiplication, and division.\n- **Keyboard Navigation:** Complete hands-free keyboard support.\n- **Dynamic Font Scaling:** Digits auto-scale down dynamically as equation length increases.\n- **Precision Rounding:** Results rounded up to 6 decimal places with clean zero-stripping.\n- **Safety Guards:**\n  - Division by zero prevention (`Error: / 0`).\n  - Decimal point validation (prevents duplicate dots).\n  - 12-character display capacity limit.\n  - Overflow safety for large numerical values.\n- **Smart Operator Switching:** Changing operators before entering the second operand replaces the active operator without calculating prematurely.\n- **Glassmorphism UI:** Modern frosted glass backdrop filter.\n\n---\n\n## ⌨️ Keyboard Shortcuts\n\n| Key | Action |\n|---|---|\n| `0`–`9`, `.` | Input digit / decimal point |\n| `+`, `-`, `*`, `/` | Select operation |\n| `Enter` or `=` | Calculate result |\n| `Backspace` | Delete last character |\n| `Escape` | Clear all (AC) |\n\n---\n\n## 📁 File Structure\n\n```text\nkalkulator/\n├── index.html   # Calculator HTML structure\n├── styles.css   # Styles (Glassmorphism, animations, responsive design)\n├── script.js    # Calculator logic (OOP Calculator class)\n└── README.md    # Documentation\n```\n\n---\n\n## 🛠️ Tech Stack\n\n- **HTML5:** Semantic markup\n- **CSS3:** Glassmorphism, CSS Grid, custom properties (`--var`)\n- **Vanilla JavaScript:** ES6 `Calculator` class, DOM event handling\n\n---\n\n## 🚀 How to Run\n\n```bash\n# Simply launch in your default browser:\nstart index.html\n```\nOr drag and drop `index.html` into any web browser window.\n",
+  "proste_zadania/README.md": "# ⚡ JavaScript & DOM Manipulation Practice Tasks\n\nA collection of targeted algorithmic exercises, input handlers, and interactive DOM manipulation challenges written in Vanilla JavaScript.\n\n---\n\n## 📁 Included Exercises\n\n- **`index.html`:** Quick launcher dashboard linking to all exercises with problem statements and notes.\n- **`1.html` (Exercise 1):** DOM event handling, conditional logic, and element styling via JavaScript.\n- **`2.html` (Exercise 2):** Array processing, string manipulations, loops, and dynamic list generation.\n- **`3.html` (Exercise 3):** User input processing, validation, and real-time computation.\n- **`Zadania.txt`:** Original task requirements and algorithmic problem descriptions.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` (or `1.html`, `2.html`, `3.html`) directly in your web browser.\n",
+  "strona_kurs/README.md": "# 🎓 Web Development Course & Multimedia Portal\n\nA comprehensive, multi-page educational web portal integrating interactive JavaScript components, multimedia galleries, timer scripts, fractal visualizations, and modular CSS.\n\n---\n\n## 📑 Portal Pages & Modules\n\n- **`index.html`:** Main portal hub with navigation and course module overviews.\n- **`glowna.html`:** Homepage featuring course introduction, timer widgets, and interactive panels.\n- **`demo.html`:** Interactive interactive components and demonstrations.\n- **`pierwsza.html` / `druga.html` / `trzecia.html`:** Course lecture notes and structured assignments.\n- **`fraktale.html`:** Dynamic fractal renderings and graphic computations.\n- **`fotomontaz.html` & `zdjecia.html`:** Multimedia galleries with custom hover transitions.\n- **`film.html`:** Video player integration with custom player controls.\n- **`tabela.html`:** Interactive data tables and schedule views.\n- **`kontakt.html`:** Contact form with live client-side validation logic.\n\n---\n\n## 🛠️ Assets & Scripts\n- `js/timer.js`: Dynamic countdown and real-time clock scripting.\n- `css/animation.css` & `style.css`: Custom animations and responsive styles.\n- `font/`: Custom Fontello web fonts and icon packs.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` (or `glowna.html`) in your web browser.\n",
+  "strona_test/README.md": "# 🧪 Interactive Sandbox & DOM Testing Ground\n\nA dedicated experimental sandbox designed for testing new JavaScript APIs, rapid prototyping of DOM utilities, interactive event listeners, and CSS layout behaviors.\n\n---\n\n## ✨ Features\n- **`index.html`:** Interactive test harness and visual playground.\n- **`script.js`:** Experimental JavaScript functions and helper methods.\n- **`style.css`:** Flexible styling for component testing.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n"
+};
     const expandedFolders = new Set();
     let currentFilter = '';
+    let currentPreviewRawText = '';
 
     function formatSize(bytes) {
       if (!bytes || bytes === 0) return '0 B';
@@ -1389,6 +1638,72 @@
         }, duration);
       }
     }
+
+    function openProjectUrl(relPath, event) {
+      if (event) {
+        event.stopPropagation();
+      }
+      const clean = relPath.startsWith('./') ? relPath.substring(2) : relPath;
+      const pathname = window.location.pathname;
+      if (!pathname.endsWith('/') && !pathname.endsWith('.html')) {
+        window.location.href = pathname + '/' + encodeURI(clean);
+      } else {
+        window.location.href = encodeURI(clean);
+      }
+    }
+
+    async function openReadmeModal(filePath, fileName, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      const modal = document.getElementById('previewModal');
+      const nameEl = document.getElementById('previewFileName');
+      const pathEl = document.getElementById('previewFilePath');
+      const bodyEl = document.getElementById('previewBody');
+      const downloadBtn = document.getElementById('previewDownloadBtn');
+
+      nameEl.textContent = fileName;
+      pathEl.textContent = filePath;
+      downloadBtn.href = encodeURI(filePath);
+      downloadBtn.download = fileName;
+      modal.classList.add('open');
+
+      if (typeof README_DATA !== 'undefined' && README_DATA[filePath]) {
+        const text = README_DATA[filePath];
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+        return;
+      }
+
+      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>';
+
+      try {
+        const res = await fetch(encodeURI(filePath));
+        if (!res.ok) throw new Error('Could not load README');
+        const text = await res.text();
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+      } catch (err) {
+        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Failed to load README. You can download the file.</div>';
+      }
+    }
+
+    function closePreviewModal(e) {
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    function copyPreviewContent() {
+      if (currentPreviewRawText) {
+        navigator.clipboard.writeText(currentPreviewRawText);
+        showToast('README content copied!', '📋', 2500);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePreviewModal();
+    });
 
     function getFolderFiles(folderPath, nodes = TREE_DATA) {
       let targetNode = null;
@@ -1428,20 +1743,20 @@
       }
 
       if (typeof JSZip === 'undefined') {
-        alert('Biblioteka JSZip nie została jeszcze załadowana.');
+        alert('JSZip library is not loaded yet.');
         return;
       }
 
       const files = getFolderFiles(folderPath);
       if (files.length === 0) {
-        showToast('Ten folder nie zawiera plików do spakowania.', '⚠️', 3000);
+        showToast('No files to package in this folder.', '⚠️', 3000);
         return;
       }
 
       const btn = event ? event.currentTarget : null;
       if (btn) btn.classList.add('loading');
 
-      showToast(`Pakowanie ${files.length} plików dla "${folderName}"...`, '⏳', 0);
+      showToast(`Packaging ${files.length} files for "${folderName}"...`, '⏳', 0);
 
       try {
         const zip = new JSZip();
@@ -1453,7 +1768,7 @@
           
           try {
             const response = await fetch(encodeURI(filePath));
-            if (!response.ok) throw new Error(`Błąd pobierania ${filePath}`);
+            if (!response.ok) throw new Error(`Failed to fetch ${filePath}`);
             const blob = await response.blob();
             folderZip.file(subPath, blob);
             addedCount++;
@@ -1523,6 +1838,8 @@
           const isExpanded = expandedFolders.has(node.path);
           const safePath = node.path.replace(/'/g, "\\'");
           const safeName = node.name.replace(/'/g, "\\'");
+          const safeMain = node.mainHtml ? node.mainHtml.replace(/'/g, "\\'") : '';
+          const readmeChild = node.children ? node.children.find(c => c.type === 'file' && c.name.toLowerCase().endsWith('.md')) : null;
           
           html += `
             <div class="tree-node">
@@ -1535,7 +1852,8 @@
                     <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Download as ZIP">
                       📦 ZIP
                     </button>
-                    ${node.mainHtml ? `<a href="${encodeURI(node.mainHtml)}" class="launch-btn" onclick="event.stopPropagation()">▶ Open</a>` : ''}
+                    ${readmeChild ? `<button class="readme-badge" onclick="openReadmeModal('${readmeChild.path.replace(/'/g, "\\'")}', '${readmeChild.name.replace(/'/g, "\\'")}', event)" title="View README documentation">📝 README</button>` : ''}
+                    ${node.mainHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safeMain}', event)">▶ Open</button>` : ''}
                   </div>
                 </div>
               </div>
@@ -1549,20 +1867,30 @@
           `;
         } else {
           const isHtml = node.isHtml;
+          const isReadme = node.name.toLowerCase().endsWith('.md');
           const fileIcon = getFileIcon(node.ext, isHtml);
-          const linkUrl = encodeURI(node.path);
+          const safePath = node.path.replace(/'/g, "\\'");
+          const safeName = node.name.replace(/'/g, "\\'");
+
+          let rowClick = '';
+          if (isHtml) {
+            rowClick = `onclick="openProjectUrl('${safePath}', event)"`;
+          } else if (isReadme) {
+            rowClick = `onclick="openReadmeModal('${safePath}', '${safeName}', event)"`;
+          }
 
           html += `
             <div class="tree-node">
-              <a href="${linkUrl}" class="tree-row is-file" ${indentStyle}>
-                <span style="width: 14px; display:inline-block;"></span>
+              <div class="tree-row is-file ${isHtml ? 'is-executable' : ''} ${isReadme ? 'is-readme' : ''}" ${indentStyle} ${rowClick}>
+                <span class="node-spacer"></span>
                 <span class="node-icon">${fileIcon}</span>
                 <span class="node-name">${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <span class="file-size">${formatSize(node.size)}</span>
-                  ${isHtml ? `<span class="launch-btn">🚀 Launch</span>` : ''}
+                  ${isReadme ? `<button class="readme-badge" onclick="openReadmeModal('${safePath}', '${safeName}', event)" title="View README documentation">📝 README</button>` : ''}
+                  ${isHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safePath}', event)">🚀 Launch</button>` : ''}
                 </div>
-              </a>
+              </div>
             </div>
           `;
         }
@@ -1622,7 +1950,6 @@
       updateView();
     });
 
-    // Domyślnie rozwijamy foldery główne
     for (const item of TREE_DATA) {
       if (item.type === 'dir') {
         expandedFolders.add(item.path);

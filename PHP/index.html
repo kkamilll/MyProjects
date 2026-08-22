@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHP Projects Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #06090f;
+      --bg-surface: #0a0e17;
+      --bg-elevated: #0f1523;
+      --bg-hover: rgba(0, 229, 255, 0.05);
+      --bg-active: rgba(0, 229, 255, 0.1);
+      
+      --border-subtle: #151d2d;
+      --border-line: #17263c;
+      
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #475569;
+      --text-size: #52637a;
+      
+      --accent-cyan: #00e5ff;
+      --accent-cyan-hover: #38bdf8;
+      --accent-emerald: #00f59b;
+      --accent-amber: #f59e0b;
+      
+      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      
+      --radius-sm: 5px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 15%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 3rem;
+    }
+
+    header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .header-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(0, 245, 155, 0.8);
+      animation: pulse-dot 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.15); }
+    }
+
+    .header-title {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    /* Search box */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      background: #060910;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem 0.35rem 1.75rem;
+      width: 180px;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-cyan);
+      width: 230px;
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 7px;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      pointer-events: none;
+    }
+
+    .btn-group {
+      display: flex;
+      background: #05070c;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      gap: 3px;
+    }
+
+    .tool-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .tool-btn:hover {
+      color: #fff;
+      background: var(--bg-elevated);
+    }
+
+    .tool-btn .icon-sym {
+      color: #a78bfa;
+      font-weight: 700;
+    }
+
+    .explorer-window {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+      overflow: hidden;
+    }
+
+    .explorer-content {
+      padding: 0.6rem 0.5rem;
+    }
+
+    /* TREE VIEW */
+    .tree-container {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .tree-node {
+      user-select: none;
+      position: relative;
+    }
+
+    .tree-row {
+      display: flex;
+      align-items: center;
+      padding: 0.38rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease;
+      gap: 0.6rem;
+      color: inherit;
+      min-height: 38px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+
+    .tree-row:hover {
+      background: var(--bg-hover);
+    }
+
+    /* Toggle arrow */
+    .folder-toggle {
+      width: 14px;
+      height: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-cyan);
+      font-size: 0.7rem;
+      line-height: 1;
+      transition: transform 0.15s ease;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .folder-toggle.collapsed {
+      transform: rotate(-90deg);
+      color: #4a5c78;
+    }
+
+    .node-spacer {
+      width: 14px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .node-icon {
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 20px;
+    }
+
+    .node-name {
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.3px;
+    }
+
+    .tree-row.is-file .node-name {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .tree-row.is-file.is-executable .node-name {
+      color: #38bdf8;
+      font-weight: 500;
+    }
+
+    .tree-row.is-file.is-executable:hover .node-name {
+      color: #67e8f9;
+      text-decoration: underline;
+    }
+
+    .tree-row.is-file.is-readme .node-name {
+      color: #f1f5f9;
+      font-weight: 500;
+    }
+
+    .tree-row.is-file.is-readme:hover .node-name {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+    }
+
+    .node-meta {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .file-size {
+      font-size: 0.78rem;
+      color: var(--text-size);
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .action-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ZIP button (amber) */
+    .zip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .zip-btn:hover {
+      background: #f59e0b;
+      color: #000;
+      border-color: #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+    }
+
+    .zip-btn.loading {
+      opacity: 0.7;
+      pointer-events: none;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    /* Info / How to Run button (purple/cyan) */
+    .info-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #c084fc;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .info-btn:hover {
+      background: #a855f7;
+      color: #000;
+      border-color: #a855f7;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+    }
+
+    /* README preview badge button */
+    .readme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .readme-badge:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+
+    /* General Launch / Link button */
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(0, 229, 255, 0.09);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--accent-cyan);
+      padding: 0.22rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .launch-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+    }
+
+    /* Tree children and Guide Line */
+    .tree-children {
+      display: none;
+      position: relative;
+    }
+
+    .tree-children.open {
+      display: block;
+    }
+
+    .tree-children-wrapper {
+      position: relative;
+    }
+
+    .tree-guide-line {
+      position: absolute;
+      top: 0;
+      bottom: 6px;
+      width: 1px;
+      background: var(--border-line);
+      pointer-events: none;
+    }
+
+    .empty-search {
+      padding: 2.5rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* README Modal */
+    .preview-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .preview-modal-overlay.open {
+      display: flex;
+    }
+
+    .preview-modal-card {
+      background: #0d121f;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 900px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+      overflow: hidden;
+      animation: modal-appear 0.2s ease-out;
+    }
+
+    @keyframes modal-appear {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .preview-header {
+      padding: 0.9rem 1.25rem;
+      background: #111728;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .preview-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow: hidden;
+    }
+
+    .preview-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-path {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .preview-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex-grow: 1;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    .markdown-body {
+      font-family: var(--font-sans);
+      color: #cbd5e1;
+    }
+
+    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+      color: #ffffff;
+      margin-top: 1.2rem;
+      margin-bottom: 0.6rem;
+      font-family: var(--font-mono);
+    }
+
+    .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.4rem; }
+    .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.3rem; }
+    .markdown-body h3 { font-size: 1.1rem; }
+
+    .markdown-body p, .markdown-body ul, .markdown-body ol {
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body ul, .markdown-body ol {
+      padding-left: 1.5rem;
+    }
+
+    .markdown-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .markdown-body code {
+      font-family: var(--font-mono);
+      background: #060910;
+      border: 1px solid var(--border-line);
+      color: var(--accent-cyan);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    .markdown-body pre {
+      background: #060910;
+      border: 1px solid var(--border-line);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #e2e8f0;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .markdown-body th, .markdown-body td {
+      border: 1px solid var(--border-line);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+
+    .markdown-body th {
+      background: #0f1628;
+      color: #fff;
+    }
+
+    .markdown-body blockquote {
+      border-left: 3px solid var(--accent-cyan);
+      padding-left: 1rem;
+      margin: 1rem 0;
+      color: #94a3b8;
+    }
+
+    .markdown-body hr {
+      border: none;
+      height: 1px;
+      background: var(--border-line);
+      margin: 1.5rem 0;
+    }
+
+    /* Modal dialog for running PHP */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #0d121f;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      animation: modal-appear 0.2s ease-out;
+    }
+
+    .modal-header {
+      padding: 1rem 1.25rem;
+      background: #111728;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .run-box-cmd {
+      background: #060910;
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #00f59b;
+    }
+
+    .run-box-copy {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.8rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .run-box-copy:hover {
+      color: #fff;
+      background: var(--bg-elevated);
+    }
+
+    .modal-actions {
+      padding: 0.85rem 1.25rem;
+      background: #080c14;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    #zip-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f1624;
+      border: 1px solid var(--accent-cyan);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 9999;
+    }
+
+    @media (max-width: 768px) {
+      .app-container {
+        padding: 0.5rem;
+      }
+      .header-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .toolbar {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .search-box input {
+        width: 140px;
+      }
+      .search-box input:focus {
+        width: 160px;
+      }
+      .tree-row {
+        padding: 0.35rem 0.5rem;
+      }
+      .file-size {
+        display: none;
+      }
+      .preview-modal-overlay {
+        padding: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <div class="header-banner">
+        <div class="logo-group">
+          <div class="status-dot"></div>
+          <div class="header-title">PHP PROJECTS</div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="filter-input" placeholder="Search files..." autocomplete="off">
+          </div>
+          <div class="btn-group">
+            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Section Documentation">
+              <span class="icon-sym">📝</span> README
+            </button>
+            <button class="tool-btn" id="expand-all-btn" title="Expand all folders">
+              <span class="icon-sym">+</span> Expand
+            </button>
+            <button class="tool-btn" id="collapse-all-btn" title="Collapse all folders">
+              <span class="icon-sym">−</span> Collapse
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="explorer-window">
+      <div class="explorer-content" id="content-container"></div>
+    </main>
+  </div>
+
+  <!-- PHP Run Helper Modal -->
+  <div class="modal-overlay" id="phpModal" onclick="closePhpModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>🐘</span>
+          <span id="modalProjectTitle">Running PHP Project</span>
+        </div>
+        <button class="modal-close" onclick="closePhpModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.25); padding: 0.75rem; border-radius: 6px; color: #a5f3fc;">
+          💡 <strong>Tip:</strong> PHP code requires a local interpreter/server (like XAMPP or CLI server) to run.
+        </div>
+
+        <div>
+          <strong style="color: #fff;">Option 1 (Windows — 1-Click Launch):</strong>
+          <p style="color: var(--text-muted); margin-top: 0.2rem;">
+            In the project directory, double-click: <code style="color: #00e5ff; background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px;">run.bat</code>
+          </p>
+        </div>
+
+        <div>
+          <strong style="color: #fff;">Option 2 (PHP Built-in Server in Terminal):</strong>
+          <p style="color: var(--text-muted); margin-top: 0.2rem;">Run the following command from the workspace root:</p>
+          <div class="run-box-cmd" style="margin-top: 0.4rem;">
+            <span id="modalCmdText">php -S localhost:8000</span>
+            <button class="run-box-copy" onclick="copyCmdText()">📋 Copy</button>
+          </div>
+        </div>
+
+        <div id="modalNotesSection">
+          <strong style="color: #fff;">Database & Credentials:</strong>
+          <p style="color: var(--text-muted); margin-top: 0.2rem;" id="modalNotesText"></p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="tool-btn" style="background: rgba(255,255,255,0.06);" onclick="closePhpModal()">Close</button>
+        <a id="modalDirectLink" href="#" target="_blank" class="launch-btn" style="padding: 0.35rem 0.9rem;">
+          🚀 Open on localhost:8000
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- README Modal -->
+  <div class="preview-modal-overlay" id="previewModal" onclick="closePreviewModal(event)">
+    <div class="preview-modal-card" onclick="event.stopPropagation()">
+      <div class="preview-header">
+        <div class="preview-title-wrap">
+          <span style="font-size: 1.3rem;">📝</span>
+          <div>
+            <div class="preview-title" id="previewFileName">README.md</div>
+            <div class="preview-path" id="previewFilePath">PHP/PHP_overview/README.md</div>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Copy</button>
+          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Download</a>
+          <button class="tool-btn" onclick="closePreviewModal()">❌ Close</button>
+        </div>
+      </div>
+      <div class="preview-body" id="previewBody">
+        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="zip-toast">
+    <span id="zip-toast-icon">📦</span>
+    <span id="zip-toast-text">Preparing ZIP archive...</span>
+  </div>
+
+  <script>
+    const TREE_DATA = [
+  {
+    "name": "licznik_stron",
+    "type": "dir",
+    "path": "licznik_stron",
+    "phpCount": 3,
+    "htmlCount": 0,
+    "mainFile": "licznik_stron/index.php",
+    "totalFiles": 12,
+    "children": [
+      {
+        "name": "bazy_danych",
+        "type": "dir",
+        "path": "licznik_stron/bazy_danych",
+        "phpCount": 0,
+        "htmlCount": 0,
+        "mainFile": null,
+        "totalFiles": 4,
+        "children": [
+          {
+            "name": "init-db.sql",
+            "type": "file",
+            "path": "licznik_stron/bazy_danych/init-db.sql",
+            "size": 910,
+            "ext": ".sql",
+            "isPhp": false,
+            "isHtml": false,
+            "mtime": "2026-07-13T21:49:13.204Z"
+          },
+          {
+            "name": "licznik.sql",
+            "type": "file",
+            "path": "licznik_stron/bazy_danych/licznik.sql",
+            "size": 1575,
+            "ext": ".sql",
+            "isPhp": false,
+            "isHtml": false,
+            "mtime": "2026-07-13T21:47:47.679Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "licznik_stron/bazy_danych/README.md",
+            "size": 659,
+            "ext": ".md",
+            "isPhp": false,
+            "isHtml": false,
+            "mtime": "2026-08-22T10:59:39.434Z"
+          },
+          {
+            "name": "test.sql",
+            "type": "file",
+            "path": "licznik_stron/bazy_danych/test.sql",
+            "size": 3079,
+            "ext": ".sql",
+            "isPhp": false,
+            "isHtml": false,
+            "mtime": "2020-10-20T06:50:02.000Z"
+          }
+        ]
+      },
+      {
+        "name": "docker-compose.yml",
+        "type": "file",
+        "path": "licznik_stron/docker-compose.yml",
+        "size": 472,
+        "ext": ".yml",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T21:52:20.881Z"
+      },
+      {
+        "name": "Dockerfile",
+        "type": "file",
+        "path": "licznik_stron/Dockerfile",
+        "size": 288,
+        "ext": "",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T21:49:16.697Z"
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "licznik_stron/index.php",
+        "size": 1695,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:36:14.634Z"
+      },
+      {
+        "name": "licznik.php",
+        "type": "file",
+        "path": "licznik_stron/licznik.php",
+        "size": 1916,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T21:49:05.159Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "licznik_stron/README.md",
+        "size": 2766,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:59:29.434Z"
+      },
+      {
+        "name": "rejestracja.php",
+        "type": "file",
+        "path": "licznik_stron/rejestracja.php",
+        "size": 9997,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T21:49:09.073Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "licznik_stron/run.bat",
+        "size": 746,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:44:41.332Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "licznik_stron/style.css",
+        "size": 8071,
+        "ext": ".css",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:25:10.583Z"
+      }
+    ]
+  },
+  {
+    "name": "logowanie",
+    "type": "dir",
+    "path": "logowanie",
+    "phpCount": 6,
+    "htmlCount": 0,
+    "mainFile": "logowanie/index.php",
+    "totalFiles": 10,
+    "children": [
+      {
+        "name": "dashboard.php",
+        "type": "file",
+        "path": "logowanie/dashboard.php",
+        "size": 5539,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:46.266Z"
+      },
+      {
+        "name": "db_connection.php",
+        "type": "file",
+        "path": "logowanie/db_connection.php",
+        "size": 2596,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:22.407Z"
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "logowanie/index.php",
+        "size": 171,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:26.570Z"
+      },
+      {
+        "name": "login.php",
+        "type": "file",
+        "path": "logowanie/login.php",
+        "size": 4289,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:32.848Z"
+      },
+      {
+        "name": "logout.php",
+        "type": "file",
+        "path": "logowanie/logout.php",
+        "size": 336,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:51.128Z"
+      },
+      {
+        "name": "pracownicy.sql",
+        "type": "file",
+        "path": "logowanie/pracownicy.sql",
+        "size": 1457,
+        "ext": ".sql",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:11.444Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "logowanie/README.md",
+        "size": 1966,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:59:45.172Z"
+      },
+      {
+        "name": "rejestracja.php",
+        "type": "file",
+        "path": "logowanie/rejestracja.php",
+        "size": 5131,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:39.399Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "logowanie/run.bat",
+        "size": 600,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:08:05.934Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "logowanie/style.css",
+        "size": 7770,
+        "ext": ".css",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:08:01.329Z"
+      }
+    ]
+  },
+  {
+    "name": "notes_app",
+    "type": "dir",
+    "path": "notes_app",
+    "phpCount": 12,
+    "htmlCount": 0,
+    "mainFile": "notes_app/index.php",
+    "totalFiles": 19,
+    "children": [
+      {
+        "name": "assets",
+        "type": "dir",
+        "path": "notes_app/assets",
+        "phpCount": 0,
+        "htmlCount": 0,
+        "mainFile": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "css",
+            "type": "dir",
+            "path": "notes_app/assets/css",
+            "phpCount": 0,
+            "htmlCount": 0,
+            "mainFile": null,
+            "totalFiles": 1,
+            "children": [
+              {
+                "name": "style.css",
+                "type": "file",
+                "path": "notes_app/assets/css/style.css",
+                "size": 824,
+                "ext": ".css",
+                "isPhp": false,
+                "isHtml": false,
+                "mtime": "2026-07-13T20:17:41.537Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "config",
+        "type": "dir",
+        "path": "notes_app/config",
+        "phpCount": 1,
+        "htmlCount": 0,
+        "mainFile": "notes_app/config/db_connection.php",
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "db_connection.php",
+            "type": "file",
+            "path": "notes_app/config/db_connection.php",
+            "size": 329,
+            "ext": ".php",
+            "isPhp": true,
+            "isHtml": false,
+            "mtime": "2026-07-13T20:17:57.454Z"
+          }
+        ]
+      },
+      {
+        "name": "add_note.php",
+        "type": "file",
+        "path": "notes_app/add_note.php",
+        "size": 1267,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:19:21.459Z"
+      },
+      {
+        "name": "change_password.php",
+        "type": "file",
+        "path": "notes_app/change_password.php",
+        "size": 2458,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:18:45.907Z"
+      },
+      {
+        "name": "db_connection.php",
+        "type": "file",
+        "path": "notes_app/db_connection.php",
+        "size": 341,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-12T17:04:48.390Z"
+      },
+      {
+        "name": "delete_note.php",
+        "type": "file",
+        "path": "notes_app/delete_note.php",
+        "size": 274,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T22:22:14.213Z"
+      },
+      {
+        "name": "docker-compose.yml",
+        "type": "file",
+        "path": "notes_app/docker-compose.yml",
+        "size": 504,
+        "ext": ".yml",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:17:30.141Z"
+      },
+      {
+        "name": "Dockerfile",
+        "type": "file",
+        "path": "notes_app/Dockerfile",
+        "size": 238,
+        "ext": "",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-12T17:04:50.399Z"
+      },
+      {
+        "name": "edit_note.php",
+        "type": "file",
+        "path": "notes_app/edit_note.php",
+        "size": 1699,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T22:22:01.703Z"
+      },
+      {
+        "name": "home.php",
+        "type": "file",
+        "path": "notes_app/home.php",
+        "size": 1453,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:19:05.260Z"
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "notes_app/index.php",
+        "size": 142,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:18:00.676Z"
+      },
+      {
+        "name": "init.sql",
+        "type": "file",
+        "path": "notes_app/init.sql",
+        "size": 464,
+        "ext": ".sql",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:17:21.335Z"
+      },
+      {
+        "name": "login.php",
+        "type": "file",
+        "path": "notes_app/login.php",
+        "size": 1735,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:18:26.894Z"
+      },
+      {
+        "name": "logout.php",
+        "type": "file",
+        "path": "notes_app/logout.php",
+        "size": 81,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2023-11-20T17:03:29.829Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "notes_app/README.md",
+        "size": 2311,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:59:50.605Z"
+      },
+      {
+        "name": "register.php",
+        "type": "file",
+        "path": "notes_app/register.php",
+        "size": 2228,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:18:12.697Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "notes_app/run.bat",
+        "size": 732,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:44:45.800Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "notes_app/style.css",
+        "size": 830,
+        "ext": ".css",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2023-11-20T17:03:22.087Z"
+      },
+      {
+        "name": "view_note.php",
+        "type": "file",
+        "path": "notes_app/view_note.php",
+        "size": 896,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T22:22:28.635Z"
+      }
+    ]
+  },
+  {
+    "name": "PHP_overview",
+    "type": "dir",
+    "path": "PHP_overview",
+    "phpCount": 24,
+    "htmlCount": 2,
+    "mainFile": "PHP_overview/index.php",
+    "totalFiles": 34,
+    "children": [
+      {
+        "name": "advanced_functions.php",
+        "type": "file",
+        "path": "PHP_overview/advanced_functions.php",
+        "size": 3365,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:27:55.440Z"
+      },
+      {
+        "name": "animal_hotel.html",
+        "type": "file",
+        "path": "PHP_overview/animal_hotel.html",
+        "size": 5363,
+        "ext": ".html",
+        "isPhp": false,
+        "isHtml": true,
+        "mtime": "2026-07-08T17:17:34.334Z"
+      },
+      {
+        "name": "arrays_tutorial.php",
+        "type": "file",
+        "path": "PHP_overview/arrays_tutorial.php",
+        "size": 3299,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:29:57.110Z"
+      },
+      {
+        "name": "baza.json",
+        "type": "file",
+        "path": "PHP_overview/baza.json",
+        "size": 1432,
+        "ext": ".json",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2019-11-04T16:54:22.000Z"
+      },
+      {
+        "name": "binary_converter.php",
+        "type": "file",
+        "path": "PHP_overview/binary_converter.php",
+        "size": 2401,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:10:34.251Z"
+      },
+      {
+        "name": "car_parts.php",
+        "type": "file",
+        "path": "PHP_overview/car_parts.php",
+        "size": 6645,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:07:02.994Z"
+      },
+      {
+        "name": "construction_calc.php",
+        "type": "file",
+        "path": "PHP_overview/construction_calc.php",
+        "size": 5738,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:06:54.841Z"
+      },
+      {
+        "name": "custom_functions.php",
+        "type": "file",
+        "path": "PHP_overview/custom_functions.php",
+        "size": 3063,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:42.388Z"
+      },
+      {
+        "name": "exercises.php",
+        "type": "file",
+        "path": "PHP_overview/exercises.php",
+        "size": 2252,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:07:56.945Z"
+      },
+      {
+        "name": "form.php",
+        "type": "file",
+        "path": "PHP_overview/form.php",
+        "size": 1469,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:46.417Z"
+      },
+      {
+        "name": "functions.php",
+        "type": "file",
+        "path": "PHP_overview/functions.php",
+        "size": 6471,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:46:23.555Z"
+      },
+      {
+        "name": "guess_game.php",
+        "type": "file",
+        "path": "PHP_overview/guess_game.php",
+        "size": 2006,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:06:25.498Z"
+      },
+      {
+        "name": "img_car_parts.png",
+        "type": "file",
+        "path": "PHP_overview/img_car_parts.png",
+        "size": 566284,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:05:50.455Z"
+      },
+      {
+        "name": "img_pet_hotel.png",
+        "type": "file",
+        "path": "PHP_overview/img_pet_hotel.png",
+        "size": 709427,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:06:15.947Z"
+      },
+      {
+        "name": "img_registration.png",
+        "type": "file",
+        "path": "PHP_overview/img_registration.png",
+        "size": 579596,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:06:03.783Z"
+      },
+      {
+        "name": "img_renovation.png",
+        "type": "file",
+        "path": "PHP_overview/img_renovation.png",
+        "size": 741263,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:05:38.298Z"
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "PHP_overview/index.php",
+        "size": 3633,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:15:38.486Z"
+      },
+      {
+        "name": "json_parsing.php",
+        "type": "file",
+        "path": "PHP_overview/json_parsing.php",
+        "size": 1432,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:31:45.839Z"
+      },
+      {
+        "name": "loops.php",
+        "type": "file",
+        "path": "PHP_overview/loops.php",
+        "size": 2070,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:35.763Z"
+      },
+      {
+        "name": "math_quiz.php",
+        "type": "file",
+        "path": "PHP_overview/math_quiz.php",
+        "size": 5351,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:24:13.214Z"
+      },
+      {
+        "name": "oop_tutorial.php",
+        "type": "file",
+        "path": "PHP_overview/oop_tutorial.php",
+        "size": 7174,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:29:33.940Z"
+      },
+      {
+        "name": "process.php",
+        "type": "file",
+        "path": "PHP_overview/process.php",
+        "size": 3294,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:44.401Z"
+      },
+      {
+        "name": "pyramid.php",
+        "type": "file",
+        "path": "PHP_overview/pyramid.php",
+        "size": 2084,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:39.501Z"
+      },
+      {
+        "name": "quadratic.php",
+        "type": "file",
+        "path": "PHP_overview/quadratic.php",
+        "size": 2405,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:27:57.464Z"
+      },
+      {
+        "name": "random_color.html",
+        "type": "file",
+        "path": "PHP_overview/random_color.html",
+        "size": 1434,
+        "ext": ".html",
+        "isPhp": false,
+        "isHtml": true,
+        "mtime": "2026-07-08T14:30:15.624Z"
+      },
+      {
+        "name": "random_loop.php",
+        "type": "file",
+        "path": "PHP_overview/random_loop.php",
+        "size": 1471,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:13:25.336Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "PHP_overview/README.md",
+        "size": 2891,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:59:23.325Z"
+      },
+      {
+        "name": "rectangle.php",
+        "type": "file",
+        "path": "PHP_overview/rectangle.php",
+        "size": 1801,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:22:57.245Z"
+      },
+      {
+        "name": "registration_form.php",
+        "type": "file",
+        "path": "PHP_overview/registration_form.php",
+        "size": 4258,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:07:11.997Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "PHP_overview/run.bat",
+        "size": 182,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:44:35.850Z"
+      },
+      {
+        "name": "simple_loops.php",
+        "type": "file",
+        "path": "PHP_overview/simple_loops.php",
+        "size": 1568,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:16:00.823Z"
+      },
+      {
+        "name": "squares.php",
+        "type": "file",
+        "path": "PHP_overview/squares.php",
+        "size": 2022,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:48:36.519Z"
+      },
+      {
+        "name": "students_app.php",
+        "type": "file",
+        "path": "PHP_overview/students_app.php",
+        "size": 7908,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:31:51.259Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "PHP_overview/style.css",
+        "size": 3873,
+        "ext": ".css",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:12:33.027Z"
+      }
+    ]
+  }
+];
+    const README_DATA = {
+  "README.md": "# 🐘 PHP & Backend Web Applications\n\n> **A collection of PHP projects, educational scripts, and fullstack web applications with MySQL database integrations, user authentication, and Docker containerization.**\n\n---\n\n## 🚀 Module Overview\n\nThe **PHP** directory contains a comprehensive suite of projects demonstrating the full spectrum of PHP development — ranging from core algorithmic concepts, array manipulations, and Object-Oriented Programming (OOP) to production-ready database-driven web apps with session authentication and Docker support.\n\nExplore and launch projects using the dedicated directory explorer: **`PHP/index.html`**.\n\n---\n\n## 📂 Projects\n\n| Project | Description | Tech Stack | How to Run |\n|---|---|---|---|\n| 📦 **[PHP_overview](./PHP_overview)** | 30+ educational scripts & interactive apps (car parts store, renovation calc, math quiz, games, loop algorithms, OOP, JSON handling) | PHP 8.x, Vanilla JS, Glassmorphism CSS | `run.bat` or `php -S localhost:8000` |\n| 📊 **[licznik_stron](./licznik_stron)** | Secure unique visitor IP counter and user registration portal with dynamic record list | PHP `mysqli` (Prepared Statements), MySQL, Docker | `run.bat` or `docker compose up -d` |\n| 🔐 **[logowanie](./logowanie)** | Complete employee authentication & registration system with secure bcrypt password hashing and session guards | PHP Sessions, MySQL (`pracownicy.sql`), CSS UI | `run.bat` or XAMPP `htdocs` |\n| 📝 **[notes_app](./notes_app)** | Full CRUD personal notes application with user auth, profile password management, and Docker | PHP 8, MySQL 8, CRUD API, Docker Compose | `run.bat` or `docker compose up -d` |\n\n---\n\n## 🌟 Detailed Project Highlights\n\n### 1. 🚀 [PHP Overview](./PHP_overview/README.md) (`/PHP_overview`)\nComprehensive educational and practical suite divided into 4 core sections:\n- **Business Applications:** `car_parts.php` (shopping cart, discounts, VAT calc), `construction_calc.php` (renovation area & cost estimate), `students_app.php` (JSON-backed student database), `registration_form.php` (vehicle registration form).\n- **Games & Quizzes:** `guess_game.php` (random number guesser with hints), `math_quiz.php` (dynamic arithmetic test with score tracker), `quadratic.php` (quadratic equation solver), `binary_converter.php`.\n- **Algorithms & Loops:** Character art & shape rendering (`pyramid.php`, `squares.php`, `rectangle.php`, `loops.php`).\n- **Advanced PHP & OOP:** Object-Oriented classes & methods (`oop_tutorial.php`), custom helper functions (`custom_functions.php`, `advanced_functions.php`), array methods (`arrays_tutorial.php`).\n\n### 2. 📈 [Visitor Counter & User Registration](./licznik_stron/README.md) (`/licznik_stron`)\n- **Unique IP Tracker:** Tracks unique visitor sessions and eliminates duplicate IP entries.\n- **User Registration:** Validated form that dynamically writes and displays user records chronologically.\n- **SQL Security:** Fully protected against SQL Injection via parameterized Prepared Statements (`mysqli_stmt`).\n- **Containerization:** Ready-to-use `Dockerfile` and `docker-compose.yml` with automated database schema provisioning.\n\n### 3. 🔑 [Authentication System](./logowanie/README.md) (`/logowanie`)\n- **Session Architecture:** Secure session lifecycle management (`$_SESSION`) with protected member views.\n- **Cryptography:** Strong password hashing using the industry-standard bcrypt algorithm (`PASSWORD_DEFAULT`).\n- **Database Schema:** Ready-to-import SQL schema `pracownicy.sql` with default test accounts (Admin, Employee).\n\n### 4. 🗒️ [Notes App](./notes_app/README.md) (`/notes_app`)\n- **Full CRUD Workflow:** Create, view, edit, and delete notes tied to individual user accounts.\n- **Account Security:** In-app password updates and input sanitization (`htmlspecialchars`).\n- **Docker Stack:** Multi-service stack running Apache, PHP 8, and MySQL 8.\n\n---\n\n## 🛠️ How to Run PHP Projects\n\n### Method 1: 1-Click Launcher (Windows - Recommended)\nEvery project folder includes a `run.bat` file. Simply **double-click `run.bat`** in Windows: it automatically detects PHP and launches the local server and browser.\n\n### Method 2: Built-in PHP CLI Server\n```powershell\n# Navigate into the project folder, e.g. PHP_overview:\ncd \"PHP/PHP_overview\"\n\n# Start the built-in server:\nphp -S localhost:8000\n\n# Open in your browser:\n# http://localhost:8000\n```\n\n### Method 3: XAMPP / Laragon / WampServer\n1. Copy the project folder into your web root (e.g. `C:\\xampp\\htdocs\\`).\n2. Start **Apache** and **MySQL** in the XAMPP Control Panel.\n3. Import the relevant `.sql` schema in **phpMyAdmin** (`http://localhost/phpmyadmin`).\n4. Access `http://localhost/<folder_name>/`.\n\n### Method 4: Docker Compose\nFor projects with database containers (`licznik_stron`, `notes_app`):\n```bash\n# In the project directory:\ndocker compose up -d --build\n```\n\n---\n\n## 📜 Available NPM Scripts\n\n| Command | Description |\n|---|---|\n| `npm run scan:php` | Scans `PHP/` directory and regenerates `tree_data.json` & explorer |\n| `npm run scan` | Re-indexes all 3 modules (HTML, JavaScript, PHP) |\n| `npm run build` | Alias for `npm run scan` |\n\n---\n\n## 📄 License\n\nDistributed under the [ISC License](../package.json). Created by [Kamil](https://github.com/kkamilll).\n",
+  "licznik_stron/bazy_danych/README.md": "# 🗄️ Database Schemas — Visitor Counter & Registration\n\nThis directory contains MySQL database dump files and initialization scripts:\n\n- **`init-db.sql`**: Consolidated startup script for Docker container initialization (creates `licznik` and `test` databases with tables).\n- **`licznik.sql`**: Schema and `polaczenia` table (records unique visitor IP addresses).\n- **`test.sql`**: Schema and `dane` table (records user registration submissions).\n\n### How to Import in phpMyAdmin\n1. Open [http://localhost/phpmyadmin](http://localhost/phpmyadmin).\n2. Create database `licznik` and import `licznik.sql`.\n3. Create database `test` and import `test.sql`.\n",
+  "licznik_stron/README.md": "# Visitor Counter & User Registration System (PHP & MySQL)\n\nA modern, secure web application in PHP featuring two independent modules: a unique visitor counter (based on client IP) and a user registration system saving to a local MySQL database. Built with a Glassmorphism dark UI and secure `mysqli` Prepared Statements.\n\n---\n\n## 🚀 Key Modules & Pages\n\n1. **Visitor Counter Dashboard (`index.html` / `index.php`)**:\n   - Reads visitor IP address and checks for uniqueness in the database.\n   - Displays the total unique visitor count in an illuminated stats card.\n   - Shows real-time database connection status.\n\n2. **User Registration Portal (`rejestracja.php`)**:\n   - Validated form for user input (first name, last name, email, age, password, phone, city).\n   - Dynamic table rendering registered user records in reverse chronological order.\n   - Alert banners for success and validation feedback.\n\n---\n\n## 🛠️ Requirements\n\n* Web server with PHP 7.x / 8.x\n* **MySQL** or **MariaDB** database (e.g. via **XAMPP**, **Laragon**, or Docker)\n\n---\n\n## 🚀 How to Run\n\n### Method 1: 1-Click Launcher (Windows with XAMPP MySQL)\n1. Ensure MySQL is running in XAMPP.\n2. Import databases (see below).\n3. Double-click **`run.bat`** in this directory.\n\n### Method 2: Docker Compose (Fully Automated)\n```bash\ndocker compose up -d --build\n```\nAccess the app at: [http://localhost:8080](http://localhost:8080) (database and tables are initialized automatically from `bazy_danych/init-db.sql`).\n\n### Method 3: Manual Setup with XAMPP\n1. Open phpMyAdmin at [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/).\n2. Create database **`licznik`** and import [bazy_danych/licznik.sql](bazy_danych/licznik.sql).\n3. Create database **`test`** and import [bazy_danych/test.sql](bazy_danych/test.sql).\n4. Run with `php -S localhost:8000` or copy to `C:\\xampp\\htdocs\\licznik_stron`.\n\n---\n\n## 📂 Project Structure\n\n* 📄 `index.php` — Main landing page with visitor counter.\n* 📄 `licznik.php` — Core logic for IP uniqueness checking and stats retrieval.\n* 📄 `rejestracja.php` — Registration form and database table viewer.\n* 📄 `style.css` — Modern dark theme styling (Glassmorphism, Outfit font).\n* 📁 `bazy_danych/` — Database schemas (`init-db.sql`, `licznik.sql`, `test.sql`).\n* 🐳 `Dockerfile` & `docker-compose.yml` — Container configurations.\n* ⚡ `run.bat` — Windows quick start launcher.\n\n---\n\n## 🔒 Security & Code Highlights\n\n1. **SQL Injection Defense**: Uses parameterized queries and **Prepared Statements** (`mysqli_stmt`).\n2. **PHP 7 & 8 Compatible**: Replaced legacy deprecated `mysql_*` functions with modern `mysqli`.\n3. **Graceful Error Handling**: Fallbacks and user-friendly error banners if database is unreachable.\n",
+  "logowanie/README.md": "# Employee Authentication System (PHP + MySQL)\n\nA clean, modern user login and registration system built in pure PHP, using MySQL for persistence and a Glassmorphism dark UI (HTML/CSS).\n\n---\n\n## 🛠️ Requirements\n- Web server with PHP 7+ / 8+ support (e.g. **XAMPP**, **Laragon**, **WampServer**, or PHP CLI)\n- **MySQL / MariaDB** database\n\n---\n\n## 🚀 Step-by-Step Installation & Launch\n\n### Step 1: Import Database\n1. Open phpMyAdmin at [http://localhost/phpmyadmin](http://localhost/phpmyadmin).\n2. Go to the **Import** tab.\n3. Choose the `pracownicy.sql` file included in this project and click **Go**.\n   *(The script automatically creates the `pracownicy` database along with tables and default records).*\n\n### Step 2: Run the Application\n\n#### Option A: 1-Click Launcher (Windows)\nDouble-click **`run.bat`** in this directory.\n\n#### Option B: Built-in PHP CLI Server\n```powershell\nphp -S localhost:8000\n```\nOpen in browser: [http://localhost:8000/index.php](http://localhost:8000/index.php)\n\n#### Option C: Via XAMPP htdocs\n1. Place this folder into `C:\\xampp\\htdocs\\logowanie`.\n2. Ensure **Apache** and **MySQL** are running in XAMPP.\n3. Access: [http://localhost/logowanie/](http://localhost/logowanie/)\n\n---\n\n## 👥 Default Test Accounts\n\nThe database includes predefined test accounts for quick testing:\n\n| Role | Username | Password | Email |\n|---|---|---|---|\n| 👑 Admin | `admin` | `admin123` | admin@firma.pl |\n| 💼 Employee | `jan.kowalski` | `pracownik1` | jan.kowalski@firma.pl |\n\n*You can also register a new account via the **Registration** form (`rejestracja.php`).*\n\n---\n\n## 🔒 Security & Technical Features\n- **Cryptography:** Passwords are encrypted using bcrypt hashing via PHP's `password_hash()` with `PASSWORD_DEFAULT`.\n- **Session Management:** Secure page access control guarded by `$_SESSION` authentication tokens.\n- **UI Design:** Dark Glassmorphism interface styled with CSS `backdrop-filter` and Google Fonts (*Inter*).\n",
+  "notes_app/README.md": "# 📝 Notes App (PHP + MySQL CRUD)\n\nA fullstack personal notes management application built in **PHP 8** with **MySQL**, **Docker Compose**, and a responsive web interface.\n\n---\n\n## 🌟 Key Features\n\n- **User Authentication:** Secure registration (`register.php`), login (`login.php`), and logout (`logout.php`).\n- **Complete CRUD Operations:**\n  - ➕ **Create:** Add new notes with titles and rich text content (`add_note.php`).\n  - 👁️ **Read:** Dashboard notes list (`home.php`) and full note viewer (`view_note.php`).\n  - ✏️ **Update:** In-place note editing (`edit_note.php`).\n  - 🗑️ **Delete:** Secure note deletion (`delete_note.php`).\n- **Account Management:** User password update functionality (`change_password.php`).\n- **Docker Ready:** Multi-container configuration with automatic database initialization.\n\n---\n\n## 🚀 How to Run\n\n### Method 1: 1-Click Launcher (Windows)\nDouble-click **`run.bat`** in this directory.\n\n---\n\n### Method 2: Docker Compose (Automated Setup)\n```bash\ndocker compose up -d --build\n```\nOpen in browser: **[http://localhost:8000/login.php](http://localhost:8000/login.php)**\n\n---\n\n### Method 3: Built-in PHP CLI Server\n1. Start MySQL in XAMPP.\n2. In phpMyAdmin, create database `notes_db` and import `init.sql`.\n3. Open terminal in this folder:\n```powershell\nphp -S localhost:8000\n```\n4. Access: **[http://localhost:8000/login.php](http://localhost:8000/login.php)**\n\n---\n\n### Method 4: Traditional XAMPP Setup (htdocs)\n1. Start **Apache** and **MySQL** in XAMPP.\n2. Create database `notes_db` and import `init.sql` in phpMyAdmin.\n3. Copy `notes_app` into `C:\\xampp\\htdocs\\notes_app`.\n4. Open: **[http://localhost/notes_app/login.php](http://localhost/notes_app/login.php)**\n\n---\n\n## 📂 File Overview\n\n- 📄 `login.php` — User sign in\n- 📄 `register.php` — New account registration\n- 📄 `home.php` — Main user notes dashboard\n- 📄 `add_note.php` — Create note form\n- 📄 `edit_note.php` — Edit note form\n- 📄 `view_note.php` — Note detail view\n- 📄 `delete_note.php` — Note deletion handler\n- 📄 `change_password.php` — Password change form\n- 📄 `db_connection.php` — PDO MySQL database connection\n- 💾 `init.sql` — Schema and table definitions\n- 🐳 `Dockerfile` & `docker-compose.yml` — Container configuration\n",
+  "PHP_overview/README.md": "# 🚀 PHP Overview & Educational Suite\n\nWelcome to the **PHP Overview** project! This is a comprehensive, educational collection of scripts and web applications demonstrating the capabilities of PHP 8, HTML5, CSS3, and JavaScript.\n\n---\n\n## 🌟 Key Features\n\n- **Interactive Forms:** Complete handling of form validation, GET/POST methods, dynamic sanitization, and calculations.\n- **Business Applications:** Shopping cart simulator (`car_parts.php`), renovation and cost estimation calculator (`construction_calc.php`), vehicle registration (`registration_form.php`), student search app with JSON database (`students_app.php`).\n- **Games & Quizzes:** Guessing game (`guess_game.php`), arithmetic quiz with real-time scoring (`math_quiz.php`), quadratic equation solver (`quadratic.php`), binary converter (`binary_converter.php`).\n- **Algorithms & Loops:** Visual nested loop demonstrations rendering ASCII pyramids, squares, and rectangles (`pyramid.php`, `squares.php`, `rectangle.php`, `loops.php`).\n- **Modern UI:** Styled using a unified CSS stylesheet (`style.css`) inspired by dark Glassmorphism and flat design principles.\n\n---\n\n## 📂 Project Structure\n\n### Business Applications & Forms\n* `construction_calc.php` — Renovation surface area and cost calculator.\n* `car_parts.php` — Auto parts shop (cart, VAT calculations, discount logic).\n* `registration_form.php` — Vehicle registration application form.\n* `students_app.php` — Searchable student directory reading from `baza.json`.\n* `animal_hotel.html` — Pet hotel pricing and services calculator.\n\n### Games & Calculators\n* `guess_game.php` — Number guessing game with feedback hints.\n* `math_quiz.php` — Math test with real-time scoring.\n* `quadratic.php` — Quadratic equation solver.\n* `binary_converter.php` — Decimal to binary number converter.\n\n### Foundations & Algorithms (Loops)\n* `simple_loops.php`, `squares.php`, `random_loop.php` — Iteration fundamentals.\n* `rectangle.php`, `loops.php`, `pyramid.php`, `exercises.php` — Nested loops & pattern generation.\n\n### Advanced PHP & OOP\n* `functions.php`, `custom_functions.php`, `advanced_functions.php` — Function definitions & scope.\n* `arrays_tutorial.php` — Advanced multidimensional array operations.\n* `oop_tutorial.php` — Object-Oriented Programming (classes, inheritance, polymorphism).\n* `json_parsing.php` — Reading and writing JSON data.\n\n---\n\n## 🚀 How to Run\n\n### Method 1: 1-Click Launcher (Windows)\nDouble-click **`run.bat`** in this directory.\n\n### Method 2: PHP CLI\n```powershell\nphp -S localhost:8000\n```\nOpen **[http://localhost:8000/index.php](http://localhost:8000/index.php)** in your web browser.\n\n---\n\n## 🎨 Design System\nThe interface uses a unified `style.css` stylesheet featuring:\n- **Inter** typography from Google Fonts.\n- Modern dark mode and Glassmorphism accents.\n- Responsive mobile-friendly layouts.\n"
+};
+    const PROJECT_CONFIGS = {
+  "PHP_overview": {
+    "title": "PHP Overview & Educational Suite",
+    "sqlRequired": false,
+    "cmd": "cd PHP/PHP_overview && php -S localhost:8000",
+    "notes": "No database required. Simply run `run.bat` or execute `php -S localhost:8000` in terminal."
+  },
+  "licznik_stron": {
+    "title": "Visitor Counter & Registration System",
+    "sqlRequired": true,
+    "dbName": "licznik and test",
+    "sqlFile": "bazy_danych/licznik.sql & bazy_danych/test.sql",
+    "cmd": "cd PHP/licznik_stron && php -S localhost:8000",
+    "notes": "Import `bazy_danych/licznik.sql` and `bazy_danych/test.sql` in phpMyAdmin (or run with XAMPP MySQL)."
+  },
+  "logowanie": {
+    "title": "Employee Authentication System",
+    "sqlRequired": true,
+    "dbName": "pracownicy",
+    "sqlFile": "pracownicy.sql",
+    "cmd": "cd PHP/logowanie && php -S localhost:8000",
+    "notes": "Auto-creates database `pracownicy` on launch, or manually import `pracownicy.sql`. Test accounts: admin/admin123, jan.kowalski/pracownik1."
+  },
+  "notes_app": {
+    "title": "Notes App (CRUD)",
+    "sqlRequired": true,
+    "dbName": "notes_db",
+    "sqlFile": "init.sql",
+    "cmd": "cd PHP/notes_app && php -S localhost:8000",
+    "notes": "Create database `notes_db` and import `init.sql` in phpMyAdmin (or use Docker Compose)."
+  }
+};
+    const expandedFolders = new Set();
+    let currentFilter = '';
+    let currentPreviewRawText = '';
+
+    function formatSize(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    function getFileIcon(ext, isPhp, isHtml) {
+      if (isPhp || isHtml) return '🌐';
+      if (['.css'].includes(ext)) return '🎨';
+      if (['.js'].includes(ext)) return '⚡';
+      if (['.sql'].includes(ext)) return '💾';
+      if (['.json'].includes(ext)) return '📦';
+      if (['.jpg', '.jpeg', '.png', '.gif', '.svg', '.ico', '.webp'].includes(ext)) return '🖼️';
+      if (['.md', '.txt'].includes(ext)) return '📝';
+      if (['.bat', '.sh', '.yml', '.yaml'].includes(ext)) return '⚙️';
+      return '📄';
+    }
+
+    function showToast(text, icon = '📦', duration = 3000) {
+      const toast = document.getElementById('zip-toast');
+      document.getElementById('zip-toast-icon').textContent = icon;
+      document.getElementById('zip-toast-text').textContent = text;
+      toast.style.display = 'flex';
+      if (duration > 0) {
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => {
+          toast.style.display = 'none';
+        }, duration);
+      }
+    }
+
+    async function openReadmeModal(filePath, fileName, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      const modal = document.getElementById('previewModal');
+      const nameEl = document.getElementById('previewFileName');
+      const pathEl = document.getElementById('previewFilePath');
+      const bodyEl = document.getElementById('previewBody');
+      const downloadBtn = document.getElementById('previewDownloadBtn');
+
+      nameEl.textContent = fileName;
+      pathEl.textContent = filePath;
+      downloadBtn.href = encodeURI(filePath);
+      downloadBtn.download = fileName;
+      modal.classList.add('open');
+
+      if (typeof README_DATA !== 'undefined' && README_DATA[filePath]) {
+        const text = README_DATA[filePath];
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+        return;
+      }
+
+      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>';
+
+      try {
+        const res = await fetch(encodeURI(filePath));
+        if (!res.ok) throw new Error('Could not load README');
+        const text = await res.text();
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+      } catch (err) {
+        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Failed to load README. You can download the file.</div>';
+      }
+    }
+
+    function closePreviewModal(e) {
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    function copyPreviewContent() {
+      if (currentPreviewRawText) {
+        navigator.clipboard.writeText(currentPreviewRawText);
+        showToast('README content copied!', '📋', 2500);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePreviewModal();
+        closePhpModal();
+      }
+    });
+
+    function openPhpRunModal(folderPath, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      const projFolder = folderPath ? folderPath.split('/')[0] : '';
+      const cfg = PROJECT_CONFIGS[projFolder] || {
+        title: projFolder || 'PHP Project',
+        cmd: projFolder ? ('cd PHP/' + projFolder + ' && php -S localhost:8000') : 'php -S localhost:8000',
+        notes: 'Start a PHP server inside the project folder.'
+      };
+
+      document.getElementById('modalProjectTitle').innerText = cfg.title || projFolder;
+      document.getElementById('modalCmdText').innerText = cfg.cmd || ('cd PHP/' + projFolder + ' && php -S localhost:8000');
+      document.getElementById('modalNotesText').innerText = cfg.notes || 'No extra configuration required.';
+      
+      const directLink = document.getElementById('modalDirectLink');
+      directLink.href = 'http://localhost:8000';
+
+      document.getElementById('phpModal').classList.add('open');
+    }
+
+    function closePhpModal(e) {
+      document.getElementById('phpModal').classList.remove('open');
+    }
+
+    function copyCmdText() {
+      const text = document.getElementById('modalCmdText').innerText;
+      navigator.clipboard.writeText(text);
+      showToast('Command copied to clipboard!', '📋', 2500);
+    }
+
+    function getFolderFiles(folderPath, nodes = TREE_DATA) {
+      let targetNode = null;
+      function findDir(items) {
+        for (const item of items) {
+          if (item.type === 'dir') {
+            if (item.path === folderPath) {
+              targetNode = item;
+              return;
+            }
+            if (item.children) findDir(item.children);
+          }
+        }
+      }
+      findDir(nodes);
+
+      const files = [];
+      if (!targetNode) return files;
+
+      function collect(item) {
+        if (item.type === 'file') {
+          files.push(item.path);
+        } else if (item.type === 'dir' && item.children) {
+          for (const child of item.children) {
+            collect(child);
+          }
+        }
+      }
+      collect(targetNode);
+      return files;
+    }
+
+    async function downloadProjectZip(folderPath, folderName, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      if (typeof JSZip === 'undefined') {
+        alert('JSZip library is not loaded yet.');
+        return;
+      }
+
+      const files = getFolderFiles(folderPath);
+      if (files.length === 0) {
+        showToast('No files to package in this folder.', '⚠️', 3000);
+        return;
+      }
+
+      const btn = event ? event.currentTarget : null;
+      if (btn) btn.classList.add('loading');
+
+      showToast(`Packaging ${files.length} files for "${folderName}"...`, '⏳', 0);
+
+      try {
+        const zip = new JSZip();
+        const folderZip = zip.folder(folderName);
+        let addedCount = 0;
+
+        for (const filePath of files) {
+          const subPath = filePath.startsWith(folderPath + '/') ? filePath.substring(folderPath.length + 1) : filePath;
+          
+          try {
+            const response = await fetch(encodeURI(filePath));
+            if (!response.ok) throw new Error(`Failed to fetch ${filePath}`);
+            const blob = await response.blob();
+            folderZip.file(subPath, blob);
+            addedCount++;
+          } catch (fetchErr) {
+            console.warn('Warning fetching file:', filePath, fetchErr);
+            folderZip.file(subPath, `/* ${subPath} */`);
+            addedCount++;
+          }
+        }
+
+        showToast(`Generating ${folderName}.zip...`, '⚙️', 0);
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+
+        const downloadUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = `${folderName}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 15000);
+
+        showToast(`Downloaded ${folderName}.zip (${addedCount} files)!`, '✅', 3500);
+      } catch (err) {
+        console.error('Error creating ZIP:', err);
+        showToast('Failed to create ZIP archive.', '❌', 3000);
+      } finally {
+        if (btn) btn.classList.remove('loading');
+      }
+    }
+
+    function filterTreeNodes(nodes, query) {
+      if (!query) return nodes;
+      
+      function filterRecursive(items) {
+        const result = [];
+        for (const item of items) {
+          const nameMatches = item.name.toLowerCase().includes(query);
+          
+          if (item.type === 'dir') {
+            const filteredChildren = item.children ? filterRecursive(item.children) : [];
+            if (nameMatches || filteredChildren.length > 0) {
+              result.push({
+                ...item,
+                children: filteredChildren
+              });
+              expandedFolders.add(item.path);
+            }
+          } else if (item.type === 'file' && nameMatches) {
+            result.push(item);
+          }
+        }
+        return result;
+      }
+      
+      return filterRecursive(nodes);
+    }
+
+    function renderTree(nodes, level = 0) {
+      let html = '';
+      for (const node of nodes) {
+        const indentPadding = level * 28 + 12;
+        const indentStyle = `style="padding-left: ${indentPadding}px;"`;
+        
+        if (node.type === 'dir') {
+          const isExpanded = expandedFolders.has(node.path);
+          const safePath = node.path.replace(/'/g, "\\'");
+          const safeName = node.name.replace(/'/g, "\\'");
+          const hasConfig = level === 0 || PROJECT_CONFIGS[node.path];
+          const readmeChild = node.children ? node.children.find(c => c.type === 'file' && c.name.toLowerCase().endsWith('.md')) : null;
+          
+          html += `
+            <div class="tree-node">
+              <div class="tree-row is-dir" ${indentStyle} onclick="toggleFolder('${safePath}')">
+                <span class="folder-toggle ${isExpanded ? '' : 'collapsed'}">▼</span>
+                <span class="node-icon">📁</span>
+                <span class="node-name">${escapeHtml(node.name)}</span>
+                <div class="node-meta">
+                  <div class="action-group">
+                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Download project as ZIP">
+                      📦 ZIP
+                    </button>
+                    ${readmeChild ? `<button class="readme-badge" onclick="openReadmeModal('${readmeChild.path.replace(/'/g, "\\'")}', '${readmeChild.name.replace(/'/g, "\\'")}', event)" title="View README documentation">📝 README</button>` : ''}
+                    ${hasConfig ? `<button class="info-btn" onclick="openPhpRunModal('${safePath}', event)" title="View instructions to run this PHP project">⚡ How to Run</button>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="tree-children ${isExpanded ? 'open' : ''}">
+                <div class="tree-children-wrapper">
+                  <div class="tree-guide-line" style="left: ${indentPadding + 6}px;"></div>
+                  ${node.children && node.children.length > 0 ? renderTree(node.children, level + 1) : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const isPhpFile = node.isPhp;
+          const isHtmlFile = node.isHtml;
+          const isReadme = node.name.toLowerCase().endsWith('.md');
+          const fileIcon = getFileIcon(node.ext, isPhpFile, isHtmlFile);
+          const safePath = node.path.replace(/'/g, "\\'");
+          const safeName = node.name.replace(/'/g, "\\'");
+
+          let rowClick = '';
+          if (isReadme) {
+            rowClick = `onclick="openReadmeModal('${safePath}', '${safeName}', event)"`;
+          }
+
+          html += `
+            <div class="tree-node">
+              <div class="tree-row is-file ${isReadme ? 'is-readme' : ''}" ${indentStyle} ${rowClick}>
+                <span class="node-spacer"></span>
+                <span class="node-icon">${fileIcon}</span>
+                <span class="node-name">${escapeHtml(node.name)}</span>
+                <div class="node-meta">
+                  <span class="file-size">${formatSize(node.size)}</span>
+                  ${isReadme ? `<button class="readme-badge" onclick="openReadmeModal('${safePath}', '${safeName}', event)" title="View README documentation">📝 README</button>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+      return html;
+    }
+
+    function updateView() {
+      const container = document.getElementById('content-container');
+      const filtered = filterTreeNodes(TREE_DATA, currentFilter);
+      
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-search">🔍 No files or folders match "${escapeHtml(currentFilter)}"</div>`;
+      } else {
+        container.innerHTML = `<div class="tree-container">${renderTree(filtered)}</div>`;
+      }
+    }
+
+    window.toggleFolder = function(folderPath) {
+      if (expandedFolders.has(folderPath)) {
+        expandedFolders.delete(folderPath);
+      } else {
+        expandedFolders.add(folderPath);
+      }
+      updateView();
+    };
+
+    function expandAll() {
+      function walk(items) {
+        for (const item of items) {
+          if (item.type === 'dir') {
+            expandedFolders.add(item.path);
+            if (item.children) walk(item.children);
+          }
+        }
+      }
+      walk(TREE_DATA);
+      updateView();
+    }
+
+    function collapseAll() {
+      expandedFolders.clear();
+      updateView();
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    document.getElementById('expand-all-btn').addEventListener('click', expandAll);
+    document.getElementById('collapse-all-btn').addEventListener('click', collapseAll);
+
+    const filterInput = document.getElementById('filter-input');
+    filterInput.addEventListener('input', (e) => {
+      currentFilter = e.target.value.trim().toLowerCase();
+      updateView();
+    });
+
+    for (const item of TREE_DATA) {
+      if (item.type === 'dir') {
+        expandedFolders.add(item.path);
+      }
+    }
+
+    updateView();
+  </script>
+</body>
+</html>

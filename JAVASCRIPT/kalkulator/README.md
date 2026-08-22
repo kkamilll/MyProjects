@@ -1,60 +1,66 @@
 # 🧮 Modern Calculator Pro
 
-Prosty, elegancki kalkulator webowy z efektem glassmorphism, obsługą klawiatury i dynamicznym skalowaniem wyświetlacza.
-
-## 🖥️ Demo
-
-Otwórz plik `index.html` w przeglądarce — nie wymaga serwera ani instalacji.
-
-## ✨ Funkcje
-
-- **Podstawowe działania** — dodawanie, odejmowanie, mnożenie, dzielenie
-- **Obsługa klawiatury** — pełna nawigacja bez myszy
-- **Dynamiczne skalowanie czcionki** — liczby automatycznie się zmniejszają, gdy są długie
-- **Inteligentne zaokrąglanie** — wyniki wyświetlane z max. 6 miejscami po przecinku, bez zbędnych zer
-- **Ochrona przed błędami:**
-  - Dzielenie przez zero → komunikat `Błąd: / 0`
-  - Blokada wielu kropek dziesiętnych
-  - Limit 12 znaków na ekranie
-  - Overflow dla zbyt dużych wyników
-- **Inteligentna zmiana operatora** — kliknięcie innego operatora przed wpisaniem drugiej liczby podmienia go, nie wykonuje działania
-- **Efekt glassmorphism** — przezroczyste tło z rozmyciem (backdrop-filter)
-
-## ⌨️ Skróty klawiatury
-
-| Klawisz | Akcja |
-|---------|-------|
-| `0`–`9`, `.` | Wpisanie cyfry / kropki |
-| `+`, `-`, `*`, `/` | Wybór operacji |
-| `Enter` lub `=` | Oblicz wynik |
-| `Backspace` | Usuń ostatni znak |
-| `Escape` | Wyczyść (AC) |
-
-## 📁 Struktura plików
-
-```
-kalkulator/
-├── index.html   # Struktura HTML kalkulatora
-├── styles.css   # Style (glassmorphism, animacje, responsywność)
-├── script.js    # Logika kalkulatora (klasa Calculator)
-└── README.md    # Ten plik
-```
-
-## 🛠️ Technologie
-
-- **HTML5** — semantyczna struktura
-- **CSS3** — glassmorphism, animacje, CSS Grid, zmienne CSS (`--var`)
-- **Vanilla JavaScript** — klasa `Calculator`, obsługa zdarzeń DOM
-
-## 🚀 Uruchomienie
-
-```bash
-# Wystarczy otworzyć plik w przeglądarce:
-start index.html
-```
-
-Lub przeciągnij `index.html` na okno przeglądarki.
+A sleek, elegant web calculator featuring Glassmorphism styling, full keyboard navigation support, and dynamic font scaling.
 
 ---
 
-> Projekt stworzony jako ćwiczenie z czystego JS, CSS Grid i wzorców OOP.
+## 🖥️ Live Preview
+Open `index.html` directly in your browser — zero setup or dependencies required.
+
+---
+
+## ✨ Features
+
+- **Core Operations:** Addition, subtraction, multiplication, and division.
+- **Keyboard Navigation:** Complete hands-free keyboard support.
+- **Dynamic Font Scaling:** Digits auto-scale down dynamically as equation length increases.
+- **Precision Rounding:** Results rounded up to 6 decimal places with clean zero-stripping.
+- **Safety Guards:**
+  - Division by zero prevention (`Error: / 0`).
+  - Decimal point validation (prevents duplicate dots).
+  - 12-character display capacity limit.
+  - Overflow safety for large numerical values.
+- **Smart Operator Switching:** Changing operators before entering the second operand replaces the active operator without calculating prematurely.
+- **Glassmorphism UI:** Modern frosted glass backdrop filter.
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Key | Action |
+|---|---|
+| `0`–`9`, `.` | Input digit / decimal point |
+| `+`, `-`, `*`, `/` | Select operation |
+| `Enter` or `=` | Calculate result |
+| `Backspace` | Delete last character |
+| `Escape` | Clear all (AC) |
+
+---
+
+## 📁 File Structure
+
+```text
+kalkulator/
+├── index.html   # Calculator HTML structure
+├── styles.css   # Styles (Glassmorphism, animations, responsive design)
+├── script.js    # Calculator logic (OOP Calculator class)
+└── README.md    # Documentation
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **HTML5:** Semantic markup
+- **CSS3:** Glassmorphism, CSS Grid, custom properties (`--var`)
+- **Vanilla JavaScript:** ES6 `Calculator` class, DOM event handling
+
+---
+
+## 🚀 How to Run
+
+```bash
+# Simply launch in your default browser:
+start index.html
+```
+Or drag and drop `index.html` into any web browser window.

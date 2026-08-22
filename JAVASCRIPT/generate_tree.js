@@ -3,7 +3,7 @@ const path = require('path');
 
 const root = __dirname;
 
-// Ignorowane foldery i pliki systemowe
+// Ignored folders and system files
 const IGNORE_LIST = new Set([
   'node_modules',
   '.git',
@@ -28,6 +28,13 @@ function isHtml(filename) {
   return filename.toLowerCase().endsWith('.html') || filename.toLowerCase().endsWith('.htm');
 }
 
+const README_DATA = {};
+if (fs.existsSync(path.join(root, 'README.md'))) {
+  try {
+    README_DATA['README.md'] = fs.readFileSync(path.join(root, 'README.md'), 'utf-8');
+  } catch (e) {}
+}
+
 function scanDirectory(dirPath, relativePath = '') {
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
   const children = [];
@@ -36,13 +43,12 @@ function scanDirectory(dirPath, relativePath = '') {
   let totalFiles = 0;
   let mainHtml = null;
 
-  // Sortowanie: najpierw foldery, potem pliki, naturalnie numerycznie i alfabetycznie
   const sortedEntries = entries
     .filter(entry => !IGNORE_LIST.has(entry.name) && !entry.name.startsWith('.'))
     .sort((a, b) => {
       if (a.isDirectory() && !b.isDirectory()) return -1;
       if (!a.isDirectory() && b.isDirectory()) return 1;
-      return a.name.localeCompare(b.name, 'pl', { numeric: true, sensitivity: 'base' });
+      return a.name.localeCompare(b.name, 'en', { numeric: true, sensitivity: 'base' });
     });
 
   for (const entry of sortedEntries) {
@@ -60,14 +66,13 @@ function scanDirectory(dirPath, relativePath = '') {
         }
       }
     } else if (entry.isFile()) {
-      // Ignoruj pliki pomocnicze w głównym katalogu
       if (relativePath === '' && (
         entry.name === 'index.html' ||
+        entry.name === 'generate_portal.js' ||
         entry.name === 'generate_tree.js' ||
         entry.name === 'tree_data.json' ||
         entry.name === 'package.json' ||
-        entry.name === 'app.js' ||
-        entry.name === 'style.css'
+        entry.name === 'README.md'
       )) {
         continue;
       }
@@ -75,6 +80,12 @@ function scanDirectory(dirPath, relativePath = '') {
       const stat = fs.statSync(fullPath);
       const ext = path.extname(entry.name).toLowerCase();
       const fileIsHtml = isHtml(entry.name);
+
+      if (ext === '.md') {
+        try {
+          README_DATA[relPath] = fs.readFileSync(fullPath, 'utf-8');
+        } catch (e) {}
+      }
 
       if (fileIsHtml) {
         htmlCount++;
@@ -93,7 +104,6 @@ function scanDirectory(dirPath, relativePath = '') {
     }
   }
 
-  // Ustalanie głównego pliku startowego HTML dla danego folderu
   const htmlFiles = children.filter(c => c.type === 'file' && c.isHtml);
   for (const priorityName of HTML_PRIORITY) {
     const found = htmlFiles.find(f => f.name.toLowerCase() === priorityName.toLowerCase());
@@ -119,11 +129,9 @@ function scanDirectory(dirPath, relativePath = '') {
   };
 }
 
-// Skanowanie całego katalogu
 const scannedTree = scanDirectory(root);
 const treeData = scannedTree.children;
 
-// Zapisanie danych do tree_data.json
 fs.writeFileSync(path.join(root, 'tree_data.json'), JSON.stringify(treeData, null, 2), 'utf-8');
 
 const htmlContent = `<!DOCTYPE html>
@@ -136,6 +144,7 @@ const htmlContent = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
   <style>
     :root {
       --bg-base: #06090f;
@@ -257,7 +266,7 @@ const htmlContent = `<!DOCTYPE html>
       gap: 0.8rem;
     }
 
-    /* Wyszukiwarka */
+    /* Search box */
     .search-box {
       position: relative;
       display: flex;
@@ -314,6 +323,7 @@ const htmlContent = `<!DOCTYPE html>
       align-items: center;
       gap: 0.4rem;
       transition: all 0.15s ease;
+      text-decoration: none;
     }
 
     .tool-btn:hover {
@@ -352,21 +362,22 @@ const htmlContent = `<!DOCTYPE html>
     .tree-row {
       display: flex;
       align-items: center;
-      padding: 0.42rem 0.75rem;
+      padding: 0.38rem 0.75rem;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: background 0.15s ease;
       gap: 0.6rem;
-      text-decoration: none;
       color: inherit;
-      min-height: 42px;
+      min-height: 38px;
+      width: 100%;
+      flex-wrap: nowrap;
     }
 
     .tree-row:hover {
       background: var(--bg-hover);
     }
 
-    /* Strzałka rozwijania */
+    /* Toggle arrow */
     .folder-toggle {
       width: 14px;
       height: 14px;
@@ -378,11 +389,18 @@ const htmlContent = `<!DOCTYPE html>
       line-height: 1;
       transition: transform 0.15s ease;
       user-select: none;
+      flex-shrink: 0;
     }
 
     .folder-toggle.collapsed {
       transform: rotate(-90deg);
       color: #4a5c78;
+    }
+
+    .node-spacer {
+      width: 14px;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     .node-icon {
@@ -404,18 +422,33 @@ const htmlContent = `<!DOCTYPE html>
     }
 
     .tree-row.is-file .node-name {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .tree-row.is-file.is-executable .node-name {
       color: #38bdf8;
       font-weight: 500;
     }
 
-    .tree-row.is-file:hover .node-name {
+    .tree-row.is-file.is-executable:hover .node-name {
       color: #67e8f9;
+      text-decoration: underline;
+    }
+
+    .tree-row.is-file.is-readme .node-name {
+      color: #f1f5f9;
+      font-weight: 500;
+    }
+
+    .tree-row.is-file.is-readme:hover .node-name {
+      color: var(--accent-cyan);
       text-decoration: underline;
     }
 
     .node-meta {
       margin-left: auto;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 0.75rem;
       flex-shrink: 0;
@@ -434,7 +467,7 @@ const htmlContent = `<!DOCTYPE html>
       gap: 0.5rem;
     }
 
-    /* Przycisk ZIP (bursztynowy) */
+    /* ZIP button (amber) */
     .zip-btn {
       display: inline-flex;
       align-items: center;
@@ -471,7 +504,7 @@ const htmlContent = `<!DOCTYPE html>
       100% { opacity: 1; }
     }
 
-    /* Przycisk Otwórz / Uruchom (cyjanowy) */
+    /* Launch / Open button (cyan) */
     .launch-btn {
       display: inline-flex;
       align-items: center;
@@ -497,7 +530,32 @@ const htmlContent = `<!DOCTYPE html>
       box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
     }
 
-    /* Drzewo dzieci i linia pionowa (Guide Line) */
+    /* README preview badge button */
+    .readme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .readme-badge:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+
+    /* Tree children and Guide Line */
     .tree-children {
       display: none;
       position: relative;
@@ -511,7 +569,6 @@ const htmlContent = `<!DOCTYPE html>
       position: relative;
     }
 
-    /* Pionowa linia struktury */
     .tree-guide-line {
       position: absolute;
       top: 0;
@@ -521,7 +578,6 @@ const htmlContent = `<!DOCTYPE html>
       pointer-events: none;
     }
 
-    /* Empty search state */
     .empty-search {
       padding: 2.5rem 1rem;
       text-align: center;
@@ -548,6 +604,179 @@ const htmlContent = `<!DOCTYPE html>
       z-index: 9999;
     }
 
+    /* README Modal */
+    .preview-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .preview-modal-overlay.open {
+      display: flex;
+    }
+
+    .preview-modal-card {
+      background: #0d121f;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 900px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+      overflow: hidden;
+      animation: modal-appear 0.2s ease-out;
+    }
+
+    @keyframes modal-appear {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .preview-header {
+      padding: 0.9rem 1.25rem;
+      background: #111728;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .preview-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow: hidden;
+    }
+
+    .preview-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-path {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .preview-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex-grow: 1;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    .markdown-body {
+      font-family: var(--font-sans);
+      color: #cbd5e1;
+    }
+
+    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+      color: #ffffff;
+      margin-top: 1.2rem;
+      margin-bottom: 0.6rem;
+      font-family: var(--font-mono);
+    }
+
+    .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.4rem; }
+    .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.3rem; }
+    .markdown-body h3 { font-size: 1.1rem; }
+
+    .markdown-body p, .markdown-body ul, .markdown-body ol {
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body ul, .markdown-body ol {
+      padding-left: 1.5rem;
+    }
+
+    .markdown-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .markdown-body code {
+      font-family: var(--font-mono);
+      background: #060910;
+      border: 1px solid var(--border-line);
+      color: var(--accent-cyan);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    .markdown-body pre {
+      background: #060910;
+      border: 1px solid var(--border-line);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #e2e8f0;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .markdown-body th, .markdown-body td {
+      border: 1px solid var(--border-line);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+
+    .markdown-body th {
+      background: #0f1628;
+      color: #fff;
+    }
+
+    .markdown-body blockquote {
+      border-left: 3px solid var(--accent-cyan);
+      padding-left: 1rem;
+      margin: 1rem 0;
+      color: #94a3b8;
+    }
+
+    .markdown-body hr {
+      border: none;
+      height: 1px;
+      background: var(--border-line);
+      margin: 1.5rem 0;
+    }
+
     @media (max-width: 768px) {
       .app-container {
         padding: 0.5rem;
@@ -567,10 +796,13 @@ const htmlContent = `<!DOCTYPE html>
         width: 160px;
       }
       .tree-row {
-        padding: 0.4rem 0.5rem;
+        padding: 0.35rem 0.5rem;
       }
       .file-size {
         display: none;
+      }
+      .preview-modal-overlay {
+        padding: 0.5rem;
       }
     }
   </style>
@@ -591,6 +823,9 @@ const htmlContent = `<!DOCTYPE html>
             <input type="text" id="filter-input" placeholder="Search files..." autocomplete="off">
           </div>
           <div class="btn-group">
+            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Section Documentation">
+              <span class="icon-sym">📝</span> README
+            </button>
             <button class="tool-btn" id="expand-all-btn" title="Expand all folders">
               <span class="icon-sym">+</span> Expand
             </button>
@@ -607,6 +842,29 @@ const htmlContent = `<!DOCTYPE html>
     </main>
   </div>
 
+  <!-- README Modal -->
+  <div class="preview-modal-overlay" id="previewModal" onclick="closePreviewModal(event)">
+    <div class="preview-modal-card" onclick="event.stopPropagation()">
+      <div class="preview-header">
+        <div class="preview-title-wrap">
+          <span style="font-size: 1.3rem;">📝</span>
+          <div>
+            <div class="preview-title" id="previewFileName">README.md</div>
+            <div class="preview-path" id="previewFilePath">JAVASCRIPT/README.md</div>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Copy</button>
+          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Download</a>
+          <button class="tool-btn" onclick="closePreviewModal()">❌ Close</button>
+        </div>
+      </div>
+      <div class="preview-body" id="previewBody">
+        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>
+      </div>
+    </div>
+  </div>
+
   <div id="zip-toast">
     <span id="zip-toast-icon">📦</span>
     <span id="zip-toast-text">Preparing ZIP archive...</span>
@@ -614,8 +872,10 @@ const htmlContent = `<!DOCTYPE html>
 
   <script>
     const TREE_DATA = ${JSON.stringify(treeData, null, 2)};
+    const README_DATA = ${JSON.stringify(README_DATA, null, 2)};
     const expandedFolders = new Set();
     let currentFilter = '';
+    let currentPreviewRawText = '';
 
     function formatSize(bytes) {
       if (!bytes || bytes === 0) return '0 B';
@@ -649,6 +909,72 @@ const htmlContent = `<!DOCTYPE html>
         }, duration);
       }
     }
+
+    function openProjectUrl(relPath, event) {
+      if (event) {
+        event.stopPropagation();
+      }
+      const clean = relPath.startsWith('./') ? relPath.substring(2) : relPath;
+      const pathname = window.location.pathname;
+      if (!pathname.endsWith('/') && !pathname.endsWith('.html')) {
+        window.location.href = pathname + '/' + encodeURI(clean);
+      } else {
+        window.location.href = encodeURI(clean);
+      }
+    }
+
+    async function openReadmeModal(filePath, fileName, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      const modal = document.getElementById('previewModal');
+      const nameEl = document.getElementById('previewFileName');
+      const pathEl = document.getElementById('previewFilePath');
+      const bodyEl = document.getElementById('previewBody');
+      const downloadBtn = document.getElementById('previewDownloadBtn');
+
+      nameEl.textContent = fileName;
+      pathEl.textContent = filePath;
+      downloadBtn.href = encodeURI(filePath);
+      downloadBtn.download = fileName;
+      modal.classList.add('open');
+
+      if (typeof README_DATA !== 'undefined' && README_DATA[filePath]) {
+        const text = README_DATA[filePath];
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+        return;
+      }
+
+      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>';
+
+      try {
+        const res = await fetch(encodeURI(filePath));
+        if (!res.ok) throw new Error('Could not load README');
+        const text = await res.text();
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+      } catch (err) {
+        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Failed to load README. You can download the file.</div>';
+      }
+    }
+
+    function closePreviewModal(e) {
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    function copyPreviewContent() {
+      if (currentPreviewRawText) {
+        navigator.clipboard.writeText(currentPreviewRawText);
+        showToast('README content copied!', '📋', 2500);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePreviewModal();
+    });
 
     function getFolderFiles(folderPath, nodes = TREE_DATA) {
       let targetNode = null;
@@ -688,20 +1014,20 @@ const htmlContent = `<!DOCTYPE html>
       }
 
       if (typeof JSZip === 'undefined') {
-        alert('Biblioteka JSZip nie została jeszcze załadowana.');
+        alert('JSZip library is not loaded yet.');
         return;
       }
 
       const files = getFolderFiles(folderPath);
       if (files.length === 0) {
-        showToast('Ten folder nie zawiera plików do spakowania.', '⚠️', 3000);
+        showToast('No files to package in this folder.', '⚠️', 3000);
         return;
       }
 
       const btn = event ? event.currentTarget : null;
       if (btn) btn.classList.add('loading');
 
-      showToast(\`Pakowanie \${files.length} plików dla "\${folderName}"...\`, '⏳', 0);
+      showToast(\`Packaging \${files.length} files for "\${folderName}"...\`, '⏳', 0);
 
       try {
         const zip = new JSZip();
@@ -713,7 +1039,7 @@ const htmlContent = `<!DOCTYPE html>
           
           try {
             const response = await fetch(encodeURI(filePath));
-            if (!response.ok) throw new Error(\`Błąd pobierania \${filePath}\`);
+            if (!response.ok) throw new Error(\`Failed to fetch \${filePath}\`);
             const blob = await response.blob();
             folderZip.file(subPath, blob);
             addedCount++;
@@ -783,6 +1109,8 @@ const htmlContent = `<!DOCTYPE html>
           const isExpanded = expandedFolders.has(node.path);
           const safePath = node.path.replace(/'/g, "\\\\'");
           const safeName = node.name.replace(/'/g, "\\\\'");
+          const safeMain = node.mainHtml ? node.mainHtml.replace(/'/g, "\\\\'") : '';
+          const readmeChild = node.children ? node.children.find(c => c.type === 'file' && c.name.toLowerCase().endsWith('.md')) : null;
           
           html += \`
             <div class="tree-node">
@@ -795,7 +1123,8 @@ const htmlContent = `<!DOCTYPE html>
                     <button class="zip-btn" onclick="downloadProjectZip('\${safePath}', '\${safeName}', event)" title="Download as ZIP">
                       📦 ZIP
                     </button>
-                    \${node.mainHtml ? \`<a href="\${encodeURI(node.mainHtml)}" class="launch-btn" onclick="event.stopPropagation()">▶ Open</a>\` : ''}
+                    \${readmeChild ? \`<button class="readme-badge" onclick="openReadmeModal('\${readmeChild.path.replace(/'/g, "\\\\'")}', '\${readmeChild.name.replace(/'/g, "\\\\'")}', event)" title="View README documentation">📝 README</button>\` : ''}
+                    \${node.mainHtml ? \`<button class="launch-btn" onclick="openProjectUrl('\${safeMain}', event)">▶ Open</button>\` : ''}
                   </div>
                 </div>
               </div>
@@ -809,20 +1138,30 @@ const htmlContent = `<!DOCTYPE html>
           \`;
         } else {
           const isHtml = node.isHtml;
+          const isReadme = node.name.toLowerCase().endsWith('.md');
           const fileIcon = getFileIcon(node.ext, isHtml);
-          const linkUrl = encodeURI(node.path);
+          const safePath = node.path.replace(/'/g, "\\\\'");
+          const safeName = node.name.replace(/'/g, "\\\\'");
+
+          let rowClick = '';
+          if (isHtml) {
+            rowClick = \`onclick="openProjectUrl('\${safePath}', event)"\`;
+          } else if (isReadme) {
+            rowClick = \`onclick="openReadmeModal('\${safePath}', '\${safeName}', event)"\`;
+          }
 
           html += \`
             <div class="tree-node">
-              <a href="\${linkUrl}" class="tree-row is-file" \${indentStyle}>
-                <span style="width: 14px; display:inline-block;"></span>
+              <div class="tree-row is-file \${isHtml ? 'is-executable' : ''} \${isReadme ? 'is-readme' : ''}" \${indentStyle} \${rowClick}>
+                <span class="node-spacer"></span>
                 <span class="node-icon">\${fileIcon}</span>
                 <span class="node-name">\${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <span class="file-size">\${formatSize(node.size)}</span>
-                  \${isHtml ? \`<span class="launch-btn">🚀 Launch</span>\` : ''}
+                  \${isReadme ? \`<button class="readme-badge" onclick="openReadmeModal('\${safePath}', '\${safeName}', event)" title="View README documentation">📝 README</button>\` : ''}
+                  \${isHtml ? \`<button class="launch-btn" onclick="openProjectUrl('\${safePath}', event)">🚀 Launch</button>\` : ''}
                 </div>
-              </a>
+              </div>
             </div>
           \`;
         }
@@ -882,7 +1221,6 @@ const htmlContent = `<!DOCTYPE html>
       updateView();
     });
 
-    // Domyślnie rozwijamy foldery główne
     for (const item of TREE_DATA) {
       if (item.type === 'dir') {
         expandedFolders.add(item.path);
@@ -896,4 +1234,4 @@ const htmlContent = `<!DOCTYPE html>
 `;
 
 fs.writeFileSync(path.join(root, 'index.html'), htmlContent, 'utf-8');
-console.log('✅ Pomyślnie zaktualizowano index.html oraz tree_data.json!');
+console.log('✅ JavaScript portal generated successfully!');

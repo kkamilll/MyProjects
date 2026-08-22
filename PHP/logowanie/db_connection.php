@@ -1,0 +1,55 @@
+<?php
+$host = getenv('DB_HOST') ?: "localhost";
+$user = getenv('DB_USER') ?: "root";
+$pass = getenv('DB_PASS') ?: "";
+$dbname = getenv('DB_NAME') ?: "pracownicy";
+
+// 1. Sprawdź połączenie z serwerem MySQL
+$conn = @new mysqli($host, $user, $pass);
+
+if ($conn->connect_error) {
+    die("<div style='font-family:sans-serif; padding:2rem; background:#111726; color:#f8fafc; border-radius:12px; margin:2rem auto; max-width:600px;'>
+        <h2 style='color:#ef4444;'>❌ Błąd połączenia z bazą MySQL</h2>
+        <p>Nie udało się połączyć z serwerem MySQL na <code>$host</code> jako użytkownik <code>$user</code>.</p>
+        <p style='color:#94a3b8;'>Upewnij się, że serwer MySQL w pakiecie <strong>XAMPP</strong> lub Laragon jest włączony.</p>
+    </div>");
+}
+
+// 2. Utwórz bazę jeśli nie istnieje
+$conn->query("CREATE DATABASE IF NOT EXISTS `$dbname` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+$conn->select_db($dbname);
+
+// 3. Utwórz tabelę uzytkownicy jeśli nie istnieje
+$createTableSql = "CREATE TABLE IF NOT EXISTS `uzytkownicy` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `login` VARCHAR(50) NOT NULL UNIQUE,
+  `haslo` VARCHAR(255) NOT NULL,
+  `imie` VARCHAR(50) NOT NULL,
+  `nazwisko` VARCHAR(50) NOT NULL,
+  `email` VARCHAR(100) NOT NULL UNIQUE,
+  `rola` ENUM('Administrator', 'Pracownik', 'Kierownik') DEFAULT 'Pracownik',
+  `stanowisko` VARCHAR(100) DEFAULT 'Specjalista',
+  `data_utworzenia` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;";
+
+$conn->query($createTableSql);
+
+// 4. Jeśli brak użytkowników, dodaj domyślne konta testowe
+$checkUsers = $conn->query("SELECT COUNT(*) as count FROM `uzytkownicy`");
+$userCount = $checkUsers ? $checkUsers->fetch_assoc()['count'] : 0;
+
+if ($userCount == 0) {
+    $adminPass = password_hash('admin123', PASSWORD_DEFAULT);
+    $userPass = password_hash('pracownik1', PASSWORD_DEFAULT);
+    
+    $stmt = $conn->prepare("INSERT INTO `uzytkownicy` (`login`, `haslo`, `imie`, `nazwisko`, `email`, `rola`, `stanowisko`) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    
+    $l1 = 'admin'; $im1 = 'Administrator'; $nz1 = 'Systemu'; $em1 = 'admin@firma.pl'; $r1 = 'Administrator'; $st1 = 'Główny Administrator IT';
+    $stmt->bind_param('sssssss', $l1, $adminPass, $im1, $nz1, $em1, $r1, $st1);
+    $stmt->execute();
+    
+    $l2 = 'jan.kowalski'; $im2 = 'Jan'; $nz2 = 'Kowalski'; $em2 = 'jan.kowalski@firma.pl'; $r2 = 'Pracownik'; $st2 = 'Programista PHP';
+    $stmt->bind_param('sssssss', $l2, $userPass, $im2, $nz2, $em2, $r2, $st2);
+    $stmt->execute();
+}
+?>

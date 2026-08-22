@@ -20,7 +20,23 @@
             padding: 24px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
-        h2 { color: #58a6ff; margin-top: 0; }
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        h2 { color: #58a6ff; margin: 0; }
+        .back-btn {
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            background: #21262d;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .back-btn:hover { color: #fff; background: #30363d; }
         p.task-desc { color: #8b949e; margin-bottom: 20px; font-size: 0.95rem; }
         .numbers-grid {
             display: flex;
@@ -60,7 +76,10 @@
 <body>
 
 <div class="card">
-    <h2>ZADANIE 2</h2>
+    <div class="top-row">
+        <h2>ZADANIE 2</h2>
+        <a href="./index.html" class="back-btn">← Zadania</a>
+    </div>
     <p class="task-desc">Wypisanie 5 wprowadzonych liczb w <strong>kolejności malejącej</strong> (od największej do najmniejszej).</p>
 
     <div id="wynik"></div>
@@ -88,7 +107,6 @@ function uruchomSortowanie() {
 
     const oryginalne = [...tab];
 
-    // Poprawne sortowanie bąbelkowe / przez wybieranie w kolejności malejącej
     for (let i = 0; i < tab.length - 1; i++) {
         for (let j = i + 1; j < tab.length; j++) {
             if (tab[i] < tab[j]) {

@@ -8,25 +8,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
   <style>
     :root {
-      --bg-base: #0a0d14;
-      --bg-surface: #101522;
-      --bg-elevated: #161c2e;
-      --bg-hover: rgba(0, 229, 255, 0.08);
-      --bg-active: rgba(0, 229, 255, 0.16);
-      --border-subtle: #1e263c;
-      --border-focus: #00e5ff;
-      --text-main: #e2e8f0;
-      --text-muted: #8492a6;
-      --text-dim: #4a5568;
+      --bg-base: #06090f;
+      --bg-surface: #0a0e17;
+      --bg-elevated: #0f1523;
+      --bg-hover: rgba(0, 229, 255, 0.05);
+      --bg-active: rgba(0, 229, 255, 0.1);
+      
+      --border-subtle: #151d2d;
+      --border-line: #17263c;
+      
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #475569;
+      --text-size: #52637a;
+      
       --accent-cyan: #00e5ff;
-      --accent-emerald: #10b981;
+      --accent-cyan-hover: #38bdf8;
+      --accent-emerald: #00f59b;
       --accent-amber: #f59e0b;
+      
+      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-mono: 'Fira Code', ui-monospace, monospace;
-      --radius-sm: 6px;
-      --radius-md: 10px;
+      
+      --radius-sm: 5px;
+      --radius-md: 8px;
       --radius-lg: 12px;
     }
 
@@ -39,7 +47,7 @@
     body {
       background-color: var(--bg-base);
       color: var(--text-main);
-      font-family: var(--font-sans);
+      font-family: var(--font-mono);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -51,9 +59,9 @@
       position: fixed;
       inset: 0;
       background: 
-        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.04) 0%, transparent 40%),
-        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+        radial-gradient(circle at 20% 15%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
       background-size: 100% 100%, 32px 32px, 32px 32px;
       pointer-events: none;
       z-index: 0;
@@ -65,16 +73,16 @@
       max-width: 1400px;
       width: 100%;
       margin: 0 auto;
-      padding: 1rem 1.25rem 2.5rem;
+      padding: 1.25rem 1.5rem 3rem;
     }
 
     header {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 0.9rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       margin-bottom: 1rem;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
     }
 
     .header-banner {
@@ -92,33 +100,73 @@
     }
 
     .status-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       background: var(--accent-emerald);
       border-radius: 50%;
-      box-shadow: 0 0 10px var(--accent-emerald);
+      box-shadow: 0 0 10px rgba(0, 245, 155, 0.8);
+      animation: pulse-dot 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.15); }
     }
 
     .header-title {
       font-family: var(--font-mono);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: #fff;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.5px;
     }
 
     .toolbar {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.8rem;
+    }
+
+    /* Search box */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      background: #060910;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem 0.35rem 1.75rem;
+      width: 180px;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-cyan);
+      width: 230px;
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 7px;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      pointer-events: none;
     }
 
     .btn-group {
       display: flex;
-      background: #07090e;
+      background: #05070c;
       padding: 3px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
@@ -129,7 +177,7 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 0.4rem 0.8rem;
+      padding: 0.35rem 0.75rem;
       border-radius: 4px;
       font-family: var(--font-mono);
       font-size: 0.8rem;
@@ -139,6 +187,7 @@
       align-items: center;
       gap: 0.4rem;
       transition: all 0.15s ease;
+      text-decoration: none;
     }
 
     .tool-btn:hover {
@@ -146,64 +195,80 @@
       background: var(--bg-elevated);
     }
 
+    .tool-btn .icon-sym {
+      color: #a78bfa;
+      font-weight: 700;
+    }
+
     .explorer-window {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      box-shadow: 0 6px 30px rgba(0,0,0,0.5);
-      height: auto;
-      transition: height 0.2s ease;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+      overflow: hidden;
     }
 
     .explorer-content {
-      padding: 0.75rem;
-      height: auto;
+      padding: 0.6rem 0.5rem;
     }
 
     /* TREE VIEW */
     .tree-container {
       font-family: var(--font-mono);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     .tree-node {
       user-select: none;
+      position: relative;
     }
 
     .tree-row {
       display: flex;
       align-items: center;
-      padding: 0.38rem 0.6rem;
+      padding: 0.38rem 0.75rem;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: background 0.15s ease;
-      gap: 0.5rem;
-      text-decoration: none;
+      gap: 0.6rem;
       color: inherit;
+      min-height: 38px;
+      width: 100%;
+      flex-wrap: nowrap;
     }
 
     .tree-row:hover {
       background: var(--bg-hover);
     }
 
+    /* Toggle arrow */
     .folder-toggle {
-      width: 18px;
-      height: 18px;
+      width: 14px;
+      height: 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-dim);
-      font-size: 0.75rem;
-      transition: transform 0.2s ease, color 0.15s;
+      color: var(--accent-cyan);
+      font-size: 0.7rem;
+      line-height: 1;
+      transition: transform 0.15s ease;
+      user-select: none;
+      flex-shrink: 0;
     }
 
-    .folder-toggle.expanded {
-      transform: rotate(90deg);
-      color: var(--accent-cyan);
+    .folder-toggle.collapsed {
+      transform: rotate(-90deg);
+      color: #4a5c78;
+    }
+
+    .node-spacer {
+      width: 14px;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     .node-icon {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -212,85 +277,84 @@
     }
 
     .node-name {
-      font-weight: 500;
-      color: var(--text-main);
+      font-weight: 600;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      letter-spacing: 0.3px;
     }
 
-    .tree-row.is-dir .node-name {
-      color: #fff;
-      font-weight: 600;
+    .tree-row.is-file .node-name {
+      color: #94a3b8;
+      font-weight: 400;
     }
 
-    .tree-row.is-html-file .node-name {
+    .tree-row.is-file.is-executable .node-name {
+      color: #38bdf8;
+      font-weight: 500;
+    }
+
+    .tree-row.is-file.is-executable:hover .node-name {
       color: #67e8f9;
-      font-weight: 600;
+      text-decoration: underline;
     }
 
-    .tree-row:hover .node-name {
-      color: #fff;
+    .tree-row.is-file.is-readme .node-name {
+      color: #f1f5f9;
+      font-weight: 500;
+    }
+
+    .tree-row.is-file.is-readme:hover .node-name {
+      color: var(--accent-cyan);
+      text-decoration: underline;
     }
 
     .node-meta {
       margin-left: auto;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.75rem;
       flex-shrink: 0;
-      font-size: 0.76rem;
-      color: var(--text-dim);
+    }
+
+    .file-size {
+      font-size: 0.78rem;
+      color: var(--text-size);
+      min-width: 60px;
+      text-align: right;
     }
 
     .action-group {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.5rem;
     }
 
-    .launch-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: rgba(0, 229, 255, 0.12);
-      border: 1px solid rgba(0, 229, 255, 0.4);
-      color: var(--accent-cyan);
-      padding: 0.18rem 0.55rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .launch-btn:hover {
-      background: var(--accent-cyan);
-      color: #000;
-      box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
-    }
-
+    /* ZIP button (amber) */
     .zip-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.4);
+      gap: 0.35rem;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.45);
       color: #fbbf24;
-      padding: 0.18rem 0.55rem;
+      padding: 0.22rem 0.65rem;
       border-radius: var(--radius-sm);
-      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       transition: all 0.15s ease;
+      line-height: 1.2;
     }
 
     .zip-btn:hover {
       background: #f59e0b;
       color: #000;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+      border-color: #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
     }
 
     .zip-btn.loading {
@@ -304,6 +368,58 @@
       100% { opacity: 1; }
     }
 
+    /* Launch / Open button (cyan) */
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(0, 229, 255, 0.09);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--accent-cyan);
+      padding: 0.22rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .launch-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+    }
+
+    /* README preview badge button */
+    .readme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .readme-badge:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+
+    /* Tree children and Guide Line */
     .tree-children {
       display: none;
       position: relative;
@@ -313,33 +429,216 @@
       display: block;
     }
 
-    .tree-children::before {
-      content: "";
-      position: absolute;
-      left: calc(var(--level, 1) * 20px - 10px);
-      top: 0;
-      bottom: 8px;
-      width: 1px;
-      background: var(--border-subtle);
+    .tree-children-wrapper {
+      position: relative;
     }
 
-    /* Toast Notification for ZIP generation */
+    .tree-guide-line {
+      position: absolute;
+      top: 0;
+      bottom: 6px;
+      width: 1px;
+      background: var(--border-line);
+      pointer-events: none;
+    }
+
+    .empty-search {
+      padding: 2.5rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Toast Notification for ZIP */
     #zip-toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: #161c2e;
+      background: #0f1624;
       border: 1px solid var(--accent-cyan);
       color: #fff;
       padding: 0.75rem 1.25rem;
       border-radius: var(--radius-md);
       font-family: var(--font-mono);
       font-size: 0.85rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
       display: none;
       align-items: center;
       gap: 0.75rem;
       z-index: 9999;
+    }
+
+    /* README Modal */
+    .preview-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .preview-modal-overlay.open {
+      display: flex;
+    }
+
+    .preview-modal-card {
+      background: #0d121f;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 900px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+      overflow: hidden;
+      animation: modal-appear 0.2s ease-out;
+    }
+
+    @keyframes modal-appear {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .preview-header {
+      padding: 0.9rem 1.25rem;
+      background: #111728;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .preview-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow: hidden;
+    }
+
+    .preview-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-path {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .preview-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex-grow: 1;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    .markdown-body {
+      font-family: var(--font-sans);
+      color: #cbd5e1;
+    }
+
+    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+      color: #ffffff;
+      margin-top: 1.2rem;
+      margin-bottom: 0.6rem;
+      font-family: var(--font-mono);
+    }
+
+    .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.4rem; }
+    .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.3rem; }
+    .markdown-body h3 { font-size: 1.1rem; }
+
+    .markdown-body p, .markdown-body ul, .markdown-body ol {
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body ul, .markdown-body ol {
+      padding-left: 1.5rem;
+    }
+
+    .markdown-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .markdown-body code {
+      font-family: var(--font-mono);
+      background: #060910;
+      border: 1px solid var(--border-line);
+      color: var(--accent-cyan);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    .markdown-body pre {
+      background: #060910;
+      border: 1px solid var(--border-line);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #e2e8f0;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .markdown-body th, .markdown-body td {
+      border: 1px solid var(--border-line);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+
+    .markdown-body th {
+      background: #0f1628;
+      color: #fff;
+    }
+
+    .markdown-body blockquote {
+      border-left: 3px solid var(--accent-cyan);
+      padding-left: 1rem;
+      margin: 1rem 0;
+      color: #94a3b8;
+    }
+
+    .markdown-body hr {
+      border: none;
+      height: 1px;
+      background: var(--border-line);
+      margin: 1.5rem 0;
     }
 
     @media (max-width: 768px) {
@@ -352,7 +651,22 @@
       }
       .toolbar {
         width: 100%;
-        justify-content: flex-end;
+        justify-content: space-between;
+      }
+      .search-box input {
+        width: 140px;
+      }
+      .search-box input:focus {
+        width: 160px;
+      }
+      .tree-row {
+        padding: 0.35rem 0.5rem;
+      }
+      .file-size {
+        display: none;
+      }
+      .preview-modal-overlay {
+        padding: 0.5rem;
       }
     }
   </style>
@@ -368,9 +682,20 @@
         </div>
 
         <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="filter-input" placeholder="Search files..." autocomplete="off">
+          </div>
           <div class="btn-group">
-            <button class="tool-btn" id="expand-all-btn" title="Expand all folders">➕ Expand</button>
-            <button class="tool-btn" id="collapse-all-btn" title="Collapse all folders">➖ Collapse</button>
+            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Section Documentation">
+              <span class="icon-sym">📝</span> README
+            </button>
+            <button class="tool-btn" id="expand-all-btn" title="Expand all folders">
+              <span class="icon-sym">+</span> Expand
+            </button>
+            <button class="tool-btn" id="collapse-all-btn" title="Collapse all folders">
+              <span class="icon-sym">−</span> Collapse
+            </button>
           </div>
         </div>
       </div>
@@ -379,6 +704,29 @@
     <main class="explorer-window">
       <div class="explorer-content" id="content-container"></div>
     </main>
+  </div>
+
+  <!-- README Modal -->
+  <div class="preview-modal-overlay" id="previewModal" onclick="closePreviewModal(event)">
+    <div class="preview-modal-card" onclick="event.stopPropagation()">
+      <div class="preview-header">
+        <div class="preview-title-wrap">
+          <span style="font-size: 1.3rem;">📝</span>
+          <div>
+            <div class="preview-title" id="previewFileName">README.md</div>
+            <div class="preview-path" id="previewFilePath">HTML with CSS/README.md</div>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Copy</button>
+          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Download</a>
+          <button class="tool-btn" onclick="closePreviewModal()">❌ Close</button>
+        </div>
+      </div>
+      <div class="preview-body" id="previewBody">
+        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>
+      </div>
+    </div>
   </div>
 
   <div id="zip-toast">
@@ -394,7 +742,7 @@
     "path": "3_proste_zadania",
     "htmlCount": 3,
     "mainHtml": "3_proste_zadania/Formularz z danymi/zad1.html",
-    "totalFiles": 8,
+    "totalFiles": 12,
     "children": [
       {
         "name": "Formularz z danymi",
@@ -402,7 +750,7 @@
         "path": "3_proste_zadania/Formularz z danymi",
         "htmlCount": 1,
         "mainHtml": "3_proste_zadania/Formularz z danymi/zad1.html",
-        "totalFiles": 4,
+        "totalFiles": 5,
         "children": [
           {
             "name": "1.jpg",
@@ -432,6 +780,15 @@
             "mtime": "2018-10-04T19:19:00.000Z"
           },
           {
+            "name": "README.md",
+            "type": "file",
+            "path": "3_proste_zadania/Formularz z danymi/README.md",
+            "size": 246,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:01:51.010Z"
+          },
+          {
             "name": "zad1.html",
             "type": "file",
             "path": "3_proste_zadania/Formularz z danymi/zad1.html",
@@ -448,8 +805,17 @@
         "path": "3_proste_zadania/Niebieskie",
         "htmlCount": 1,
         "mainHtml": "3_proste_zadania/Niebieskie/zad2.html",
-        "totalFiles": 2,
+        "totalFiles": 3,
         "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "3_proste_zadania/Niebieskie/README.md",
+            "size": 215,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:01:54.929Z"
+          },
           {
             "name": "zad2.html",
             "type": "file",
@@ -476,8 +842,17 @@
         "path": "3_proste_zadania/Zielone",
         "htmlCount": 1,
         "mainHtml": "3_proste_zadania/Zielone/zad3.html",
-        "totalFiles": 2,
+        "totalFiles": 3,
         "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "3_proste_zadania/Zielone/README.md",
+            "size": 215,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:01:58.645Z"
+          },
           {
             "name": "zad3.html",
             "type": "file",
@@ -497,6 +872,15 @@
             "mtime": "2018-10-04T19:18:48.000Z"
           }
         ]
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "3_proste_zadania/README.md",
+        "size": 735,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:20.550Z"
       }
     ]
   },
@@ -506,7 +890,7 @@
     "path": "formularze",
     "htmlCount": 1,
     "mainHtml": "formularze/index.html",
-    "totalFiles": 1,
+    "totalFiles": 2,
     "children": [
       {
         "name": "index.html",
@@ -516,6 +900,15 @@
         "ext": ".html",
         "isHtml": true,
         "mtime": "2026-04-29T18:49:25.407Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "formularze/README.md",
+        "size": 582,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:27.317Z"
       }
     ]
   },
@@ -525,7 +918,7 @@
     "path": "plany_lekcji",
     "htmlCount": 2,
     "mainHtml": "plany_lekcji/plan1/index.html",
-    "totalFiles": 2,
+    "totalFiles": 5,
     "children": [
       {
         "name": "plan1",
@@ -533,7 +926,7 @@
         "path": "plany_lekcji/plan1",
         "htmlCount": 1,
         "mainHtml": "plany_lekcji/plan1/index.html",
-        "totalFiles": 1,
+        "totalFiles": 2,
         "children": [
           {
             "name": "index.html",
@@ -543,6 +936,15 @@
             "ext": ".html",
             "isHtml": true,
             "mtime": "2025-12-13T19:12:14.535Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "plany_lekcji/plan1/README.md",
+            "size": 202,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:02.623Z"
           }
         ]
       },
@@ -552,7 +954,7 @@
         "path": "plany_lekcji/plan2",
         "htmlCount": 1,
         "mainHtml": "plany_lekcji/plan2/index.html",
-        "totalFiles": 1,
+        "totalFiles": 2,
         "children": [
           {
             "name": "index.html",
@@ -562,8 +964,26 @@
             "ext": ".html",
             "isHtml": true,
             "mtime": "2026-01-30T11:18:01.418Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "plany_lekcji/plan2/README.md",
+            "size": 229,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:05.949Z"
           }
         ]
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "plany_lekcji/README.md",
+        "size": 559,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:31.942Z"
       }
     ]
   },
@@ -573,7 +993,7 @@
     "path": "strona_samouczek",
     "htmlCount": 9,
     "mainHtml": "strona_samouczek/index.html",
-    "totalFiles": 21,
+    "totalFiles": 22,
     "children": [
       {
         "name": "img",
@@ -688,82 +1108,91 @@
         "name": "alt_i_start.html",
         "type": "file",
         "path": "strona_samouczek/alt_i_start.html",
-        "size": 1891,
+        "size": 3610,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.840Z"
+        "mtime": "2026-08-22T11:25:17.232Z"
       },
       {
         "name": "cytaty.html",
         "type": "file",
         "path": "strona_samouczek/cytaty.html",
-        "size": 2550,
+        "size": 4289,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.841Z"
+        "mtime": "2026-08-22T11:25:17.232Z"
       },
       {
         "name": "hiperlacza.html",
         "type": "file",
         "path": "strona_samouczek/hiperlacza.html",
-        "size": 1954,
+        "size": 3671,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.841Z"
+        "mtime": "2026-08-22T11:25:17.233Z"
       },
       {
         "name": "ikona.html",
         "type": "file",
         "path": "strona_samouczek/ikona.html",
-        "size": 2314,
+        "size": 4068,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.844Z"
+        "mtime": "2026-08-22T11:25:17.233Z"
       },
       {
         "name": "index.html",
         "type": "file",
         "path": "strona_samouczek/index.html",
-        "size": 1823,
+        "size": 3558,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.844Z"
+        "mtime": "2026-08-22T11:25:17.234Z"
       },
       {
         "name": "linie_hr.html",
         "type": "file",
         "path": "strona_samouczek/linie_hr.html",
-        "size": 2128,
+        "size": 3862,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.845Z"
+        "mtime": "2026-08-22T11:25:17.234Z"
       },
       {
         "name": "multimedia.html",
         "type": "file",
         "path": "strona_samouczek/multimedia.html",
-        "size": 2016,
+        "size": 3717,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.846Z"
+        "mtime": "2026-08-22T11:25:17.235Z"
       },
       {
         "name": "odsylacze.html",
         "type": "file",
         "path": "strona_samouczek/odsylacze.html",
-        "size": 1949,
+        "size": 3665,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.848Z"
+        "mtime": "2026-08-22T11:25:17.235Z"
       },
       {
         "name": "poczta.html",
         "type": "file",
         "path": "strona_samouczek/poczta.html",
-        "size": 2104,
+        "size": 3836,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-05-10T15:57:04.849Z"
+        "mtime": "2026-08-22T11:25:17.236Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "strona_samouczek/README.md",
+        "size": 987,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:36.577Z"
       },
       {
         "name": "style.css",
@@ -782,7 +1211,7 @@
     "path": "strona_skra",
     "htmlCount": 21,
     "mainHtml": "strona_skra/strona_skra/index.html",
-    "totalFiles": 130,
+    "totalFiles": 129,
     "children": [
       {
         "name": "strona_skra",
@@ -790,7 +1219,7 @@
         "path": "strona_skra/strona_skra",
         "htmlCount": 14,
         "mainHtml": "strona_skra/strona_skra/index.html",
-        "totalFiles": 72,
+        "totalFiles": 71,
         "children": [
           {
             "name": "1.JPG",
@@ -1030,37 +1459,37 @@
             "name": "aktu.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu.html",
-            "size": 3311,
+            "size": 9388,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-29T18:52:48.704Z"
+            "mtime": "2026-08-22T11:25:17.238Z"
           },
           {
             "name": "aktu2.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu2.html",
-            "size": 4028,
+            "size": 9706,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:59.471Z"
+            "mtime": "2026-08-22T11:25:17.238Z"
           },
           {
             "name": "aktu3.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu3.html",
-            "size": 3498,
+            "size": 9555,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-29T18:52:48.704Z"
+            "mtime": "2026-08-22T11:25:17.239Z"
           },
           {
             "name": "aktu4.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu4.html",
-            "size": 2814,
+            "size": 8826,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-29T18:52:48.703Z"
+            "mtime": "2026-08-22T11:25:17.239Z"
           },
           {
             "name": "as.jpg",
@@ -1120,19 +1549,19 @@
             "name": "index.html",
             "type": "file",
             "path": "strona_skra/strona_skra/index.html",
-            "size": 3749,
+            "size": 9323,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.821Z"
+            "mtime": "2026-08-22T11:25:17.240Z"
           },
           {
             "name": "Kadra.html",
             "type": "file",
             "path": "strona_skra/strona_skra/Kadra.html",
-            "size": 2557,
+            "size": 8265,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.823Z"
+            "mtime": "2026-08-22T11:25:17.240Z"
           },
           {
             "name": "kk.jpg",
@@ -1156,10 +1585,10 @@
             "name": "kontakt.html",
             "type": "file",
             "path": "strona_skra/strona_skra/kontakt.html",
-            "size": 3184,
+            "size": 8793,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.789Z"
+            "mtime": "2026-08-22T11:25:17.241Z"
           },
           {
             "name": "libero.JPG",
@@ -1192,10 +1621,10 @@
             "name": "neew.html",
             "type": "file",
             "path": "strona_skra/strona_skra/neew.html",
-            "size": 3475,
+            "size": 9531,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-29T18:52:48.703Z"
+            "mtime": "2026-08-22T11:25:17.242Z"
           },
           {
             "name": "o.jpg",
@@ -1205,15 +1634,6 @@
             "ext": ".jpg",
             "isHtml": false,
             "mtime": "2018-10-28T08:07:26.000Z"
-          },
-          {
-            "name": "package.json",
-            "type": "file",
-            "path": "strona_skra/strona_skra/package.json",
-            "size": 215,
-            "ext": ".json",
-            "isHtml": false,
-            "mtime": "2026-06-25T13:41:55.417Z"
           },
           {
             "name": "przyjecie.JPG",
@@ -1255,10 +1675,10 @@
             "name": "README.md",
             "type": "file",
             "path": "strona_skra/strona_skra/README.md",
-            "size": 3808,
+            "size": 220,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-06-25T13:45:11.910Z"
+            "mtime": "2026-08-22T11:02:09.869Z"
           },
           {
             "name": "relo.JPG",
@@ -1282,10 +1702,10 @@
             "name": "skroty.html",
             "type": "file",
             "path": "strona_skra/strona_skra/skroty.html",
-            "size": 3025,
+            "size": 8517,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-25T13:42:15.722Z"
+            "mtime": "2026-08-22T11:25:17.242Z"
           },
           {
             "name": "srodek.JPG",
@@ -1336,10 +1756,10 @@
             "name": "tabela.html",
             "type": "file",
             "path": "strona_skra/strona_skra/tabela.html",
-            "size": 1679,
+            "size": 7439,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.758Z"
+            "mtime": "2026-08-22T11:25:17.243Z"
           },
           {
             "name": "tllo.jpg",
@@ -1399,37 +1819,37 @@
             "name": "wyniki.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki.html",
-            "size": 2209,
+            "size": 7933,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.837Z"
+            "mtime": "2026-08-22T11:25:17.243Z"
           },
           {
             "name": "wyniki2.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki2.html",
-            "size": 2133,
+            "size": 7853,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:23.841Z"
+            "mtime": "2026-08-22T11:25:17.244Z"
           },
           {
             "name": "wyniki3.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki3.html",
-            "size": 2224,
+            "size": 7948,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:59.453Z"
+            "mtime": "2026-08-22T11:25:17.245Z"
           },
           {
             "name": "wyniki4.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki4.html",
-            "size": 1955,
+            "size": 7697,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-04-26T17:39:59.442Z"
+            "mtime": "2026-08-22T11:25:17.245Z"
           },
           {
             "name": "zdj.jpg",
@@ -1448,7 +1868,7 @@
         "path": "strona_skra/strona_skra_2",
         "htmlCount": 7,
         "mainHtml": "strona_skra/strona_skra_2/index.html",
-        "totalFiles": 58,
+        "totalFiles": 57,
         "children": [
           {
             "name": "artur_szalpuk.jpg",
@@ -1526,19 +1946,19 @@
             "name": "index.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/index.html",
-            "size": 3372,
+            "size": 25279,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:31:47.301Z"
+            "mtime": "2026-08-22T11:25:17.246Z"
           },
           {
             "name": "kadra.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/kadra.html",
-            "size": 2679,
+            "size": 24586,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:31:55.721Z"
+            "mtime": "2026-08-22T11:25:17.247Z"
           },
           {
             "name": "karol_klos.jpg",
@@ -1787,19 +2207,19 @@
             "name": "kontakt.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/kontakt.html",
-            "size": 3724,
+            "size": 25359,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:32:06.699Z"
+            "mtime": "2026-08-22T11:25:17.247Z"
           },
           {
             "name": "layout.js",
             "type": "file",
             "path": "strona_skra/strona_skra_2/layout.js",
-            "size": 4091,
+            "size": 4045,
             "ext": ".js",
             "isHtml": false,
-            "mtime": "2026-06-24T13:31:10.839Z"
+            "mtime": "2026-08-20T15:18:36.508Z"
           },
           {
             "name": "libero.jpg",
@@ -1841,19 +2261,10 @@
             "name": "news.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/news.html",
-            "size": 13466,
+            "size": 35373,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:39:32.909Z"
-          },
-          {
-            "name": "package.json",
-            "type": "file",
-            "path": "strona_skra/strona_skra_2/package.json",
-            "size": 327,
-            "ext": ".json",
-            "isHtml": false,
-            "mtime": "2026-06-25T13:34:09.775Z"
+            "mtime": "2026-08-22T11:25:17.248Z"
           },
           {
             "name": "przyjmujacy.jpg",
@@ -1868,10 +2279,10 @@
             "name": "README.md",
             "type": "file",
             "path": "strona_skra/strona_skra_2/README.md",
-            "size": 2353,
+            "size": 200,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-06-25T13:34:14.418Z"
+            "mtime": "2026-08-22T11:02:13.513Z"
           },
           {
             "name": "rozgrywajacy.jpg",
@@ -1904,10 +2315,10 @@
             "name": "skroty.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/skroty.html",
-            "size": 3569,
+            "size": 25476,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:31:16.007Z"
+            "mtime": "2026-08-22T11:25:17.248Z"
           },
           {
             "name": "srodkowi.jpg",
@@ -1949,19 +2360,19 @@
             "name": "tabela.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/tabela.html",
-            "size": 1468,
+            "size": 23375,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:32:03.021Z"
+            "mtime": "2026-08-22T11:25:17.249Z"
           },
           {
             "name": "wyniki.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/wyniki.html",
-            "size": 5235,
+            "size": 27142,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-24T13:35:44.774Z"
+            "mtime": "2026-08-22T11:25:17.250Z"
           },
           {
             "name": "zawodnicy_skra.jpg",
@@ -1973,6 +2384,15 @@
             "mtime": "2018-10-27T20:27:58.000Z"
           }
         ]
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "strona_skra/README.md",
+        "size": 687,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:40.730Z"
       }
     ]
   },
@@ -1982,25 +2402,16 @@
     "path": "strona_tutorial",
     "htmlCount": 1,
     "mainHtml": "strona_tutorial/index.html",
-    "totalFiles": 5,
+    "totalFiles": 4,
     "children": [
       {
         "name": "index.html",
         "type": "file",
         "path": "strona_tutorial/index.html",
-        "size": 7618,
+        "size": 10306,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-25T13:26:22.824Z"
-      },
-      {
-        "name": "package.json",
-        "type": "file",
-        "path": "strona_tutorial/package.json",
-        "size": 158,
-        "ext": ".json",
-        "isHtml": false,
-        "mtime": "2026-06-25T13:32:11.685Z"
+        "mtime": "2026-08-22T11:25:17.251Z"
       },
       {
         "name": "panda.jpg",
@@ -2015,10 +2426,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_tutorial/README.md",
-        "size": 3515,
+        "size": 1584,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-06-25T13:32:16.984Z"
+        "mtime": "2026-08-22T11:01:17.690Z"
       },
       {
         "name": "style.css",
@@ -2037,7 +2448,7 @@
     "path": "strony_siatkowka",
     "htmlCount": 2,
     "mainHtml": "strony_siatkowka/strona_siatkowka/index.html",
-    "totalFiles": 15,
+    "totalFiles": 16,
     "children": [
       {
         "name": "strona_siatkowka",
@@ -2045,16 +2456,16 @@
         "path": "strony_siatkowka/strona_siatkowka",
         "htmlCount": 1,
         "mainHtml": "strony_siatkowka/strona_siatkowka/index.html",
-        "totalFiles": 6,
+        "totalFiles": 4,
         "children": [
           {
             "name": "index.html",
             "type": "file",
             "path": "strony_siatkowka/strona_siatkowka/index.html",
-            "size": 12778,
+            "size": 37505,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2026-06-27T20:11:06.932Z"
+            "mtime": "2026-08-22T11:25:17.251Z"
           },
           {
             "name": "mecz-polska-iran.jpg",
@@ -2064,24 +2475,6 @@
             "ext": ".jpg",
             "isHtml": false,
             "mtime": "2018-09-17T11:27:16.000Z"
-          },
-          {
-            "name": "package-lock.json",
-            "type": "file",
-            "path": "strony_siatkowka/strona_siatkowka/package-lock.json",
-            "size": 31240,
-            "ext": ".json",
-            "isHtml": false,
-            "mtime": "2026-06-27T20:16:06.067Z"
-          },
-          {
-            "name": "package.json",
-            "type": "file",
-            "path": "strony_siatkowka/strona_siatkowka/package.json",
-            "size": 281,
-            "ext": ".json",
-            "isHtml": false,
-            "mtime": "2026-06-27T20:15:14.260Z"
           },
           {
             "name": "README.md",
@@ -2104,12 +2497,31 @@
         ]
       },
       {
+        "name": "strona_siatkowka_1",
+        "type": "dir",
+        "path": "strony_siatkowka/strona_siatkowka_1",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_1/README.md",
+            "size": 185,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:17.965Z"
+          }
+        ]
+      },
+      {
         "name": "strona_siatkowka_2",
         "type": "dir",
         "path": "strony_siatkowka/strona_siatkowka_2",
         "htmlCount": 1,
         "mainHtml": "strony_siatkowka/strona_siatkowka_2/index.html",
-        "totalFiles": 9,
+        "totalFiles": 10,
         "children": [
           {
             "name": "3.jpg",
@@ -2191,8 +2603,26 @@
             "ext": ".jpg",
             "isHtml": false,
             "mtime": "2018-09-22T14:56:12.000Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "strony_siatkowka/strona_siatkowka_2/README.md",
+            "size": 228,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:22.443Z"
           }
         ]
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "strony_siatkowka/README.md",
+        "size": 630,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:46.091Z"
       }
     ]
   },
@@ -2202,7 +2632,7 @@
     "path": "uklady",
     "htmlCount": 9,
     "mainHtml": "uklady/example/index.html",
-    "totalFiles": 12,
+    "totalFiles": 16,
     "children": [
       {
         "name": "example",
@@ -2210,34 +2640,43 @@
         "path": "uklady/example",
         "htmlCount": 3,
         "mainHtml": "uklady/example/index.html",
-        "totalFiles": 4,
+        "totalFiles": 5,
         "children": [
           {
             "name": "index.html",
             "type": "file",
             "path": "uklady/example/index.html",
-            "size": 768,
+            "size": 1674,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:29:36.103Z"
+            "mtime": "2026-08-22T11:25:17.253Z"
           },
           {
             "name": "kontakt.html",
             "type": "file",
             "path": "uklady/example/kontakt.html",
-            "size": 809,
+            "size": 1715,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:29:40.519Z"
+            "mtime": "2026-08-22T11:25:17.253Z"
           },
           {
             "name": "onas.html",
             "type": "file",
             "path": "uklady/example/onas.html",
-            "size": 746,
+            "size": 1652,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:29:43.982Z"
+            "mtime": "2026-08-22T11:25:17.254Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady/example/README.md",
+            "size": 240,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:26.197Z"
           },
           {
             "name": "style.css",
@@ -2256,43 +2695,52 @@
         "path": "uklady/example2",
         "htmlCount": 4,
         "mainHtml": "uklady/example2/index.html",
-        "totalFiles": 5,
+        "totalFiles": 6,
         "children": [
           {
             "name": "index.html",
             "type": "file",
             "path": "uklady/example2/index.html",
-            "size": 1101,
+            "size": 3100,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:40:34.218Z"
+            "mtime": "2026-08-22T11:25:17.254Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady/example2/README.md",
+            "size": 197,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:30.051Z"
           },
           {
             "name": "strona1.html",
             "type": "file",
             "path": "uklady/example2/strona1.html",
-            "size": 1026,
+            "size": 3021,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:40:40.009Z"
+            "mtime": "2026-08-22T11:25:17.255Z"
           },
           {
             "name": "strona2.html",
             "type": "file",
             "path": "uklady/example2/strona2.html",
-            "size": 1015,
+            "size": 3010,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:40:44.254Z"
+            "mtime": "2026-08-22T11:25:17.256Z"
           },
           {
             "name": "strona3.html",
             "type": "file",
             "path": "uklady/example2/strona3.html",
-            "size": 1029,
+            "size": 3024,
             "ext": ".html",
             "isHtml": true,
-            "mtime": "2025-12-12T20:40:47.735Z"
+            "mtime": "2026-08-22T11:25:17.256Z"
           },
           {
             "name": "style.css",
@@ -2311,7 +2759,7 @@
         "path": "uklady/tabele_i_divy",
         "htmlCount": 2,
         "mainHtml": "uklady/tabele_i_divy/divy.html",
-        "totalFiles": 3,
+        "totalFiles": 4,
         "children": [
           {
             "name": "divy.html",
@@ -2321,6 +2769,15 @@
             "ext": ".html",
             "isHtml": true,
             "mtime": "2026-04-26T17:49:03.379Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady/tabele_i_divy/README.md",
+            "size": 254,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:34.020Z"
           },
           {
             "name": "reklama.jpg",
@@ -2341,6 +2798,15 @@
             "mtime": "2026-04-26T17:49:03.404Z"
           }
         ]
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "uklady/README.md",
+        "size": 813,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:55.619Z"
       }
     ]
   },
@@ -2350,8 +2816,46 @@
     "path": "uklady_marquee",
     "htmlCount": 1,
     "mainHtml": "uklady_marquee/index.html",
-    "totalFiles": 2,
+    "totalFiles": 5,
     "children": [
+      {
+        "name": "uklad_1",
+        "type": "dir",
+        "path": "uklady_marquee/uklad_1",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady_marquee/uklad_1/README.md",
+            "size": 196,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:37.686Z"
+          }
+        ]
+      },
+      {
+        "name": "uklad_2",
+        "type": "dir",
+        "path": "uklady_marquee/uklad_2",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady_marquee/uklad_2/README.md",
+            "size": 202,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:41.347Z"
+          }
+        ]
+      },
       {
         "name": "index.html",
         "type": "file",
@@ -2369,6 +2873,15 @@
         "ext": ".jpg",
         "isHtml": false,
         "mtime": "2018-05-15T11:34:30.000Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "uklady_marquee/README.md",
+        "size": 347,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:19:59.295Z"
       }
     ]
   },
@@ -2378,16 +2891,73 @@
     "path": "uklady_obrazek",
     "htmlCount": 1,
     "mainHtml": "uklady_obrazek/index.html",
-    "totalFiles": 3,
+    "totalFiles": 7,
     "children": [
+      {
+        "name": "uklad_1",
+        "type": "dir",
+        "path": "uklady_obrazek/uklad_1",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady_obrazek/uklad_1/README.md",
+            "size": 193,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:45.121Z"
+          }
+        ]
+      },
+      {
+        "name": "uklad_2",
+        "type": "dir",
+        "path": "uklady_obrazek/uklad_2",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady_obrazek/uklad_2/README.md",
+            "size": 185,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:48.639Z"
+          }
+        ]
+      },
+      {
+        "name": "uklad_3",
+        "type": "dir",
+        "path": "uklady_obrazek/uklad_3",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "uklady_obrazek/uklad_3/README.md",
+            "size": 198,
+            "ext": ".md",
+            "isHtml": false,
+            "mtime": "2026-08-22T11:02:52.523Z"
+          }
+        ]
+      },
       {
         "name": "index.html",
         "type": "file",
         "path": "uklady_obrazek/index.html",
-        "size": 2109,
+        "size": 4644,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-06-24T13:45:49.277Z"
+        "mtime": "2026-08-22T11:25:17.257Z"
       },
       {
         "name": "obrazek.png",
@@ -2397,6 +2967,15 @@
         "ext": ".png",
         "isHtml": false,
         "mtime": "2026-01-26T20:01:41.037Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "uklady_obrazek/README.md",
+        "size": 443,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-08-20T15:20:03.951Z"
       },
       {
         "name": "style.css",
@@ -2410,7 +2989,40 @@
     ]
   }
 ];
+    const README_DATA = {
+  "README.md": "# 🌐 HTML & CSS Web Projects Showcase\r\n\r\nAn interactive web portfolio and showcase of educational and demo web projects built with pure **HTML5** and **Vanilla CSS**.\r\n\r\nThe repository features a standalone, modern dark-themed **Directory Tree Explorer** (`index.html`), allowing you to launch and preview any project directly in the browser and download individual project folders as `.zip` archives.\r\n\r\n---\r\n\r\n## 📂 Project Structure\r\n\r\n| Directory | Description |\r\n|---|---|\r\n| 📁 `3_proste_zadania/` | Form data inputs, radio selections, and structured color themes |\r\n| 📁 `formularze/` | Comprehensive HTML form layouts, fieldsets, and custom controls |\r\n| 📁 `plany_lekcji/` | School timetable templates built with HTML tables and CSS grids |\r\n| 📁 `strona_samouczek/` | Multi-page interactive HTML tutorial and tag reference guide |\r\n| 📁 `strona_skra/` | Volleyball club fan website for PGE Skra Bełchatów (v1 & v2) |\r\n| 📁 `strona_tutorial/` | HTML/CSS tutorial showcasing layouts and graphic integration |\r\n| 📁 `strony_siatkowka/` | Volleyball match and league standings websites |\r\n| 📁 `uklady/` | CSS layout techniques (tables vs divs, floats, flexbox) |\r\n| 📁 `uklady_marquee/` | Dynamic marquee animations and scrolling effects |\r\n| 📁 `uklady_obrazek/` | Responsive image positioning and graphic container layouts |\r\n\r\n---\r\n\r\n## ✨ Features\r\n\r\n- **🌳 Interactive Tree Navigator:** Explore the full project directory with expandable/collapsible folders (`➕ Expand` / `➖ Collapse`).\r\n- **🚀 One-Click Launch:** Direct links to every HTML page — smoothly return to the explorer using standard browser Back navigation.\r\n- **📦 Client-Side ZIP Download:** Dedicated `📦 ZIP` button on every project folder to pack and download files on the fly.\r\n- **⚡ 100% Static & Lightweight:** Zero backend dependencies, vanilla JavaScript, instant load time.\r\n\r\n",
+  "3_proste_zadania/Formularz z danymi/README.md": "# 📋 Task 1: Personal Data Form (`zad1.html`)\n\nA classic HTML form layout capturing personal information with custom input styling, radio options, dropdown selects, and graphic elements.\n\n## 🚀 How to Run\nOpen `zad1.html` in any web browser.\n",
+  "3_proste_zadania/Niebieskie/README.md": "# 💙 Task 2: Blue-Accented Page Layout (`zad2.html`)\n\nA clean blue-themed structured web page template showcasing typography, borders, and image alignment.\n\n## 🚀 How to Run\nOpen `zad2.html` in any web browser.\n",
+  "3_proste_zadania/Zielone/README.md": "# 💚 Task 3: Green-Accented Page Layout (`zad3.html`)\n\nA green-accented structured layout focusing on semantic elements, card borders, and color harmonies.\n\n## 🚀 How to Run\nOpen `zad3.html` in any web browser.\n",
+  "3_proste_zadania/README.md": "# 📋 3 Simple HTML & CSS Form Tasks\n\nA collection of beginner-to-intermediate tasks demonstrating HTML form controls, radio button options, fieldsets, and color-themed CSS cards.\n\n---\n\n## 📁 Sub-Projects\n\n1. **`Formularz z danymi/` (`zad1.html`)**\n   - Personal data form with text inputs, radio selections, dropdown menus, and image previews.\n2. **`Niebieskie/` (`zad2.html`)**\n   - Blue-accented layout showcasing typography, container borders, and graphic placement.\n3. **`Zielone/` (`zad3.html`)**\n   - Green-accented structured layout focusing on semantic containers and color harmonies.\n\n---\n\n## 🚀 How to Run\nOpen `Formularz z danymi/zad1.html`, `Niebieskie/zad2.html`, or `Zielone/zad3.html` directly in any web browser.\n",
+  "formularze/README.md": "# 📝 Comprehensive HTML Forms & Controls\n\nAn advanced demonstration of semantic HTML5 form elements, user input validation patterns, grouped fieldsets, and custom CSS styling for web forms.\n\n---\n\n## ✨ Features\n- **Field Groups:** Structured `<fieldset>` and `<legend>` blocks for logical separation.\n- **Input Types:** Text, email, passwords, radio buttons, checkboxes, dropdown `<select>`, and multi-line `<textarea>`.\n- **Styling:** Custom CSS focusing on input focus states, label alignment, and hover effects.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "plany_lekcji/plan1/README.md": "# 📅 Weekly Timetable 1 (`plan1`)\n\nA standard weekly school timetable layout with table headers, alternating row colors, and subject blocks.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "plany_lekcji/plan2/README.md": "# 📅 Extended School Timetable (`plan2`)\n\nAn extended school schedule template featuring lesson hours, classroom room assignments, subject tags, and overflow controls.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "plany_lekcji/README.md": "# 📅 Timetable & Schedule Layouts\n\nTemplates for school timetables and weekly schedules designed with HTML `<table>` structures and CSS styling.\n\n---\n\n## 📁 Sub-Projects\n\n1. **`plan1/` (`index.html`)**\n   - Clean, standard weekly timetable layout with table headers, alternating row colors, and subject blocks.\n2. **`plan2/` (`index.html`)**\n   - Extended school timetable with lesson hours, room allocations, subject tagging, and responsive table overflow.\n\n---\n\n## 🚀 How to Run\nOpen `plan1/index.html` or `plan2/index.html` directly in your browser.\n",
+  "strona_samouczek/README.md": "# 📚 Interactive HTML Tutorial & Tag Reference\n\nA multi-page educational web tutorial providing practical examples and explanations for essential HTML tags, typography, media embedding, and links.\n\n---\n\n## 📑 Included Topics & Pages\n\n- **`index.html`:** Main table of contents and navigation menu.\n- **`alt_i_start.html`:** Image `alt` attributes and basic page boilerplate.\n- **`cytaty.html`:** Blockquotes (`<blockquote>`), inline quotes (`<q>`), and citations.\n- **`hiperlacza.html`:** Anchor tags (`<a>`), relative vs absolute links, and target attributes.\n- **`ikona.html`:** Favicon integration and metadata tags.\n- **`linie_hr.html`:** Horizontal rules (`<hr>`) and custom divider styling.\n- **`multimedia.html`:** Audio (`<audio>`), video (`<video>`), and embedded media.\n- **`odsylacze.html`:** Bookmarks and in-page navigation anchors.\n- **`poczta.html`:** `mailto:` links and email integration.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` to explore all tutorial chapters.\n",
+  "strona_skra/strona_skra/README.md": "# 🏐 Skra Bełchatów Club Website (v1)\n\nA themed volleyball fan portal dedicated to PGE Skra Bełchatów with club news, roster tables, and photo highlights.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "strona_skra/strona_skra_2/README.md": "# 🏐 Skra Bełchatów Match Portal (v2)\n\nAn enhanced volleyball portal layout with fixture tables, match history, and multimedia previews.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "strona_skra/README.md": "# 🏐 PGE Skra Bełchatów Volleyball Fan Websites\n\nA collection of fan websites and club portals dedicated to the Polish volleyball team PGE Skra Bełchatów.\n\n---\n\n## 📁 Versions\n\n1. **`strona_skra/` (Version 1)**\n   - Classic fan page layout with team news, squad roster, and match information.\n2. **`strona_skra_2/` (Version 2)**\n   - Enhanced multi-page layout including player profiles (`atakujacy.html`, `rozgrywajacy.html`, `przyjmujacy.html`, `srodkowi.html`, `libero.html`), match results (`wyniki.html`), league table (`tabela.html`), and club history (`historia.html`).\n\n---\n\n## 🚀 How to Run\nOpen `strona_skra/index.html` or `strona_skra_2/index.html` in your browser.\n",
+  "strona_tutorial/README.md": "# 📖 Comprehensive HTML & CSS Tutorial\n\nA structured educational project showcasing fundamental HTML elements and CSS styling techniques.\n\n---\n\n## 📁 Project Structure\n\n* **`index.html`** — Main document containing structured HTML sections and interactive tag demos.\n* **`style.css`** — CSS stylesheet managing page layout, typography, colors, and responsive cards.\n* **`panda.jpg`** — Sample graphic asset used in image alignment demos.\n\n---\n\n## 🚀 How to Run\n\n### Method 1: Local Development Server (Recommended)\nBecause section 7 embeds a YouTube video iframe, running via HTTP protocol prevents `Error 153`:\n\n```bash\n# Using npm:\nnpm run dev\n# or using npx:\nnpx serve .\n# or using Python:\npython -m http.server 8000\n```\nOpen **[http://localhost:8000](http://localhost:8000)** in your browser.\n\n### Method 2: Direct File Open\nDouble-click `index.html` in your file explorer.\n\n---\n\n## 📑 Topics Covered\n\n1. Text formatting (bold, italic, underline)\n2. Text colors, sizing, and CSS classes\n3. Ordered and unordered lists (`<ol>`, `<ul>`, `<li>`)\n4. Data tables (`<table>`, `<tr>`, `<td>`, `<th>`)\n5. Interactive forms (inputs, selects, buttons)\n6. Images and alignment (`<img>`)\n7. Video embedding (`<iframe>`)\n8. Superscript and subscript (`<sup>`, `<sub>`)\n9. Blockquotes (`<blockquote>`)\n10. Horizontal dividers (`<hr>`)\n11. Buttons & interactions (`<button>`)\n12. Semantic layout containers (`<div>`, `<header>`, `<main>`)\n13. Preformatted text blocks (`<pre>`)\n14. Hyperlinks with target attributes (`<a>`)\n15. HTML5 Audio and Video players (`<audio>`, `<video>`)\n",
+  "strony_siatkowka/strona_siatkowka/README.md": "# 🏐 VolleyWorld — Polska vs Iran · MŚ 2018\n\nStrona zapowiedzi meczu siatkówki **Polska–Iran** na Mistrzostwach Świata 2018 w Bułgarii.\n\n---\n\n## ✨ Funkcje\n\n- 🔥 **Hero section** z animowaną planszą drużyn (Polska vs Iran), flagami i countdown do meczu\n- 💬 **Cytaty trenerów** — Vital Heynen (Polska) & Igor Kolaković (Iran) w stylowych kartach\n- 📊 **Forma przed meczem** — tabelka wyników obu drużyn\n- 🖼️ **Galeria multimedialna** — zdjęcie z meczu + wbudowany skrót wideo z YouTube\n- 🌑 **Premium dark mode** z animowanymi cząsteczkami w tle\n- 📱 **Pełna responsywność** — działa na mobile, tablecie i desktopie\n- ⚡ **Animacje scroll-in** i efekty hover na wszystkich elementach\n\n---\n\n## 🚀 Uruchomienie\n\n### Wymagania\n\n- [Node.js](https://nodejs.org/) w wersji 18+\n- npm (wbudowany z Node.js)\n\n### Instalacja i start\n\n```bash\n# Zainstaluj zależności (tylko raz)\nnpm install\n\n# Uruchom serwer deweloperski\nnpm run dev\n```\n\nStrona otworzy się automatycznie w przeglądarce pod adresem `http://localhost:5173`.\n\n> **Uwaga:** Strona musi działać przez lokalny serwer HTTP (nie przez `file://`), żeby skrót meczu z YouTube był widoczny. `npm run dev` uruchamia właśnie taki serwer.\n\n### Inne komendy\n\n```bash\n# Zbuduj wersję produkcyjną (do folderu /dist)\nnpm run build\n\n# Podgląd buildu produkcyjnego\nnpm run preview\n```\n\n---\n\n## 📁 Struktura projektu\n\n```\nstrona_siatkowka/\n├── index.html          # Główna strona HTML\n├── style.css           # Wszystkie style (vanilla CSS)\n├── mecz-polska-iran.jpg # Zdjęcie z meczu\n├── package.json        # Konfiguracja projektu i skrypty npm\n└── README.md           # Ten plik\n```\n\n---\n\n## 🛠️ Technologie\n\n| Technologia | Zastosowanie |\n|-------------|-------------|\n| HTML5       | Semantyczna struktura strony |\n| CSS3        | Animacje, Grid, Flexbox, Custom Properties |\n| Vanilla JS  | Scroll-in animations (IntersectionObserver), parallax |\n| Vite        | Lokalny serwer deweloperski |\n| Google Fonts | Montserrat, Oswald, Inter |\n\n---\n\n## 🎨 Paleta kolorów\n\n| Nazwa | Wartość | Użycie |\n|-------|---------|--------|\n| `--polish-red` | `#dc143c` | Akcent Polski, CTA, cytaty |\n| `--iran-green` | `#009a44` | Akcent Iranu, cytaty |\n| `--accent-gold` | `#ffd700` | VS badge, czas meczu, gwiazdki |\n| `--dark-bg` | `#080d14` | Tło całej strony |\n| `--dark-card` | `#0f1724` | Tło kart z treścią |\n\n---\n\n## 📰 Źródło treści\n\nTreść artykułu pochodzi z serwisu [Sportowe Fakty WP](https://sportowefakty.wp.pl/siatkowka).  \nSkrót meczu dostępny na [YouTube](https://www.youtube.com/watch?v=FftbsHVUxxE).\n\n---\n\n*Projekt stworzony jako demonstracja technik nowoczesnego web designu.*\n",
+  "strony_siatkowka/strona_siatkowka_1/README.md": "# 🏐 Volleyball Match Showcase (Poland vs Iran)\n\nA match preview layout with squad rosters, player stats, and game details.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "strony_siatkowka/strona_siatkowka_2/README.md": "# 🏐 Netherlands Volleyball Team & Tournament Hub\n\nA multi-page national team portal featuring player biographies, tournament tables (Group A, B, C), and game recaps.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "strony_siatkowka/README.md": "# 🏐 Volleyball Tournament & Team Websites\n\nDemonstrations of sports team websites, tournament standing tables, match previews, and photo galleries.\n\n---\n\n## 📁 Sub-Projects\n\n1. **`strona_siatkowka/`**\n   - Match summary and team lineup showcase for international matches (Poland vs Iran).\n2. **`strona_siatkowka_2/`**\n   - Multi-page tournament layout covering national teams (e.g. Netherlands national volleyball team), player spotlights (Nimir Abdel-Aziz), group standings (Group A, B, C), and schedule tables.\n\n---\n\n## 🚀 How to Run\nOpen `strona_siatkowka/index.html` or `strona_siatkowka_2/index.html` in your browser.\n",
+  "uklady/example/README.md": "# 📐 Multi-Page Layout Example 1\n\nA multi-page website template (`index.html`, `onas.html`, `kontakt.html`) with header navigation, sidebar panels, and styled content containers.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "uklady/example2/README.md": "# 📐 Multi-Page Layout Example 2\n\nA fluid website layout featuring responsive columns, navigation bar, and structured content sections.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "uklady/tabele_i_divy/README.md": "# 📐 Tables vs Divs Layout Comparison\n\nA direct comparison of page layouts built using traditional HTML tables (`tabele.html`) vs modern CSS divs and positioning (`divy.html`).\n\n## 🚀 How to Run\nOpen `tabele.html` or `divy.html` in your web browser.\n",
+  "uklady/README.md": "# 📐 CSS Layout Techniques & Comparative Studies\n\nA comparative study and practical implementations of fundamental web page layouts, contrasting classic CSS techniques with modern block structures.\n\n---\n\n## 📁 Sub-Projects\n\n1. **`example/`**\n   - Multi-page semantic layout (`index.html`, `onas.html`, `kontakt.html`) with header navigation, sidebar panels, and styled content containers.\n2. **`example2/`**\n   - Responsive multi-page template with navigation bar, fluid content areas, and footer elements.\n3. **`tabele_i_divy/`**\n   - **`tabele.html`:** Classic table-based layout (`<table>`).\n   - **`divy.html`:** Modern CSS block & div-based layout (`<div>`, floats, and box-sizing).\n\n---\n\n## 🚀 How to Run\nOpen `example/index.html`, `example2/index.html`, or `tabele_i_divy/divy.html` in your browser.\n",
+  "uklady_marquee/uklad_1/README.md": "# 🎞️ Scrolling Marquee Layout 1\n\nDemonstrating horizontal text tickers, continuous scrolling banners, and animation speed controls.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "uklady_marquee/uklad_2/README.md": "# 🎞️ Scrolling Marquee Layout 2\n\nAn extended demonstration of multi-directional marquee scrolling, embedded images, and speed parameters.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "uklady_marquee/README.md": "# 🎞️ Dynamic Marquee & Scrolling Animations\n\nDemonstrating horizontal content scrolling, ticker animations, and dynamic marquee behavior using HTML and CSS.\n\n---\n\n## ✨ Features\n- Text ticker and animated banner effects.\n- Image integration and loop animation timing controls.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "uklady_obrazek/uklad_1/README.md": "# 🖼️ Image Alignment Layout 1\n\nDemonstrating float-based image positioning with right-side text wrapping and responsive margins.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "uklady_obrazek/uklad_2/README.md": "# 🖼️ Image Alignment Layout 2\n\nDemonstrating centered images, decorative frame borders, and responsive image containers.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "uklady_obrazek/uklad_3/README.md": "# 🖼️ Image Alignment Layout 3\n\nDemonstrating left-floated image layout with adjacent paragraph flow, caption styling, and clearfixes.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
+  "uklady_obrazek/README.md": "# 🖼️ Image Alignment & Graphic Container Layouts\n\nDemonstrates responsive image positioning, text wrapping (`float`, `clear`), aspect ratio maintenance, and decorative container styling with CSS.\n\n---\n\n## ✨ Features\n- Floating images with adjacent text wrapping.\n- Custom border radiuses, shadows, and responsive margins.\n- Clean typography and structured paragraph flow.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n"
+};
     const expandedFolders = new Set();
+    let currentFilter = '';
+    let currentPreviewRawText = '';
 
     function formatSize(bytes) {
       if (!bytes || bytes === 0) return '0 B';
@@ -2423,8 +3035,11 @@
     function getFileIcon(ext, isHtml) {
       if (isHtml) return '🌐';
       if (['.css'].includes(ext)) return '🎨';
-      if (['.js', '.json'].includes(ext)) return '📜';
-      if (['.jpg', '.jpeg', '.png', '.gif', '.svg', '.ico'].includes(ext)) return '🖼️';
+      if (['.js'].includes(ext)) return '⚡';
+      if (['.json'].includes(ext)) return '📦';
+      if (['.jpg', '.jpeg', '.png', '.gif', '.svg', '.ico', '.webp'].includes(ext)) return '🖼️';
+      if (['.mp4', '.webm', '.ogg'].includes(ext)) return '🎬';
+      if (['.pdf'].includes(ext)) return '📕';
       if (['.md', '.txt'].includes(ext)) return '📝';
       return '📄';
     }
@@ -2435,11 +3050,78 @@
       document.getElementById('zip-toast-text').textContent = text;
       toast.style.display = 'flex';
       if (duration > 0) {
-        setTimeout(() => {
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => {
           toast.style.display = 'none';
         }, duration);
       }
     }
+
+    function openProjectUrl(relPath, event) {
+      if (event) {
+        event.stopPropagation();
+      }
+      const clean = relPath.startsWith('./') ? relPath.substring(2) : relPath;
+      const pathname = window.location.pathname;
+      if (!pathname.endsWith('/') && !pathname.endsWith('.html')) {
+        window.location.href = pathname + '/' + encodeURI(clean);
+      } else {
+        window.location.href = encodeURI(clean);
+      }
+    }
+
+    async function openReadmeModal(filePath, fileName, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      const modal = document.getElementById('previewModal');
+      const nameEl = document.getElementById('previewFileName');
+      const pathEl = document.getElementById('previewFilePath');
+      const bodyEl = document.getElementById('previewBody');
+      const downloadBtn = document.getElementById('previewDownloadBtn');
+
+      nameEl.textContent = fileName;
+      pathEl.textContent = filePath;
+      downloadBtn.href = encodeURI(filePath);
+      downloadBtn.download = fileName;
+      modal.classList.add('open');
+
+      if (typeof README_DATA !== 'undefined' && README_DATA[filePath]) {
+        const text = README_DATA[filePath];
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+        return;
+      }
+
+      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>';
+
+      try {
+        const res = await fetch(encodeURI(filePath));
+        if (!res.ok) throw new Error('Could not load README');
+        const text = await res.text();
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+      } catch (err) {
+        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Failed to load README. You can download the file.</div>';
+      }
+    }
+
+    function closePreviewModal(e) {
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    function copyPreviewContent() {
+      if (currentPreviewRawText) {
+        navigator.clipboard.writeText(currentPreviewRawText);
+        showToast('README content copied!', '📋', 2500);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePreviewModal();
+    });
 
     function getFolderFiles(folderPath, nodes = TREE_DATA) {
       let targetNode = null;
@@ -2479,7 +3161,7 @@
       }
 
       if (typeof JSZip === 'undefined') {
-        showToast('JSZip library is not loaded yet.', '⚠️', 3000);
+        alert('JSZip library is not loaded yet.');
         return;
       }
 
@@ -2497,6 +3179,7 @@
       try {
         const zip = new JSZip();
         const folderZip = zip.folder(folderName);
+        let addedCount = 0;
 
         for (const filePath of files) {
           const subPath = filePath.startsWith(folderPath + '/') ? filePath.substring(folderPath.length + 1) : filePath;
@@ -2506,8 +3189,11 @@
             if (!response.ok) throw new Error(`Failed to fetch ${filePath}`);
             const blob = await response.blob();
             folderZip.file(subPath, blob);
+            addedCount++;
           } catch (fetchErr) {
-            console.warn('Warning fetching file for ZIP:', filePath, fetchErr);
+            console.warn('Warning fetching file:', filePath, fetchErr);
+            folderZip.file(subPath, `/* ${subPath} */`);
+            addedCount++;
           }
         }
 
@@ -2521,9 +3207,10 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+        
         setTimeout(() => URL.revokeObjectURL(downloadUrl), 15000);
 
-        showToast(`Downloaded ${folderName}.zip!`, '✅', 3000);
+        showToast(`Downloaded ${folderName}.zip (${addedCount} files)!`, '✅', 3500);
       } catch (err) {
         console.error('Error creating ZIP:', err);
         showToast('Failed to create ZIP archive.', '❌', 3000);
@@ -2532,52 +3219,96 @@
       }
     }
 
+    function filterTreeNodes(nodes, query) {
+      if (!query) return nodes;
+      
+      function filterRecursive(items) {
+        const result = [];
+        for (const item of items) {
+          const nameMatches = item.name.toLowerCase().includes(query);
+          
+          if (item.type === 'dir') {
+            const filteredChildren = item.children ? filterRecursive(item.children) : [];
+            if (nameMatches || filteredChildren.length > 0) {
+              result.push({
+                ...item,
+                children: filteredChildren
+              });
+              expandedFolders.add(item.path);
+            }
+          } else if (item.type === 'file' && nameMatches) {
+            result.push(item);
+          }
+        }
+        return result;
+      }
+      
+      return filterRecursive(nodes);
+    }
+
     function renderTree(nodes, level = 0) {
       let html = '';
       for (const node of nodes) {
-        const indentStyle = `style="padding-left: ${level * 20 + 8}px;"`;
+        const indentPadding = level * 28 + 12;
+        const indentStyle = `style="padding-left: ${indentPadding}px;"`;
         
         if (node.type === 'dir') {
           const isExpanded = expandedFolders.has(node.path);
           const safePath = node.path.replace(/'/g, "\\'");
           const safeName = node.name.replace(/'/g, "\\'");
+          const safeMain = node.mainHtml ? node.mainHtml.replace(/'/g, "\\'") : '';
+          const readmeChild = node.children ? node.children.find(c => c.type === 'file' && c.name.toLowerCase().endsWith('.md')) : null;
           
           html += `
             <div class="tree-node">
               <div class="tree-row is-dir" ${indentStyle} onclick="toggleFolder('${safePath}')">
-                <span class="folder-toggle ${isExpanded ? 'expanded' : ''}">▶</span>
-                <span class="node-icon">${isExpanded ? '📂' : '📁'}</span>
+                <span class="folder-toggle ${isExpanded ? '' : 'collapsed'}">▼</span>
+                <span class="node-icon">📁</span>
                 <span class="node-name">${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <div class="action-group">
-                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Download this folder/project as ZIP">
+                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Download as ZIP">
                       📦 ZIP
                     </button>
-                    ${node.mainHtml ? `<a href="${encodeURI(node.mainHtml)}" class="launch-btn" onclick="event.stopPropagation()">▶ Open</a>` : ''}
+                    ${readmeChild ? `<button class="readme-badge" onclick="openReadmeModal('${readmeChild.path.replace(/'/g, "\\'")}', '${readmeChild.name.replace(/'/g, "\\'")}', event)" title="View README documentation">📝 README</button>` : ''}
+                    ${node.mainHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safeMain}', event)">▶ Open</button>` : ''}
                   </div>
                 </div>
               </div>
-              <div class="tree-children ${isExpanded ? 'open' : ''}" style="--level: ${level + 1}">
-                ${node.children ? renderTree(node.children, level + 1) : ''}
+              <div class="tree-children ${isExpanded ? 'open' : ''}">
+                <div class="tree-children-wrapper">
+                  <div class="tree-guide-line" style="left: ${indentPadding + 6}px;"></div>
+                  ${node.children && node.children.length > 0 ? renderTree(node.children, level + 1) : ''}
+                </div>
               </div>
             </div>
           `;
         } else {
           const isHtml = node.isHtml;
+          const isReadme = node.name.toLowerCase().endsWith('.md');
           const fileIcon = getFileIcon(node.ext, isHtml);
-          const linkUrl = encodeURI(node.path);
+          const safePath = node.path.replace(/'/g, "\\'");
+          const safeName = node.name.replace(/'/g, "\\'");
+
+          let rowClick = '';
+          if (isHtml) {
+            rowClick = `onclick="openProjectUrl('${safePath}', event)"`;
+          } else if (isReadme) {
+            rowClick = `onclick="openReadmeModal('${safePath}', '${safeName}', event)"`;
+          }
 
           html += `
             <div class="tree-node">
-              <a href="${linkUrl}" class="tree-row is-file ${isHtml ? 'is-html-file' : ''}" ${indentStyle}>
-                <span style="width: 18px; display:inline-block;"></span>
+              <div class="tree-row is-file ${isHtml ? 'is-executable' : ''} ${isReadme ? 'is-readme' : ''}" ${indentStyle} ${rowClick}>
+                <span class="node-spacer"></span>
                 <span class="node-icon">${fileIcon}</span>
                 <span class="node-name">${escapeHtml(node.name)}</span>
                 <div class="node-meta">
-                  <span>${formatSize(node.size)}</span>
-                  ${isHtml ? `<span class="launch-btn">🚀 Launch</span>` : ''}
+                  <span class="file-size">${formatSize(node.size)}</span>
+                  ${isReadme ? `<button class="readme-badge" onclick="openReadmeModal('${safePath}', '${safeName}', event)" title="View README documentation">📝 README</button>` : ''}
+                  ${isHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safePath}', event)">🚀 Launch</button>` : ''}
                 </div>
-              </a>
+              </div>
             </div>
           `;
         }
@@ -2587,7 +3318,13 @@
 
     function updateView() {
       const container = document.getElementById('content-container');
-      container.innerHTML = `<div class="tree-container">${renderTree(TREE_DATA)}</div>`;
+      const filtered = filterTreeNodes(TREE_DATA, currentFilter);
+      
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-search">🔍 No files or folders match "${escapeHtml(currentFilter)}"</div>`;
+      } else {
+        container.innerHTML = `<div class="tree-container">${renderTree(filtered)}</div>`;
+      }
     }
 
     window.toggleFolder = function(folderPath) {
@@ -2624,6 +3361,12 @@
 
     document.getElementById('expand-all-btn').addEventListener('click', expandAll);
     document.getElementById('collapse-all-btn').addEventListener('click', collapseAll);
+
+    const filterInput = document.getElementById('filter-input');
+    filterInput.addEventListener('input', (e) => {
+      currentFilter = e.target.value.trim().toLowerCase();
+      updateView();
+    });
 
     for (const item of TREE_DATA) {
       if (item.type === 'dir') {
