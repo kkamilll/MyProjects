@@ -10,7 +10,8 @@ services:
       - DB_USER=root
       - DB_PASS=rootpassword
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   db:
     image: mysql:8.0
@@ -21,6 +22,11 @@ services:
     volumes:
       - ./bazy_danych/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
       - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
   mysql_data:

@@ -42,7 +42,12 @@ $pracownicy = $conn->query("SELECT id, login, imie, nazwisko, email, rola, stano
       </div>
 
       <div class="dash-user">
-        <div class="user-avatar"><?php echo strtoupper(substr($imie, 0, 1) . substr($nazwisko, 0, 1)); ?></div>
+        <div class="user-avatar"><?php
+          $initials = function_exists('mb_substr')
+            ? mb_strtoupper(mb_substr($imie, 0, 1, 'UTF-8') . mb_substr($nazwisko, 0, 1, 'UTF-8'), 'UTF-8')
+            : strtoupper(substr($imie, 0, 1) . substr($nazwisko, 0, 1));
+          echo htmlspecialchars($initials, ENT_QUOTES, 'UTF-8');
+        ?></div>
         <div class="user-info">
           <div class="user-name"><?php echo htmlspecialchars($imie . ' ' . $nazwisko); ?></div>
           <span class="badge badge-<?php echo strtolower($rola); ?>"><?php echo htmlspecialchars($rola); ?></span>

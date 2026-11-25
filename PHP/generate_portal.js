@@ -27,34 +27,34 @@ const PHP_PRIORITY = [
 
 const PROJECT_CONFIGS = {
   'PHP_overview': {
-    title: 'PHP Overview & Educational Suite',
+    title: 'Przegląd PHP i Zestaw Edukacyjny',
     sqlRequired: false,
     cmd: 'cd PHP/PHP_overview && php -S localhost:8000',
-    notes: 'No database required. Simply run `run.bat` or execute `php -S localhost:8000` in terminal.'
+    notes: 'Nie wymaga bazy danych. Uruchom `run.bat` lub wykonaj `php -S localhost:8000` w terminalu.'
   },
   'licznik_stron': {
-    title: 'Visitor Counter & Registration System',
+    title: 'Licznik Odwiedzin i Rejestracja',
     sqlRequired: true,
-    dbName: 'licznik and test',
-    sqlFile: 'bazy_danych/licznik.sql & bazy_danych/test.sql',
-    cmd: 'cd PHP/licznik_stron && php -S localhost:8000',
-    notes: 'Import `bazy_danych/licznik.sql` and `bazy_danych/test.sql` in phpMyAdmin (or run with XAMPP MySQL).'
+    dbName: 'licznik oraz test',
+    sqlFile: 'bazy_danych/init-db.sql',
+    cmd: 'cd PHP/licznik_stron && docker compose up -d --build',
+    notes: 'Uruchom przez Docker Compose (http://localhost:8080) lub zaimportuj `bazy_danych/licznik.sql` i `bazy_danych/test.sql` w phpMyAdmin.'
   },
   'logowanie': {
-    title: 'Employee Authentication System',
+    title: 'System Logowania Pracowników',
     sqlRequired: true,
     dbName: 'pracownicy',
     sqlFile: 'pracownicy.sql',
-    cmd: 'cd PHP/logowanie && php -S localhost:8000',
-    notes: 'Auto-creates database `pracownicy` on launch, or manually import `pracownicy.sql`. Test accounts: admin/admin123, jan.kowalski/pracownik1.'
+    cmd: 'cd PHP/logowanie && docker compose up -d --build',
+    notes: 'Uruchom przez Docker Compose (http://localhost:8081) lub XAMPP. Baza i konta tworzą się automatycznie (admin/admin123, jan.kowalski/pracownik1, anna.nowak/pracownik2).'
   },
   'notes_app': {
-    title: 'Notes App (CRUD)',
+    title: 'Aplikacja Notatek (CRUD)',
     sqlRequired: true,
     dbName: 'notes_db',
     sqlFile: 'init.sql',
-    cmd: 'cd PHP/notes_app && php -S localhost:8000',
-    notes: 'Create database `notes_db` and import `init.sql` in phpMyAdmin (or use Docker Compose).'
+    cmd: 'cd PHP/notes_app && docker compose up -d --build',
+    notes: 'Uruchom przez Docker Compose (http://localhost:8000) lub utwórz bazę `notes_db` i zaimportuj `init.sql` w phpMyAdmin.'
   }
 };
 
@@ -179,11 +179,11 @@ const treeData = scannedTree.children;
 fs.writeFileSync(path.join(root, 'tree_data.json'), JSON.stringify(treeData, null, 2), 'utf-8');
 
 const htmlContent = `<!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PHP Projects Explorer</title>
+  <title>Eksplorator Projektów PHP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -277,6 +277,29 @@ const htmlContent = `<!DOCTYPE html>
       display: flex;
       align-items: center;
       gap: 0.75rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
     }
 
     .status-dot {
@@ -991,24 +1014,25 @@ const htmlContent = `<!DOCTYPE html>
     <header>
       <div class="header-banner">
         <div class="logo-group">
+          <a href="../index.html" class="back-btn" title="Powrót do głównego menu">← Menu</a>
           <div class="status-dot"></div>
-          <div class="header-title">PHP PROJECTS</div>
+          <div class="header-title">PROJEKTY PHP</div>
         </div>
 
         <div class="toolbar">
           <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input type="text" id="filter-input" placeholder="Search files..." autocomplete="off">
+            <input type="text" id="filter-input" placeholder="Szukaj plików..." autocomplete="off">
           </div>
           <div class="btn-group">
-            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Section Documentation">
+            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Dokumentacja sekcji">
               <span class="icon-sym">📝</span> README
             </button>
-            <button class="tool-btn" id="expand-all-btn" title="Expand all folders">
-              <span class="icon-sym">+</span> Expand
+            <button class="tool-btn" id="expand-all-btn" title="Rozwiń wszystkie foldery">
+              <span class="icon-sym">+</span> Rozwiń
             </button>
-            <button class="tool-btn" id="collapse-all-btn" title="Collapse all folders">
-              <span class="icon-sym">−</span> Collapse
+            <button class="tool-btn" id="collapse-all-btn" title="Zwiń wszystkie foldery">
+              <span class="icon-sym">−</span> Zwiń
             </button>
           </div>
         </div>
@@ -1026,40 +1050,40 @@ const htmlContent = `<!DOCTYPE html>
       <div class="modal-header">
         <div class="modal-title">
           <span>🐘</span>
-          <span id="modalProjectTitle">Running PHP Project</span>
+          <span id="modalProjectTitle">Uruchamianie projektu PHP</span>
         </div>
         <button class="modal-close" onclick="closePhpModal()">&times;</button>
       </div>
       <div class="modal-body">
         <div style="background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.25); padding: 0.75rem; border-radius: 6px; color: #a5f3fc;">
-          💡 <strong>Tip:</strong> PHP code requires a local interpreter/server (like XAMPP or CLI server) to run.
+          💡 <strong>Wskazówka:</strong> Kod PHP wymaga lokalnego serwera/interpretera (Docker, XAMPP lub serwer PHP CLI).
         </div>
 
         <div>
-          <strong style="color: #fff;">Option 1 (Windows — 1-Click Launch):</strong>
+          <strong style="color: #fff;">Opcja 1 (Windows — 1 kliknięcie):</strong>
           <p style="color: var(--text-muted); margin-top: 0.2rem;">
-            In the project directory, double-click: <code style="color: #00e5ff; background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px;">run.bat</code>
+            W folderze projektu kliknij dwukrotnie: <code style="color: #00e5ff; background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px;">run.bat</code>
           </p>
         </div>
 
         <div>
-          <strong style="color: #fff;">Option 2 (PHP Built-in Server in Terminal):</strong>
-          <p style="color: var(--text-muted); margin-top: 0.2rem;">Run the following command from the workspace root:</p>
+          <strong style="color: #fff;">Opcja 2 (Terminal — Docker / PHP CLI):</strong>
+          <p style="color: var(--text-muted); margin-top: 0.2rem;">Uruchom poniższą komendę z głównego katalogu projektu:</p>
           <div class="run-box-cmd" style="margin-top: 0.4rem;">
             <span id="modalCmdText">php -S localhost:8000</span>
-            <button class="run-box-copy" onclick="copyCmdText()">📋 Copy</button>
+            <button class="run-box-copy" onclick="copyCmdText()">📋 Kopiuj</button>
           </div>
         </div>
 
         <div id="modalNotesSection">
-          <strong style="color: #fff;">Database & Credentials:</strong>
+          <strong style="color: #fff;">Baza danych i informacje:</strong>
           <p style="color: var(--text-muted); margin-top: 0.2rem;" id="modalNotesText"></p>
         </div>
       </div>
       <div class="modal-actions">
-        <button class="tool-btn" style="background: rgba(255,255,255,0.06);" onclick="closePhpModal()">Close</button>
+        <button class="tool-btn" style="background: rgba(255,255,255,0.06);" onclick="closePhpModal()">Zamknij</button>
         <a id="modalDirectLink" href="#" target="_blank" class="launch-btn" style="padding: 0.35rem 0.9rem;">
-          🚀 Open on localhost:8000
+          🚀 Otwórz na localhost:8000
         </a>
       </div>
     </div>
@@ -1077,20 +1101,20 @@ const htmlContent = `<!DOCTYPE html>
           </div>
         </div>
         <div class="preview-controls">
-          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Copy</button>
-          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Download</a>
-          <button class="tool-btn" onclick="closePreviewModal()">❌ Close</button>
+          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Kopiuj</button>
+          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Pobierz</a>
+          <button class="tool-btn" onclick="closePreviewModal()">❌ Zamknij</button>
         </div>
       </div>
       <div class="preview-body" id="previewBody">
-        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>
+        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>
       </div>
     </div>
   </div>
 
   <div id="zip-toast">
     <span id="zip-toast-icon">📦</span>
-    <span id="zip-toast-text">Preparing ZIP archive...</span>
+    <span id="zip-toast-text">Przygotowywanie archiwum ZIP...</span>
   </div>
 
   <script>
@@ -1159,16 +1183,16 @@ const htmlContent = `<!DOCTYPE html>
         return;
       }
 
-      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>';
+      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>';
 
       try {
         const res = await fetch(encodeURI(filePath));
-        if (!res.ok) throw new Error('Could not load README');
+        if (!res.ok) throw new Error('Nie udało się wczytać README');
         const text = await res.text();
         currentPreviewRawText = text;
         bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
       } catch (err) {
-        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Failed to load README. You can download the file.</div>';
+        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Nie udało się wczytać README. Możesz pobrać plik.</div>';
       }
     }
 
@@ -1179,7 +1203,7 @@ const htmlContent = `<!DOCTYPE html>
     function copyPreviewContent() {
       if (currentPreviewRawText) {
         navigator.clipboard.writeText(currentPreviewRawText);
-        showToast('README content copied!', '📋', 2500);
+        showToast('Skopiowano treść README!', '📋', 2500);
       }
     }
 
@@ -1198,14 +1222,14 @@ const htmlContent = `<!DOCTYPE html>
 
       const projFolder = folderPath ? folderPath.split('/')[0] : '';
       const cfg = PROJECT_CONFIGS[projFolder] || {
-        title: projFolder || 'PHP Project',
+        title: projFolder || 'Projekt PHP',
         cmd: projFolder ? ('cd PHP/' + projFolder + ' && php -S localhost:8000') : 'php -S localhost:8000',
-        notes: 'Start a PHP server inside the project folder.'
+        notes: 'Uruchom serwer PHP w katalogu projektu.'
       };
 
       document.getElementById('modalProjectTitle').innerText = cfg.title || projFolder;
       document.getElementById('modalCmdText').innerText = cfg.cmd || ('cd PHP/' + projFolder + ' && php -S localhost:8000');
-      document.getElementById('modalNotesText').innerText = cfg.notes || 'No extra configuration required.';
+      document.getElementById('modalNotesText').innerText = cfg.notes || 'Brak dodatkowych wymagań.';
       
       const directLink = document.getElementById('modalDirectLink');
       directLink.href = 'http://localhost:8000';
@@ -1220,7 +1244,7 @@ const htmlContent = `<!DOCTYPE html>
     function copyCmdText() {
       const text = document.getElementById('modalCmdText').innerText;
       navigator.clipboard.writeText(text);
-      showToast('Command copied to clipboard!', '📋', 2500);
+      showToast('Skopiowano komendę do schowka!', '📋', 2500);
     }
 
     function getFolderFiles(folderPath, nodes = TREE_DATA) {
@@ -1261,20 +1285,20 @@ const htmlContent = `<!DOCTYPE html>
       }
 
       if (typeof JSZip === 'undefined') {
-        alert('JSZip library is not loaded yet.');
+        alert('Biblioteka JSZip nie została jeszcze załadowana.');
         return;
       }
 
       const files = getFolderFiles(folderPath);
       if (files.length === 0) {
-        showToast('No files to package in this folder.', '⚠️', 3000);
+        showToast('Brak plików do spakowania w tym folderze.', '⚠️', 3000);
         return;
       }
 
       const btn = event ? event.currentTarget : null;
       if (btn) btn.classList.add('loading');
 
-      showToast(\`Packaging \${files.length} files for "\${folderName}"...\`, '⏳', 0);
+      showToast(\`Pakowanie \${files.length} plików dla "\${folderName}"...\`, '⏳', 0);
 
       try {
         const zip = new JSZip();
@@ -1286,18 +1310,18 @@ const htmlContent = `<!DOCTYPE html>
           
           try {
             const response = await fetch(encodeURI(filePath));
-            if (!response.ok) throw new Error(\`Failed to fetch \${filePath}\`);
+            if (!response.ok) throw new Error(\`Nie udało się pobrać \${filePath}\`);
             const blob = await response.blob();
             folderZip.file(subPath, blob);
             addedCount++;
           } catch (fetchErr) {
-            console.warn('Warning fetching file:', filePath, fetchErr);
+            console.warn('Ostrzeżenie podczas pobierania pliku:', filePath, fetchErr);
             folderZip.file(subPath, \`/* \${subPath} */\`);
             addedCount++;
           }
         }
 
-        showToast(\`Generating \${folderName}.zip...\`, '⚙️', 0);
+        showToast(\`Generowanie \${folderName}.zip...\`, '⚙️', 0);
         const zipBlob = await zip.generateAsync({ type: 'blob' });
 
         const downloadUrl = URL.createObjectURL(zipBlob);
@@ -1310,10 +1334,10 @@ const htmlContent = `<!DOCTYPE html>
         
         setTimeout(() => URL.revokeObjectURL(downloadUrl), 15000);
 
-        showToast(\`Downloaded \${folderName}.zip (\${addedCount} files)!\`, '✅', 3500);
+        showToast(\`Pobrano \${folderName}.zip (\${addedCount} plików)!\`, '✅', 3500);
       } catch (err) {
-        console.error('Error creating ZIP:', err);
-        showToast('Failed to create ZIP archive.', '❌', 3000);
+        console.error('Błąd podczas tworzenia ZIP:', err);
+        showToast('Nie udało się utworzyć archiwum ZIP.', '❌', 3000);
       } finally {
         if (btn) btn.classList.remove('loading');
       }
@@ -1367,11 +1391,11 @@ const htmlContent = `<!DOCTYPE html>
                 <span class="node-name">\${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <div class="action-group">
-                    <button class="zip-btn" onclick="downloadProjectZip('\${safePath}', '\${safeName}', event)" title="Download project as ZIP">
+                    <button class="zip-btn" onclick="downloadProjectZip('\${safePath}', '\${safeName}', event)" title="Pobierz projekt jako ZIP">
                       📦 ZIP
                     </button>
-                    \${readmeChild ? \`<button class="readme-badge" onclick="openReadmeModal('\${readmeChild.path.replace(/'/g, "\\\\'")}', '\${readmeChild.name.replace(/'/g, "\\\\'")}', event)" title="View README documentation">📝 README</button>\` : ''}
-                    \${hasConfig ? \`<button class="info-btn" onclick="openPhpRunModal('\${safePath}', event)" title="View instructions to run this PHP project">⚡ How to Run</button>\` : ''}
+                    \${readmeChild ? \`<button class="readme-badge" onclick="openReadmeModal('\${readmeChild.path.replace(/'/g, "\\\\'")}', '\${readmeChild.name.replace(/'/g, "\\\\'")}', event)" title="Zobacz dokumentację README">📝 README</button>\` : ''}
+                    \${hasConfig ? \`<button class="info-btn" onclick="openPhpRunModal('\${safePath}', event)" title="Zobacz instrukcję uruchomienia projektu PHP">⚡ Jak uruchomić</button>\` : ''}
                   </div>
                 </div>
               </div>
@@ -1404,7 +1428,7 @@ const htmlContent = `<!DOCTYPE html>
                 <span class="node-name">\${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <span class="file-size">\${formatSize(node.size)}</span>
-                  \${isReadme ? \`<button class="readme-badge" onclick="openReadmeModal('\${safePath}', '\${safeName}', event)" title="View README documentation">📝 README</button>\` : ''}
+                  \${isReadme ? \`<button class="readme-badge" onclick="openReadmeModal('\${safePath}', '\${safeName}', event)" title="Zobacz dokumentację README">📝 README</button>\` : ''}
                 </div>
               </div>
             </div>
@@ -1419,7 +1443,7 @@ const htmlContent = `<!DOCTYPE html>
       const filtered = filterTreeNodes(TREE_DATA, currentFilter);
       
       if (filtered.length === 0) {
-        container.innerHTML = \`<div class="empty-search">🔍 No files or folders match "\${escapeHtml(currentFilter)}"</div>\`;
+        container.innerHTML = \`<div class="empty-search">🔍 Brak plików lub folderów pasujących do "\${escapeHtml(currentFilter)}"</div>\`;
       } else {
         container.innerHTML = \`<div class="tree-container">\${renderTree(filtered)}</div>\`;
       }

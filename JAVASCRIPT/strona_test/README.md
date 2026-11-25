@@ -1,15 +1,15 @@
-# 🧪 Interactive Sandbox & DOM Testing Ground
+# 🧪 Interaktywny Quiz i Strona Testowa
 
-A dedicated experimental sandbox designed for testing new JavaScript APIs, rapid prototyping of DOM utilities, interactive event listeners, and CSS layout behaviors.
-
----
-
-## ✨ Features
-- **`index.html`:** Interactive test harness and visual playground.
-- **`script.js`:** Experimental JavaScript functions and helper methods.
-- **`style.css`:** Flexible styling for component testing.
+Interaktywny test wiedzy w JavaScript z automatycznym sprawdzaniem odpowiedzi oraz wyliczaniem wyniku punktowego i procentowego.
 
 ---
 
-## 🚀 How to Run
-Open `index.html` in your web browser.
+## ✨ Pliki
+- **`index.html`:** Formularz quizu z pytaniami wielokrotnego wyboru.
+- **`script.js`:** Klucz odpowiedzi i logika obliczania wyniku.
+- **`style.css`:** Arkusz stylów quizu.
+
+---
+
+## 🚀 Jak uruchomić
+Otwórz `index.html` bezpośrednio w przeglądarce.

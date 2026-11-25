@@ -1,6 +1,3 @@
-# 🎞️ Scrolling Marquee Layout 1
+# 🎞️ Układ Przewijany (Marquee) 1
 
-Demonstrating horizontal text tickers, continuous scrolling banners, and animation speed controls.
-
-## 🚀 How to Run
-Open `index.html` in your web browser.
+Demonstracja przewijanych pasków tekstowych i płynnych banerów z różną prędkością animacji.

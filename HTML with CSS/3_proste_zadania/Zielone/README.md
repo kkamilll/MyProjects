@@ -1,6 +1,6 @@
-# 💚 Task 3: Green-Accented Page Layout (`zad3.html`)
+# 💚 Zadanie 3: Układ strony — motyw zielony (`zad3.html`)
 
-A green-accented structured layout focusing on semantic elements, card borders, and color harmonies.
+Strukturalny układ strony w zielonej kolorystyce skupiający się na semantycznych elementach i czytelnym rozmieszczeniu treści.
 
-## 🚀 How to Run
-Open `zad3.html` in any web browser.
+## 🚀 Jak uruchomić
+Otwórz `zad3.html` bezpośrednio w przeglądarce.

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PHP Projects Explorer</title>
+  <title>Eksplorator Projektów PHP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -97,6 +97,29 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
     }
 
     .status-dot {
@@ -811,24 +834,25 @@
     <header>
       <div class="header-banner">
         <div class="logo-group">
+          <a href="../index.html" class="back-btn" title="Powrót do głównego menu">← Menu</a>
           <div class="status-dot"></div>
-          <div class="header-title">PHP PROJECTS</div>
+          <div class="header-title">PROJEKTY PHP</div>
         </div>
 
         <div class="toolbar">
           <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input type="text" id="filter-input" placeholder="Search files..." autocomplete="off">
+            <input type="text" id="filter-input" placeholder="Szukaj plików..." autocomplete="off">
           </div>
           <div class="btn-group">
-            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Section Documentation">
+            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Dokumentacja sekcji">
               <span class="icon-sym">📝</span> README
             </button>
-            <button class="tool-btn" id="expand-all-btn" title="Expand all folders">
-              <span class="icon-sym">+</span> Expand
+            <button class="tool-btn" id="expand-all-btn" title="Rozwiń wszystkie foldery">
+              <span class="icon-sym">+</span> Rozwiń
             </button>
-            <button class="tool-btn" id="collapse-all-btn" title="Collapse all folders">
-              <span class="icon-sym">−</span> Collapse
+            <button class="tool-btn" id="collapse-all-btn" title="Zwiń wszystkie foldery">
+              <span class="icon-sym">−</span> Zwiń
             </button>
           </div>
         </div>
@@ -846,40 +870,40 @@
       <div class="modal-header">
         <div class="modal-title">
           <span>🐘</span>
-          <span id="modalProjectTitle">Running PHP Project</span>
+          <span id="modalProjectTitle">Uruchamianie projektu PHP</span>
         </div>
         <button class="modal-close" onclick="closePhpModal()">&times;</button>
       </div>
       <div class="modal-body">
         <div style="background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.25); padding: 0.75rem; border-radius: 6px; color: #a5f3fc;">
-          💡 <strong>Tip:</strong> PHP code requires a local interpreter/server (like XAMPP or CLI server) to run.
+          💡 <strong>Wskazówka:</strong> Kod PHP wymaga lokalnego serwera/interpretera (Docker, XAMPP lub serwer PHP CLI).
         </div>
 
         <div>
-          <strong style="color: #fff;">Option 1 (Windows — 1-Click Launch):</strong>
+          <strong style="color: #fff;">Opcja 1 (Windows — 1 kliknięcie):</strong>
           <p style="color: var(--text-muted); margin-top: 0.2rem;">
-            In the project directory, double-click: <code style="color: #00e5ff; background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px;">run.bat</code>
+            W folderze projektu kliknij dwukrotnie: <code style="color: #00e5ff; background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px;">run.bat</code>
           </p>
         </div>
 
         <div>
-          <strong style="color: #fff;">Option 2 (PHP Built-in Server in Terminal):</strong>
-          <p style="color: var(--text-muted); margin-top: 0.2rem;">Run the following command from the workspace root:</p>
+          <strong style="color: #fff;">Opcja 2 (Terminal — Docker / PHP CLI):</strong>
+          <p style="color: var(--text-muted); margin-top: 0.2rem;">Uruchom poniższą komendę z głównego katalogu projektu:</p>
           <div class="run-box-cmd" style="margin-top: 0.4rem;">
             <span id="modalCmdText">php -S localhost:8000</span>
-            <button class="run-box-copy" onclick="copyCmdText()">📋 Copy</button>
+            <button class="run-box-copy" onclick="copyCmdText()">📋 Kopiuj</button>
           </div>
         </div>
 
         <div id="modalNotesSection">
-          <strong style="color: #fff;">Database & Credentials:</strong>
+          <strong style="color: #fff;">Baza danych i informacje:</strong>
           <p style="color: var(--text-muted); margin-top: 0.2rem;" id="modalNotesText"></p>
         </div>
       </div>
       <div class="modal-actions">
-        <button class="tool-btn" style="background: rgba(255,255,255,0.06);" onclick="closePhpModal()">Close</button>
+        <button class="tool-btn" style="background: rgba(255,255,255,0.06);" onclick="closePhpModal()">Zamknij</button>
         <a id="modalDirectLink" href="#" target="_blank" class="launch-btn" style="padding: 0.35rem 0.9rem;">
-          🚀 Open on localhost:8000
+          🚀 Otwórz na localhost:8000
         </a>
       </div>
     </div>
@@ -897,20 +921,20 @@
           </div>
         </div>
         <div class="preview-controls">
-          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Copy</button>
-          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Download</a>
-          <button class="tool-btn" onclick="closePreviewModal()">❌ Close</button>
+          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Kopiuj</button>
+          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Pobierz</a>
+          <button class="tool-btn" onclick="closePreviewModal()">❌ Zamknij</button>
         </div>
       </div>
       <div class="preview-body" id="previewBody">
-        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>
+        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>
       </div>
     </div>
   </div>
 
   <div id="zip-toast">
     <span id="zip-toast-icon">📦</span>
-    <span id="zip-toast-text">Preparing ZIP archive...</span>
+    <span id="zip-toast-text">Przygotowywanie archiwum ZIP...</span>
   </div>
 
   <script>
@@ -937,11 +961,11 @@
             "name": "init-db.sql",
             "type": "file",
             "path": "licznik_stron/bazy_danych/init-db.sql",
-            "size": 910,
+            "size": 958,
             "ext": ".sql",
             "isPhp": false,
             "isHtml": false,
-            "mtime": "2026-07-13T21:49:13.204Z"
+            "mtime": "2026-11-25T22:19:54.495Z"
           },
           {
             "name": "licznik.sql",
@@ -957,21 +981,21 @@
             "name": "README.md",
             "type": "file",
             "path": "licznik_stron/bazy_danych/README.md",
-            "size": 659,
+            "size": 644,
             "ext": ".md",
             "isPhp": false,
             "isHtml": false,
-            "mtime": "2026-08-22T10:59:39.434Z"
+            "mtime": "2026-11-25T22:25:43.635Z"
           },
           {
             "name": "test.sql",
             "type": "file",
             "path": "licznik_stron/bazy_danych/test.sql",
-            "size": 3079,
+            "size": 3116,
             "ext": ".sql",
             "isPhp": false,
             "isHtml": false,
-            "mtime": "2020-10-20T06:50:02.000Z"
+            "mtime": "2026-11-25T22:19:54.529Z"
           }
         ]
       },
@@ -979,11 +1003,11 @@
         "name": "docker-compose.yml",
         "type": "file",
         "path": "licznik_stron/docker-compose.yml",
-        "size": 472,
+        "size": 657,
         "ext": ".yml",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-07-13T21:52:20.881Z"
+        "mtime": "2026-11-25T22:19:54.572Z"
       },
       {
         "name": "Dockerfile",
@@ -1019,21 +1043,21 @@
         "name": "README.md",
         "type": "file",
         "path": "licznik_stron/README.md",
-        "size": 2766,
+        "size": 2788,
         "ext": ".md",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-08-22T10:59:29.434Z"
+        "mtime": "2026-11-25T22:22:41.513Z"
       },
       {
         "name": "rejestracja.php",
         "type": "file",
         "path": "licznik_stron/rejestracja.php",
-        "size": 9997,
+        "size": 10089,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T21:49:09.073Z"
+        "mtime": "2026-11-25T22:19:54.593Z"
       },
       {
         "name": "run.bat",
@@ -1064,27 +1088,47 @@
     "phpCount": 6,
     "htmlCount": 0,
     "mainFile": "logowanie/index.php",
-    "totalFiles": 10,
+    "totalFiles": 12,
     "children": [
       {
         "name": "dashboard.php",
         "type": "file",
         "path": "logowanie/dashboard.php",
-        "size": 5539,
+        "size": 5780,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-08-22T11:07:46.266Z"
+        "mtime": "2026-11-25T22:19:54.631Z"
       },
       {
         "name": "db_connection.php",
         "type": "file",
         "path": "logowanie/db_connection.php",
-        "size": 2596,
+        "size": 2900,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-08-22T11:07:22.407Z"
+        "mtime": "2026-11-25T22:17:54.207Z"
+      },
+      {
+        "name": "docker-compose.yml",
+        "type": "file",
+        "path": "logowanie/docker-compose.yml",
+        "size": 732,
+        "ext": ".yml",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-11-25T22:17:56.530Z"
+      },
+      {
+        "name": "Dockerfile",
+        "type": "file",
+        "path": "logowanie/Dockerfile",
+        "size": 159,
+        "ext": "",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-11-25T22:17:55.258Z"
       },
       {
         "name": "index.php",
@@ -1100,11 +1144,11 @@
         "name": "login.php",
         "type": "file",
         "path": "logowanie/login.php",
-        "size": 4289,
+        "size": 4271,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-08-22T11:07:32.848Z"
+        "mtime": "2026-11-25T22:19:54.687Z"
       },
       {
         "name": "logout.php",
@@ -1120,21 +1164,21 @@
         "name": "pracownicy.sql",
         "type": "file",
         "path": "logowanie/pracownicy.sql",
-        "size": 1457,
+        "size": 902,
         "ext": ".sql",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-08-22T11:07:11.444Z"
+        "mtime": "2026-11-25T22:19:54.713Z"
       },
       {
         "name": "README.md",
         "type": "file",
         "path": "logowanie/README.md",
-        "size": 1966,
+        "size": 2213,
         "ext": ".md",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-08-22T10:59:45.172Z"
+        "mtime": "2026-11-25T22:22:42.483Z"
       },
       {
         "name": "rejestracja.php",
@@ -1172,10 +1216,10 @@
     "name": "notes_app",
     "type": "dir",
     "path": "notes_app",
-    "phpCount": 12,
+    "phpCount": 11,
     "htmlCount": 0,
     "mainFile": "notes_app/index.php",
-    "totalFiles": 19,
+    "totalFiles": 17,
     "children": [
       {
         "name": "assets",
@@ -1199,11 +1243,11 @@
                 "name": "style.css",
                 "type": "file",
                 "path": "notes_app/assets/css/style.css",
-                "size": 824,
+                "size": 1091,
                 "ext": ".css",
                 "isPhp": false,
                 "isHtml": false,
-                "mtime": "2026-07-13T20:17:41.537Z"
+                "mtime": "2026-11-25T22:17:08.247Z"
               }
             ]
           }
@@ -1234,51 +1278,41 @@
         "name": "add_note.php",
         "type": "file",
         "path": "notes_app/add_note.php",
-        "size": 1267,
+        "size": 1270,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:19:21.459Z"
+        "mtime": "2026-11-25T22:23:21.098Z"
       },
       {
         "name": "change_password.php",
         "type": "file",
         "path": "notes_app/change_password.php",
-        "size": 2458,
+        "size": 2572,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:18:45.907Z"
-      },
-      {
-        "name": "db_connection.php",
-        "type": "file",
-        "path": "notes_app/db_connection.php",
-        "size": 341,
-        "ext": ".php",
-        "isPhp": true,
-        "isHtml": false,
-        "mtime": "2026-07-12T17:04:48.390Z"
+        "mtime": "2026-11-25T22:23:23.356Z"
       },
       {
         "name": "delete_note.php",
         "type": "file",
         "path": "notes_app/delete_note.php",
-        "size": 274,
+        "size": 479,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-08T22:22:14.213Z"
+        "mtime": "2026-11-25T22:19:54.771Z"
       },
       {
         "name": "docker-compose.yml",
         "type": "file",
         "path": "notes_app/docker-compose.yml",
-        "size": 504,
+        "size": 665,
         "ext": ".yml",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-07-13T20:17:30.141Z"
+        "mtime": "2026-11-25T22:19:54.800Z"
       },
       {
         "name": "Dockerfile",
@@ -1294,31 +1328,31 @@
         "name": "edit_note.php",
         "type": "file",
         "path": "notes_app/edit_note.php",
-        "size": 1699,
+        "size": 2087,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-08T22:22:01.703Z"
+        "mtime": "2026-11-25T22:23:22.545Z"
       },
       {
         "name": "home.php",
         "type": "file",
         "path": "notes_app/home.php",
-        "size": 1453,
+        "size": 1890,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:19:05.260Z"
+        "mtime": "2026-11-25T22:23:20.168Z"
       },
       {
         "name": "index.php",
         "type": "file",
         "path": "notes_app/index.php",
-        "size": 142,
+        "size": 165,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:18:00.676Z"
+        "mtime": "2026-11-25T22:19:54.899Z"
       },
       {
         "name": "init.sql",
@@ -1334,41 +1368,41 @@
         "name": "login.php",
         "type": "file",
         "path": "notes_app/login.php",
-        "size": 1735,
+        "size": 1858,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:18:26.894Z"
+        "mtime": "2026-11-25T22:23:17.481Z"
       },
       {
         "name": "logout.php",
         "type": "file",
         "path": "notes_app/logout.php",
-        "size": 81,
+        "size": 100,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2023-11-20T17:03:29.829Z"
+        "mtime": "2026-11-25T22:16:59.587Z"
       },
       {
         "name": "README.md",
         "type": "file",
         "path": "notes_app/README.md",
-        "size": 2311,
+        "size": 2575,
         "ext": ".md",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-08-22T10:59:50.605Z"
+        "mtime": "2026-11-25T22:22:43.310Z"
       },
       {
         "name": "register.php",
         "type": "file",
         "path": "notes_app/register.php",
-        "size": 2228,
+        "size": 2422,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:18:12.697Z"
+        "mtime": "2026-11-25T22:23:18.994Z"
       },
       {
         "name": "run.bat",
@@ -1381,24 +1415,14 @@
         "mtime": "2026-08-22T10:44:45.800Z"
       },
       {
-        "name": "style.css",
-        "type": "file",
-        "path": "notes_app/style.css",
-        "size": 830,
-        "ext": ".css",
-        "isPhp": false,
-        "isHtml": false,
-        "mtime": "2023-11-20T17:03:22.087Z"
-      },
-      {
         "name": "view_note.php",
         "type": "file",
         "path": "notes_app/view_note.php",
-        "size": 896,
+        "size": 1176,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-08T22:22:28.635Z"
+        "mtime": "2026-11-25T22:23:21.811Z"
       }
     ]
   },
@@ -1675,11 +1699,11 @@
         "name": "README.md",
         "type": "file",
         "path": "PHP_overview/README.md",
-        "size": 2891,
+        "size": 2526,
         "ext": ".md",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-08-22T10:59:23.325Z"
+        "mtime": "2026-11-25T22:22:40.520Z"
       },
       {
         "name": "rectangle.php",
@@ -1755,43 +1779,43 @@
   }
 ];
     const README_DATA = {
-  "README.md": "# 🐘 PHP & Backend Web Applications\n\n> **A collection of PHP projects, educational scripts, and fullstack web applications with MySQL database integrations, user authentication, and Docker containerization.**\n\n---\n\n## 🚀 Module Overview\n\nThe **PHP** directory contains a comprehensive suite of projects demonstrating the full spectrum of PHP development — ranging from core algorithmic concepts, array manipulations, and Object-Oriented Programming (OOP) to production-ready database-driven web apps with session authentication and Docker support.\n\nExplore and launch projects using the dedicated directory explorer: **`PHP/index.html`**.\n\n---\n\n## 📂 Projects\n\n| Project | Description | Tech Stack | How to Run |\n|---|---|---|---|\n| 📦 **[PHP_overview](./PHP_overview)** | 30+ educational scripts & interactive apps (car parts store, renovation calc, math quiz, games, loop algorithms, OOP, JSON handling) | PHP 8.x, Vanilla JS, Glassmorphism CSS | `run.bat` or `php -S localhost:8000` |\n| 📊 **[licznik_stron](./licznik_stron)** | Secure unique visitor IP counter and user registration portal with dynamic record list | PHP `mysqli` (Prepared Statements), MySQL, Docker | `run.bat` or `docker compose up -d` |\n| 🔐 **[logowanie](./logowanie)** | Complete employee authentication & registration system with secure bcrypt password hashing and session guards | PHP Sessions, MySQL (`pracownicy.sql`), CSS UI | `run.bat` or XAMPP `htdocs` |\n| 📝 **[notes_app](./notes_app)** | Full CRUD personal notes application with user auth, profile password management, and Docker | PHP 8, MySQL 8, CRUD API, Docker Compose | `run.bat` or `docker compose up -d` |\n\n---\n\n## 🌟 Detailed Project Highlights\n\n### 1. 🚀 [PHP Overview](./PHP_overview/README.md) (`/PHP_overview`)\nComprehensive educational and practical suite divided into 4 core sections:\n- **Business Applications:** `car_parts.php` (shopping cart, discounts, VAT calc), `construction_calc.php` (renovation area & cost estimate), `students_app.php` (JSON-backed student database), `registration_form.php` (vehicle registration form).\n- **Games & Quizzes:** `guess_game.php` (random number guesser with hints), `math_quiz.php` (dynamic arithmetic test with score tracker), `quadratic.php` (quadratic equation solver), `binary_converter.php`.\n- **Algorithms & Loops:** Character art & shape rendering (`pyramid.php`, `squares.php`, `rectangle.php`, `loops.php`).\n- **Advanced PHP & OOP:** Object-Oriented classes & methods (`oop_tutorial.php`), custom helper functions (`custom_functions.php`, `advanced_functions.php`), array methods (`arrays_tutorial.php`).\n\n### 2. 📈 [Visitor Counter & User Registration](./licznik_stron/README.md) (`/licznik_stron`)\n- **Unique IP Tracker:** Tracks unique visitor sessions and eliminates duplicate IP entries.\n- **User Registration:** Validated form that dynamically writes and displays user records chronologically.\n- **SQL Security:** Fully protected against SQL Injection via parameterized Prepared Statements (`mysqli_stmt`).\n- **Containerization:** Ready-to-use `Dockerfile` and `docker-compose.yml` with automated database schema provisioning.\n\n### 3. 🔑 [Authentication System](./logowanie/README.md) (`/logowanie`)\n- **Session Architecture:** Secure session lifecycle management (`$_SESSION`) with protected member views.\n- **Cryptography:** Strong password hashing using the industry-standard bcrypt algorithm (`PASSWORD_DEFAULT`).\n- **Database Schema:** Ready-to-import SQL schema `pracownicy.sql` with default test accounts (Admin, Employee).\n\n### 4. 🗒️ [Notes App](./notes_app/README.md) (`/notes_app`)\n- **Full CRUD Workflow:** Create, view, edit, and delete notes tied to individual user accounts.\n- **Account Security:** In-app password updates and input sanitization (`htmlspecialchars`).\n- **Docker Stack:** Multi-service stack running Apache, PHP 8, and MySQL 8.\n\n---\n\n## 🛠️ How to Run PHP Projects\n\n### Method 1: 1-Click Launcher (Windows - Recommended)\nEvery project folder includes a `run.bat` file. Simply **double-click `run.bat`** in Windows: it automatically detects PHP and launches the local server and browser.\n\n### Method 2: Built-in PHP CLI Server\n```powershell\n# Navigate into the project folder, e.g. PHP_overview:\ncd \"PHP/PHP_overview\"\n\n# Start the built-in server:\nphp -S localhost:8000\n\n# Open in your browser:\n# http://localhost:8000\n```\n\n### Method 3: XAMPP / Laragon / WampServer\n1. Copy the project folder into your web root (e.g. `C:\\xampp\\htdocs\\`).\n2. Start **Apache** and **MySQL** in the XAMPP Control Panel.\n3. Import the relevant `.sql` schema in **phpMyAdmin** (`http://localhost/phpmyadmin`).\n4. Access `http://localhost/<folder_name>/`.\n\n### Method 4: Docker Compose\nFor projects with database containers (`licznik_stron`, `notes_app`):\n```bash\n# In the project directory:\ndocker compose up -d --build\n```\n\n---\n\n## 📜 Available NPM Scripts\n\n| Command | Description |\n|---|---|\n| `npm run scan:php` | Scans `PHP/` directory and regenerates `tree_data.json` & explorer |\n| `npm run scan` | Re-indexes all 3 modules (HTML, JavaScript, PHP) |\n| `npm run build` | Alias for `npm run scan` |\n\n---\n\n## 📄 License\n\nDistributed under the [ISC License](../package.json). Created by [Kamil](https://github.com/kkamilll).\n",
-  "licznik_stron/bazy_danych/README.md": "# 🗄️ Database Schemas — Visitor Counter & Registration\n\nThis directory contains MySQL database dump files and initialization scripts:\n\n- **`init-db.sql`**: Consolidated startup script for Docker container initialization (creates `licznik` and `test` databases with tables).\n- **`licznik.sql`**: Schema and `polaczenia` table (records unique visitor IP addresses).\n- **`test.sql`**: Schema and `dane` table (records user registration submissions).\n\n### How to Import in phpMyAdmin\n1. Open [http://localhost/phpmyadmin](http://localhost/phpmyadmin).\n2. Create database `licznik` and import `licznik.sql`.\n3. Create database `test` and import `test.sql`.\n",
-  "licznik_stron/README.md": "# Visitor Counter & User Registration System (PHP & MySQL)\n\nA modern, secure web application in PHP featuring two independent modules: a unique visitor counter (based on client IP) and a user registration system saving to a local MySQL database. Built with a Glassmorphism dark UI and secure `mysqli` Prepared Statements.\n\n---\n\n## 🚀 Key Modules & Pages\n\n1. **Visitor Counter Dashboard (`index.html` / `index.php`)**:\n   - Reads visitor IP address and checks for uniqueness in the database.\n   - Displays the total unique visitor count in an illuminated stats card.\n   - Shows real-time database connection status.\n\n2. **User Registration Portal (`rejestracja.php`)**:\n   - Validated form for user input (first name, last name, email, age, password, phone, city).\n   - Dynamic table rendering registered user records in reverse chronological order.\n   - Alert banners for success and validation feedback.\n\n---\n\n## 🛠️ Requirements\n\n* Web server with PHP 7.x / 8.x\n* **MySQL** or **MariaDB** database (e.g. via **XAMPP**, **Laragon**, or Docker)\n\n---\n\n## 🚀 How to Run\n\n### Method 1: 1-Click Launcher (Windows with XAMPP MySQL)\n1. Ensure MySQL is running in XAMPP.\n2. Import databases (see below).\n3. Double-click **`run.bat`** in this directory.\n\n### Method 2: Docker Compose (Fully Automated)\n```bash\ndocker compose up -d --build\n```\nAccess the app at: [http://localhost:8080](http://localhost:8080) (database and tables are initialized automatically from `bazy_danych/init-db.sql`).\n\n### Method 3: Manual Setup with XAMPP\n1. Open phpMyAdmin at [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/).\n2. Create database **`licznik`** and import [bazy_danych/licznik.sql](bazy_danych/licznik.sql).\n3. Create database **`test`** and import [bazy_danych/test.sql](bazy_danych/test.sql).\n4. Run with `php -S localhost:8000` or copy to `C:\\xampp\\htdocs\\licznik_stron`.\n\n---\n\n## 📂 Project Structure\n\n* 📄 `index.php` — Main landing page with visitor counter.\n* 📄 `licznik.php` — Core logic for IP uniqueness checking and stats retrieval.\n* 📄 `rejestracja.php` — Registration form and database table viewer.\n* 📄 `style.css` — Modern dark theme styling (Glassmorphism, Outfit font).\n* 📁 `bazy_danych/` — Database schemas (`init-db.sql`, `licznik.sql`, `test.sql`).\n* 🐳 `Dockerfile` & `docker-compose.yml` — Container configurations.\n* ⚡ `run.bat` — Windows quick start launcher.\n\n---\n\n## 🔒 Security & Code Highlights\n\n1. **SQL Injection Defense**: Uses parameterized queries and **Prepared Statements** (`mysqli_stmt`).\n2. **PHP 7 & 8 Compatible**: Replaced legacy deprecated `mysql_*` functions with modern `mysqli`.\n3. **Graceful Error Handling**: Fallbacks and user-friendly error banners if database is unreachable.\n",
-  "logowanie/README.md": "# Employee Authentication System (PHP + MySQL)\n\nA clean, modern user login and registration system built in pure PHP, using MySQL for persistence and a Glassmorphism dark UI (HTML/CSS).\n\n---\n\n## 🛠️ Requirements\n- Web server with PHP 7+ / 8+ support (e.g. **XAMPP**, **Laragon**, **WampServer**, or PHP CLI)\n- **MySQL / MariaDB** database\n\n---\n\n## 🚀 Step-by-Step Installation & Launch\n\n### Step 1: Import Database\n1. Open phpMyAdmin at [http://localhost/phpmyadmin](http://localhost/phpmyadmin).\n2. Go to the **Import** tab.\n3. Choose the `pracownicy.sql` file included in this project and click **Go**.\n   *(The script automatically creates the `pracownicy` database along with tables and default records).*\n\n### Step 2: Run the Application\n\n#### Option A: 1-Click Launcher (Windows)\nDouble-click **`run.bat`** in this directory.\n\n#### Option B: Built-in PHP CLI Server\n```powershell\nphp -S localhost:8000\n```\nOpen in browser: [http://localhost:8000/index.php](http://localhost:8000/index.php)\n\n#### Option C: Via XAMPP htdocs\n1. Place this folder into `C:\\xampp\\htdocs\\logowanie`.\n2. Ensure **Apache** and **MySQL** are running in XAMPP.\n3. Access: [http://localhost/logowanie/](http://localhost/logowanie/)\n\n---\n\n## 👥 Default Test Accounts\n\nThe database includes predefined test accounts for quick testing:\n\n| Role | Username | Password | Email |\n|---|---|---|---|\n| 👑 Admin | `admin` | `admin123` | admin@firma.pl |\n| 💼 Employee | `jan.kowalski` | `pracownik1` | jan.kowalski@firma.pl |\n\n*You can also register a new account via the **Registration** form (`rejestracja.php`).*\n\n---\n\n## 🔒 Security & Technical Features\n- **Cryptography:** Passwords are encrypted using bcrypt hashing via PHP's `password_hash()` with `PASSWORD_DEFAULT`.\n- **Session Management:** Secure page access control guarded by `$_SESSION` authentication tokens.\n- **UI Design:** Dark Glassmorphism interface styled with CSS `backdrop-filter` and Google Fonts (*Inter*).\n",
-  "notes_app/README.md": "# 📝 Notes App (PHP + MySQL CRUD)\n\nA fullstack personal notes management application built in **PHP 8** with **MySQL**, **Docker Compose**, and a responsive web interface.\n\n---\n\n## 🌟 Key Features\n\n- **User Authentication:** Secure registration (`register.php`), login (`login.php`), and logout (`logout.php`).\n- **Complete CRUD Operations:**\n  - ➕ **Create:** Add new notes with titles and rich text content (`add_note.php`).\n  - 👁️ **Read:** Dashboard notes list (`home.php`) and full note viewer (`view_note.php`).\n  - ✏️ **Update:** In-place note editing (`edit_note.php`).\n  - 🗑️ **Delete:** Secure note deletion (`delete_note.php`).\n- **Account Management:** User password update functionality (`change_password.php`).\n- **Docker Ready:** Multi-container configuration with automatic database initialization.\n\n---\n\n## 🚀 How to Run\n\n### Method 1: 1-Click Launcher (Windows)\nDouble-click **`run.bat`** in this directory.\n\n---\n\n### Method 2: Docker Compose (Automated Setup)\n```bash\ndocker compose up -d --build\n```\nOpen in browser: **[http://localhost:8000/login.php](http://localhost:8000/login.php)**\n\n---\n\n### Method 3: Built-in PHP CLI Server\n1. Start MySQL in XAMPP.\n2. In phpMyAdmin, create database `notes_db` and import `init.sql`.\n3. Open terminal in this folder:\n```powershell\nphp -S localhost:8000\n```\n4. Access: **[http://localhost:8000/login.php](http://localhost:8000/login.php)**\n\n---\n\n### Method 4: Traditional XAMPP Setup (htdocs)\n1. Start **Apache** and **MySQL** in XAMPP.\n2. Create database `notes_db` and import `init.sql` in phpMyAdmin.\n3. Copy `notes_app` into `C:\\xampp\\htdocs\\notes_app`.\n4. Open: **[http://localhost/notes_app/login.php](http://localhost/notes_app/login.php)**\n\n---\n\n## 📂 File Overview\n\n- 📄 `login.php` — User sign in\n- 📄 `register.php` — New account registration\n- 📄 `home.php` — Main user notes dashboard\n- 📄 `add_note.php` — Create note form\n- 📄 `edit_note.php` — Edit note form\n- 📄 `view_note.php` — Note detail view\n- 📄 `delete_note.php` — Note deletion handler\n- 📄 `change_password.php` — Password change form\n- 📄 `db_connection.php` — PDO MySQL database connection\n- 💾 `init.sql` — Schema and table definitions\n- 🐳 `Dockerfile` & `docker-compose.yml` — Container configuration\n",
-  "PHP_overview/README.md": "# 🚀 PHP Overview & Educational Suite\n\nWelcome to the **PHP Overview** project! This is a comprehensive, educational collection of scripts and web applications demonstrating the capabilities of PHP 8, HTML5, CSS3, and JavaScript.\n\n---\n\n## 🌟 Key Features\n\n- **Interactive Forms:** Complete handling of form validation, GET/POST methods, dynamic sanitization, and calculations.\n- **Business Applications:** Shopping cart simulator (`car_parts.php`), renovation and cost estimation calculator (`construction_calc.php`), vehicle registration (`registration_form.php`), student search app with JSON database (`students_app.php`).\n- **Games & Quizzes:** Guessing game (`guess_game.php`), arithmetic quiz with real-time scoring (`math_quiz.php`), quadratic equation solver (`quadratic.php`), binary converter (`binary_converter.php`).\n- **Algorithms & Loops:** Visual nested loop demonstrations rendering ASCII pyramids, squares, and rectangles (`pyramid.php`, `squares.php`, `rectangle.php`, `loops.php`).\n- **Modern UI:** Styled using a unified CSS stylesheet (`style.css`) inspired by dark Glassmorphism and flat design principles.\n\n---\n\n## 📂 Project Structure\n\n### Business Applications & Forms\n* `construction_calc.php` — Renovation surface area and cost calculator.\n* `car_parts.php` — Auto parts shop (cart, VAT calculations, discount logic).\n* `registration_form.php` — Vehicle registration application form.\n* `students_app.php` — Searchable student directory reading from `baza.json`.\n* `animal_hotel.html` — Pet hotel pricing and services calculator.\n\n### Games & Calculators\n* `guess_game.php` — Number guessing game with feedback hints.\n* `math_quiz.php` — Math test with real-time scoring.\n* `quadratic.php` — Quadratic equation solver.\n* `binary_converter.php` — Decimal to binary number converter.\n\n### Foundations & Algorithms (Loops)\n* `simple_loops.php`, `squares.php`, `random_loop.php` — Iteration fundamentals.\n* `rectangle.php`, `loops.php`, `pyramid.php`, `exercises.php` — Nested loops & pattern generation.\n\n### Advanced PHP & OOP\n* `functions.php`, `custom_functions.php`, `advanced_functions.php` — Function definitions & scope.\n* `arrays_tutorial.php` — Advanced multidimensional array operations.\n* `oop_tutorial.php` — Object-Oriented Programming (classes, inheritance, polymorphism).\n* `json_parsing.php` — Reading and writing JSON data.\n\n---\n\n## 🚀 How to Run\n\n### Method 1: 1-Click Launcher (Windows)\nDouble-click **`run.bat`** in this directory.\n\n### Method 2: PHP CLI\n```powershell\nphp -S localhost:8000\n```\nOpen **[http://localhost:8000/index.php](http://localhost:8000/index.php)** in your web browser.\n\n---\n\n## 🎨 Design System\nThe interface uses a unified `style.css` stylesheet featuring:\n- **Inter** typography from Google Fonts.\n- Modern dark mode and Glassmorphism accents.\n- Responsive mobile-friendly layouts.\n"
+  "README.md": "# 🐘 Aplikacje PHP i Backend\n\n> **Kolekcja projektów PHP, skryptów edukacyjnych oraz pełnych aplikacji webowych z bazą danych MySQL, uwierzytelnianiem użytkowników i konteneryzacją Docker.**\n\n---\n\n## 🚀 Przegląd Modułu\n\nKatalog **PHP** zawiera zestaw projektów obejmujący pełne spektrum pracy z PHP — od podstaw algorytmiki, tablic i programowania obiektowego (OOP) po aplikacje bazodanowe z sesjami, hashowaniem haseł i gotowym środowiskiem Docker.\n\nPrzeglądaj projekty w dedykowanym eksploratorze: **`PHP/index.html`**.\n\n---\n\n## 📂 Projekty\n\n| Projekt | Opis | Technologie | Jak uruchomić |\n|---|---|---|---|\n| 📦 **[PHP_overview](./PHP_overview)** | 30+ skryptów edukacyjnych i aplikacji (sklep z częściami, kalkulator remontu, quiz matematyczny, gry, pętle, OOP, JSON) | PHP 8.x, Vanilla JS, CSS | `run.bat` lub `php -S localhost:8000` |\n| 📊 **[licznik_stron](./licznik_stron)** | Licznik unikalnych odwiedzin po IP oraz portal rejestracji użytkowników z dynamiczną tabelą rekordów | PHP `mysqli` (Prepared Statements), MySQL, Docker | `run.bat` lub `docker compose up -d --build` |\n| 🔐 **[logowanie](./logowanie)** | System logowania i rejestracji pracowników z hashowaniem bcrypt i ochroną sesji | PHP Sesje, MySQL (`pracownicy.sql`), Docker, CSS | `run.bat` lub `docker compose up -d --build` |\n| 📝 **[notes_app](./notes_app)** | Pełna aplikacja CRUD do prywatnych notatek z logowaniem, zmianą hasła i Dockerem | PHP 8, MySQL 8, CRUD, Docker Compose | `run.bat` lub `docker compose up -d --build` |\n\n---\n\n## 🌟 Szczegółowy Opis Projektów\n\n### 1. 🚀 [Przegląd PHP](./PHP_overview/README.md) (`/PHP_overview`)\nZestaw edukacyjny podzielony na 4 działy:\n- **Aplikacje biznesowe i formularze:** `car_parts.php` (koszyk, rabaty, VAT), `construction_calc.php` (kosztorys remontu), `students_app.php` (wyszukiwarka uczniów z JSON), `registration_form.php` (rejestracja pojazdu).\n- **Gry i quizy:** `guess_game.php`, `math_quiz.php`, `quadratic.php`, `binary_converter.php`.\n- **Algorytmy i pętle:** `pyramid.php`, `squares.php`, `rectangle.php`, `loops.php`.\n- **Zaawansowane PHP i OOP:** `oop_tutorial.php`, `custom_functions.php`, `advanced_functions.php`, `arrays_tutorial.php`, `json_parsing.php`.\n\n### 2. 📈 [Licznik Odwiedzin i Rejestracja](./licznik_stron/README.md) (`/licznik_stron`)\n- **Licznik unikalnych IP:** Zlicza unikalne adresy IP bez duplikatów.\n- **Rejestracja użytkowników:** Walidowany formularz z bezpiecznym hashowaniem haseł (`password_hash`) i podglądem zapisanych rekordów.\n- **Ochrona SQL:** Zapytania parametryzowane (`mysqli_stmt`).\n- **Konteneryzacja:** Gotowe `Dockerfile` i `docker-compose.yml` z automatyczną inicjalizacją bazy.\n\n### 3. 🔑 [System Logowania Pracowników](./logowanie/README.md) (`/logowanie`)\n- **Zarządzanie sesją:** Kontrola dostępu oparta na `$_SESSION` z regeneracją ID sesji.\n- **Kryptografia:** Bezpieczne hashowanie haseł algorytmem bcrypt (`PASSWORD_DEFAULT`).\n- **Baza danych i Docker:** Schemat `pracownicy.sql`, automatyczne konta testowe i gotowy `docker-compose.yml`.\n\n### 4. 🗒️ [Aplikacja Notatek](./notes_app/README.md) (`/notes_app`)\n- **Pełny CRUD:** Dodawanie, przeglądanie, edycja i usuwanie notatek przypisanych do zalogowanego użytkownika.\n- **Bezpieczeństwo:** Ochrona autoryzacji, weryfikacja właściciela notatki, usuwanie metodą `POST`, zmiana hasła.\n- **Docker:** Wielokontenerowy stos Apache + PHP 8.2 + MySQL 8 z `healthcheck`.\n\n---\n\n## 🛠️ Jak uruchomić projekty PHP\n\n### Metoda 1: Docker Compose (zalecana dla aplikacji z bazą danych)\nDla projektów `licznik_stron` (port 8080), `logowanie` (port 8081) i `notes_app` (port 8000):\n```bash\ndocker compose up -d --build\n```\n\n### Metoda 2: Uruchomienie 1 kliknięciem (Windows)\nW każdym folderze znajduje się plik `run.bat` — kliknij go dwukrotnie, aby uruchomić lokalny serwer PHP (wymaga PHP lub XAMPP).\n\n### Metoda 3: Wbudowany serwer PHP CLI\n```powershell\ncd \"PHP/PHP_overview\"\nphp -S localhost:8000\n# Otwórz w przeglądarce: http://localhost:8000\n```\n\n### Metoda 4: XAMPP / Laragon / WampServer\n1. Skopiuj folder projektu do katalogu serwera (np. `C:\\xampp\\htdocs\\`).\n2. Uruchom **Apache** i **MySQL** w panelu XAMPP.\n3. Zaimportuj plik `.sql` w **phpMyAdmin** (`http://localhost/phpmyadmin`).\n4. Otwórz `http://localhost/<nazwa_folderu>/`.\n\n---\n\n## 📜 Skrypty NPM\n\n| Komenda | Opis |\n|---|---|\n| `npm run scan:php` | Skanuje katalog `PHP/` i regeneruje `tree_data.json` oraz eksplorator |\n| `npm run scan` | Ponownie indeksuje wszystkie 3 moduły (HTML, JavaScript, PHP) |\n\n---\n\n## 📄 Licencja\n\nUdostępniane na licencji [ISC](../package.json). Autor: [Kamil](https://github.com/kkamilll).\n",
+  "licznik_stron/bazy_danych/README.md": "# 🗄️ Schematy Baz Danych — Licznik Odwiedzin i Rejestracja\n\nTen katalog zawiera pliki SQL do inicjalizacji baz danych MySQL:\n\n- **`init-db.sql`**: Zbiorczy skrypt startowy dla Dockera (tworzy bazy `licznik` i `test` wraz z tabelami w `utf8mb4`).\n- **`licznik.sql`**: Schemat tabeli `polaczenia` (zapisuje unikalne adresy IP odwiedzających).\n- **`test.sql`**: Schemat tabeli `test` (zapisuje zarejestrowanych użytkowników).\n\n### Jak zaimportować w phpMyAdmin\n1. Otwórz [http://localhost/phpmyadmin](http://localhost/phpmyadmin).\n2. Utwórz bazę `licznik` i zaimportuj `licznik.sql`.\n3. Utwórz bazę `test` i zaimportuj `test.sql`.\n",
+  "licznik_stron/README.md": "# Licznik Odwiedzin i Rejestracja Użytkowników (PHP i MySQL)\n\nNowoczesna aplikacja webowa w PHP składająca się z dwóch modułów: licznika unikalnych odwiedzin (na podstawie adresu IP) oraz formularza rejestracji użytkowników zapisującego dane w bazie MySQL. Całość wykorzystuje bezpieczne zapytania `mysqli` (Prepared Statements) oraz hashowanie haseł (`password_hash`).\n\n---\n\n## 🚀 Główne Moduły\n\n1. **Panel Licznika Odwiedzin (`index.php`)**:\n   - Odczytuje adres IP odwiedzającego i sprawdza jego unikalność w bazie.\n   - Wyświetla łączną liczbę unikalnych odwiedzin.\n   - Pokazuje na żywo status połączenia z bazą danych.\n\n2. **Portal Rejestracji (`rejestracja.php`)**:\n   - Walidowany formularz rejestracji (imię, nazwisko, e-mail, wiek, hasło, telefon, miejscowość).\n   - Dynamiczna tabela wyświetlająca zapisane rekordy od najnowszych.\n   - Banery z komunikatami o sukcesie lub błędach walidacji.\n\n---\n\n## 🛠️ Wymagania\n\n* Serwer z obsługą PHP 7.x / 8.x\n* Baza danych **MySQL** lub **MariaDB** (np. przez **Docker**, **XAMPP** lub **Laragon**)\n\n---\n\n## 🚀 Jak uruchomić\n\n### Metoda 1: Docker Compose (zalecana — w pełni automatyczna)\n```bash\ndocker compose up -d --build\n```\nOtwórz w przeglądarce: [http://localhost:8080](http://localhost:8080) *(bazy danych i tabele tworzą się automatycznie z pliku `bazy_danych/init-db.sql`)*.\n\n### Metoda 2: Uruchomienie 1 kliknięciem (Windows + XAMPP)\n1. Uruchom MySQL w XAMPP.\n2. Zaimportuj bazy danych (patrz niżej).\n3. Kliknij dwukrotnie **`run.bat`** w tym katalogu.\n\n### Metoda 3: Ręczna konfiguracja w XAMPP\n1. Otwórz phpMyAdmin pod adresem [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/).\n2. Utwórz bazę **`licznik`** i zaimportuj [bazy_danych/licznik.sql](bazy_danych/licznik.sql).\n3. Utwórz bazę **`test`** i zaimportuj [bazy_danych/test.sql](bazy_danych/test.sql).\n4. Uruchom przez `php -S localhost:8000` lub skopiuj folder do `C:\\xampp\\htdocs\\licznik_stron`.\n\n---\n\n## 📂 Struktura Plików\n\n* 📄 `index.php` — Strona główna z licznikiem odwiedzin.\n* 📄 `licznik.php` — Logika zliczania unikalnych adresów IP.\n* 📄 `rejestracja.php` — Formularz rejestracji i tabela użytkowników.\n* 📄 `style.css` — Ciemny motyw w stylu Glassmorphism.\n* 📁 `bazy_danych/` — Schematy SQL (`init-db.sql`, `licznik.sql`, `test.sql`).\n* 🐳 `Dockerfile` i `docker-compose.yml` — Konfiguracja Dockera.\n* ⚡ `run.bat` — Szybkie uruchomienie pod Windows.\n\n---\n\n## 🔒 Bezpieczeństwo\n\n1. **Ochrona przed SQL Injection:** Wszystkie zapytania używają **Prepared Statements** (`mysqli_stmt`).\n2. **Bezpieczne hasła:** Hasła są hashowane przez `password_hash()`.\n3. **Obsługa błędów:** Czytelne komunikaty w razie braku połączenia z bazą.\n",
+  "logowanie/README.md": "# System Logowania Pracowników (PHP + MySQL)\n\nNowoczesny system logowania i rejestracji pracowników napisany w czystym PHP, z bazą danych MySQL oraz ciemnym interfejsem Glassmorphism (HTML/CSS).\n\n---\n\n## 🛠️ Wymagania\n- **Docker** (najprostsza opcja — wszystko działa od razu)\n- lub lokalny serwer z obsługą PHP 7+/8+ i **MySQL / MariaDB** (np. **XAMPP**, **Laragon**, **WampServer**)\n\n---\n\n## 🚀 Instrukcja uruchomienia\n\n### Opcja A: Docker Compose (zalecana — automatyczna konfiguracja)\n```bash\ndocker compose up -d --build\n```\nOtwórz w przeglądarce: [http://localhost:8081/login.php](http://localhost:8081/login.php) *(baza danych i konta testowe tworzą się automatycznie).*\n\n### Opcja B: Uruchomienie 1 kliknięciem (Windows)\nUruchom MySQL (np. w XAMPP) i kliknij dwukrotnie **`run.bat`** w tym katalogu.\n\n### Opcja C: Wbudowany serwer PHP CLI\n```powershell\nphp -S localhost:8000\n```\nOtwórz w przeglądarce: [http://localhost:8000/index.php](http://localhost:8000/index.php)\n\n### Opcja D: Przez XAMPP (`htdocs`)\n1. Skopiuj folder do `C:\\xampp\\htdocs\\logowanie`.\n2. Uruchom **Apache** i **MySQL** w XAMPP.\n3. Otwórz: [http://localhost/logowanie/](http://localhost/logowanie/)\n\n*(Opcjonalnie możesz ręcznie zaimportować `pracownicy.sql` w phpMyAdmin, ale `db_connection.php` tworzy bazę, tabelę i konta automatycznie przy pierwszym połączeniu).*\n\n---\n\n## 👥 Domyślne konta testowe\n\nPrzy pierwszym uruchomieniu aplikacja automatycznie tworzy 3 konta testowe z poprawnymi hashami bcrypt:\n\n| Rola | Login | Hasło | E-mail |\n|---|---|---|---|\n| 👑 Administrator | `admin` | `admin123` | admin@firma.pl |\n| 💼 Pracownik | `jan.kowalski` | `pracownik1` | jan.kowalski@firma.pl |\n| 📋 Kierownik | `anna.nowak` | `pracownik2` | anna.nowak@firma.pl |\n\n*Możesz też założyć nowe konto przez formularz rejestracji (`rejestracja.php`).*\n\n---\n\n## 🔒 Bezpieczeństwo i funkcje\n- **Kryptografia:** Hasła są hashowane algorytmem bcrypt (`password_hash` / `password_verify`).\n- **Ochrona sesji:** Kontrola dostępu przez `$_SESSION` oraz regeneracja ID sesji po zalogowaniu (`session_regenerate_id`).\n- **Interfejs:** Ciemny motyw Glassmorphism z obsługą polskich znaków UTF-8.\n",
+  "notes_app/README.md": "# 📝 Aplikacja Notatek (PHP + MySQL CRUD)\n\nPełna aplikacja webowa do zarządzania prywatnymi notatkami, napisana w **PHP 8** z bazą danych **MySQL** i konfiguracją **Docker Compose**.\n\n---\n\n## 🌟 Główne Funkcje\n\n- **Uwierzytelnianie użytkowników:** Bezpieczna rejestracja (`register.php`), logowanie (`login.php`) i wylogowanie (`logout.php`).\n- **Pełne operacje CRUD:**\n  - ➕ **Dodawanie:** Tworzenie nowych notatek z tytułem i treścią (`add_note.php`).\n  - 👁️ **Przeglądanie:** Lista notatek użytkownika (`home.php`) i pełny widok pojedynczej notatki (`view_note.php`).\n  - ✏️ **Edycja:** Modyfikacja własnych notatek (`edit_note.php`).\n  - 🗑️ **Usuwanie:** Bezpieczne usuwanie notatek metodą `POST` (`delete_note.php`).\n- **Zarządzanie kontem:** Zmiana hasła zalogowanego użytkownika (`change_password.php`).\n- **Gotowy Docker:** Wielokontenerowa konfiguracja z automatycznym utworzeniem bazy danych i `healthcheck`.\n\n---\n\n## 🚀 Jak uruchomić\n\n### Metoda 1: Docker Compose (zalecana — automatyczna konfiguracja)\n```bash\ndocker compose up -d --build\n```\nOtwórz w przeglądarce: **[http://localhost:8000/login.php](http://localhost:8000/login.php)**\n\n---\n\n### Metoda 2: Uruchomienie 1 kliknięciem (Windows)\nKliknij dwukrotnie **`run.bat`** w tym katalogu (wymaga uruchomionego MySQL, np. w XAMPP).\n\n---\n\n### Metoda 3: Wbudowany serwer PHP CLI\n1. Uruchom MySQL w XAMPP.\n2. W phpMyAdmin utwórz bazę `notes_db` i zaimportuj `init.sql`.\n3. Uruchom w terminalu:\n```powershell\nphp -S localhost:8000\n```\n4. Otwórz: **[http://localhost:8000/login.php](http://localhost:8000/login.php)**\n\n---\n\n### Metoda 4: Tradycyjnie przez XAMPP (`htdocs`)\n1. Uruchom **Apache** i **MySQL** w XAMPP.\n2. Utwórz bazę `notes_db` i zaimportuj `init.sql` w phpMyAdmin.\n3. Skopiuj `notes_app` do `C:\\xampp\\htdocs\\notes_app`.\n4. Otwórz: **[http://localhost/notes_app/login.php](http://localhost/notes_app/login.php)**\n\n---\n\n## 📂 Przegląd Plików\n\n- 📄 `login.php` — Logowanie użytkownika\n- 📄 `register.php` — Rejestracja nowego konta\n- 📄 `home.php` — Główny panel z listą notatek\n- 📄 `add_note.php` — Formularz dodawania notatki\n- 📄 `edit_note.php` — Formularz edycji notatki\n- 📄 `view_note.php` — Podgląd notatki\n- 📄 `delete_note.php` — Obsługa usuwania notatki (`POST`)\n- 📄 `change_password.php` — Zmiana hasła\n- 📄 `config/db_connection.php` — Połączenie z bazą danych MySQLi\n- 💾 `init.sql` — Schemat tabel bazy danych\n- 🐳 `Dockerfile` i `docker-compose.yml` — Konfiguracja Dockera\n",
+  "PHP_overview/README.md": "# 🚀 Przegląd PHP i Zestaw Edukacyjny\n\nWitaj w projekcie **PHP Overview**! To rozbudowana kolekcja skryptów i aplikacji webowych demonstrujących możliwości PHP 8, HTML5, CSS3 i JavaScript.\n\n---\n\n## 🌟 Najważniejsze elementy\n\n- **Interaktywne formularze:** Obsługa metod GET/POST, walidacja, sanityzacja danych i obliczenia.\n- **Aplikacje biznesowe:** Symulator sklepu z częściami (`car_parts.php`), kalkulator kosztorysów remontowych (`construction_calc.php`), rejestracja pojazdu (`registration_form.php`), wyszukiwarka uczniów z bazą JSON (`students_app.php`).\n- **Gry i quizy:** Gra w zgadywanie liczby (`guess_game.php`), quiz matematyczny (`math_quiz.php`), kalkulator równania kwadratowego (`quadratic.php`), konwerter binarny (`binary_converter.php`).\n- **Algorytmy i pętle:** Rysowanie figur znakowych pętlami zagnieżdżonymi (`pyramid.php`, `squares.php`, `rectangle.php`, `loops.php`).\n- **Spójny interfejs:** Wspólny arkusz stylów `style.css`.\n\n---\n\n## 📂 Struktura Projektu\n\n### Aplikacje biznesowe i formularze\n* `construction_calc.php` — Kalkulator powierzchni i kosztów remontu.\n* `car_parts.php` — Sklep z częściami samochodowymi (koszyk, VAT, rabaty).\n* `registration_form.php` — Formularz rejestracji pojazdu.\n* `students_app.php` — Wyszukiwarka uczniów czytająca z `baza.json`.\n* `animal_hotel.html` — Cennik i kalkulator hotelu dla zwierząt.\n\n### Gry i kalkulatory\n* `guess_game.php` — Gra „Zgadnij liczbę” z podpowiedziami.\n* `math_quiz.php` — Test matematyczny z punktacją.\n* `quadratic.php` — Rozwiązywanie równania kwadratowego.\n* `binary_converter.php` — Konwerter z systemu dziesiętnego na binarny.\n\n### Podstawy i pętle\n* `simple_loops.php`, `squares.php`, `random_loop.php` — Podstawy iteracji.\n* `rectangle.php`, `loops.php`, `pyramid.php`, `exercises.php` — Pętle zagnieżdżone i wzory.\n\n### Zaawansowane PHP i OOP\n* `functions.php`, `custom_functions.php`, `advanced_functions.php` — Funkcje i zasięg zmiennych.\n* `arrays_tutorial.php` — Operacje na tablicach.\n* `oop_tutorial.php` — Programowanie obiektowe (klasy, dziedziczenie, gettery).\n* `json_parsing.php` — Odczyt i parsowanie plików JSON.\n\n---\n\n## 🚀 Jak uruchomić\n\n### Metoda 1: Uruchomienie 1 kliknięciem (Windows)\nKliknij dwukrotnie plik **`run.bat`** w tym folderze.\n\n### Metoda 2: Wbudowany serwer PHP CLI\n```powershell\nphp -S localhost:8000\n```\nNastępnie otwórz **[http://localhost:8000/index.php](http://localhost:8000/index.php)** w przeglądarce.\n"
 };
     const PROJECT_CONFIGS = {
   "PHP_overview": {
-    "title": "PHP Overview & Educational Suite",
+    "title": "Przegląd PHP i Zestaw Edukacyjny",
     "sqlRequired": false,
     "cmd": "cd PHP/PHP_overview && php -S localhost:8000",
-    "notes": "No database required. Simply run `run.bat` or execute `php -S localhost:8000` in terminal."
+    "notes": "Nie wymaga bazy danych. Uruchom `run.bat` lub wykonaj `php -S localhost:8000` w terminalu."
   },
   "licznik_stron": {
-    "title": "Visitor Counter & Registration System",
+    "title": "Licznik Odwiedzin i Rejestracja",
     "sqlRequired": true,
-    "dbName": "licznik and test",
-    "sqlFile": "bazy_danych/licznik.sql & bazy_danych/test.sql",
-    "cmd": "cd PHP/licznik_stron && php -S localhost:8000",
-    "notes": "Import `bazy_danych/licznik.sql` and `bazy_danych/test.sql` in phpMyAdmin (or run with XAMPP MySQL)."
+    "dbName": "licznik oraz test",
+    "sqlFile": "bazy_danych/init-db.sql",
+    "cmd": "cd PHP/licznik_stron && docker compose up -d --build",
+    "notes": "Uruchom przez Docker Compose (http://localhost:8080) lub zaimportuj `bazy_danych/licznik.sql` i `bazy_danych/test.sql` w phpMyAdmin."
   },
   "logowanie": {
-    "title": "Employee Authentication System",
+    "title": "System Logowania Pracowników",
     "sqlRequired": true,
     "dbName": "pracownicy",
     "sqlFile": "pracownicy.sql",
-    "cmd": "cd PHP/logowanie && php -S localhost:8000",
-    "notes": "Auto-creates database `pracownicy` on launch, or manually import `pracownicy.sql`. Test accounts: admin/admin123, jan.kowalski/pracownik1."
+    "cmd": "cd PHP/logowanie && docker compose up -d --build",
+    "notes": "Uruchom przez Docker Compose (http://localhost:8081) lub XAMPP. Baza i konta tworzą się automatycznie (admin/admin123, jan.kowalski/pracownik1, anna.nowak/pracownik2)."
   },
   "notes_app": {
-    "title": "Notes App (CRUD)",
+    "title": "Aplikacja Notatek (CRUD)",
     "sqlRequired": true,
     "dbName": "notes_db",
     "sqlFile": "init.sql",
-    "cmd": "cd PHP/notes_app && php -S localhost:8000",
-    "notes": "Create database `notes_db` and import `init.sql` in phpMyAdmin (or use Docker Compose)."
+    "cmd": "cd PHP/notes_app && docker compose up -d --build",
+    "notes": "Uruchom przez Docker Compose (http://localhost:8000) lub utwórz bazę `notes_db` i zaimportuj `init.sql` w phpMyAdmin."
   }
 };
     const expandedFolders = new Set();
@@ -1856,16 +1880,16 @@
         return;
       }
 
-      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>';
+      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>';
 
       try {
         const res = await fetch(encodeURI(filePath));
-        if (!res.ok) throw new Error('Could not load README');
+        if (!res.ok) throw new Error('Nie udało się wczytać README');
         const text = await res.text();
         currentPreviewRawText = text;
         bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
       } catch (err) {
-        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Failed to load README. You can download the file.</div>';
+        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Nie udało się wczytać README. Możesz pobrać plik.</div>';
       }
     }
 
@@ -1876,7 +1900,7 @@
     function copyPreviewContent() {
       if (currentPreviewRawText) {
         navigator.clipboard.writeText(currentPreviewRawText);
-        showToast('README content copied!', '📋', 2500);
+        showToast('Skopiowano treść README!', '📋', 2500);
       }
     }
 
@@ -1895,14 +1919,14 @@
 
       const projFolder = folderPath ? folderPath.split('/')[0] : '';
       const cfg = PROJECT_CONFIGS[projFolder] || {
-        title: projFolder || 'PHP Project',
+        title: projFolder || 'Projekt PHP',
         cmd: projFolder ? ('cd PHP/' + projFolder + ' && php -S localhost:8000') : 'php -S localhost:8000',
-        notes: 'Start a PHP server inside the project folder.'
+        notes: 'Uruchom serwer PHP w katalogu projektu.'
       };
 
       document.getElementById('modalProjectTitle').innerText = cfg.title || projFolder;
       document.getElementById('modalCmdText').innerText = cfg.cmd || ('cd PHP/' + projFolder + ' && php -S localhost:8000');
-      document.getElementById('modalNotesText').innerText = cfg.notes || 'No extra configuration required.';
+      document.getElementById('modalNotesText').innerText = cfg.notes || 'Brak dodatkowych wymagań.';
       
       const directLink = document.getElementById('modalDirectLink');
       directLink.href = 'http://localhost:8000';
@@ -1917,7 +1941,7 @@
     function copyCmdText() {
       const text = document.getElementById('modalCmdText').innerText;
       navigator.clipboard.writeText(text);
-      showToast('Command copied to clipboard!', '📋', 2500);
+      showToast('Skopiowano komendę do schowka!', '📋', 2500);
     }
 
     function getFolderFiles(folderPath, nodes = TREE_DATA) {
@@ -1958,20 +1982,20 @@
       }
 
       if (typeof JSZip === 'undefined') {
-        alert('JSZip library is not loaded yet.');
+        alert('Biblioteka JSZip nie została jeszcze załadowana.');
         return;
       }
 
       const files = getFolderFiles(folderPath);
       if (files.length === 0) {
-        showToast('No files to package in this folder.', '⚠️', 3000);
+        showToast('Brak plików do spakowania w tym folderze.', '⚠️', 3000);
         return;
       }
 
       const btn = event ? event.currentTarget : null;
       if (btn) btn.classList.add('loading');
 
-      showToast(`Packaging ${files.length} files for "${folderName}"...`, '⏳', 0);
+      showToast(`Pakowanie ${files.length} plików dla "${folderName}"...`, '⏳', 0);
 
       try {
         const zip = new JSZip();
@@ -1983,18 +2007,18 @@
           
           try {
             const response = await fetch(encodeURI(filePath));
-            if (!response.ok) throw new Error(`Failed to fetch ${filePath}`);
+            if (!response.ok) throw new Error(`Nie udało się pobrać ${filePath}`);
             const blob = await response.blob();
             folderZip.file(subPath, blob);
             addedCount++;
           } catch (fetchErr) {
-            console.warn('Warning fetching file:', filePath, fetchErr);
+            console.warn('Ostrzeżenie podczas pobierania pliku:', filePath, fetchErr);
             folderZip.file(subPath, `/* ${subPath} */`);
             addedCount++;
           }
         }
 
-        showToast(`Generating ${folderName}.zip...`, '⚙️', 0);
+        showToast(`Generowanie ${folderName}.zip...`, '⚙️', 0);
         const zipBlob = await zip.generateAsync({ type: 'blob' });
 
         const downloadUrl = URL.createObjectURL(zipBlob);
@@ -2007,10 +2031,10 @@
         
         setTimeout(() => URL.revokeObjectURL(downloadUrl), 15000);
 
-        showToast(`Downloaded ${folderName}.zip (${addedCount} files)!`, '✅', 3500);
+        showToast(`Pobrano ${folderName}.zip (${addedCount} plików)!`, '✅', 3500);
       } catch (err) {
-        console.error('Error creating ZIP:', err);
-        showToast('Failed to create ZIP archive.', '❌', 3000);
+        console.error('Błąd podczas tworzenia ZIP:', err);
+        showToast('Nie udało się utworzyć archiwum ZIP.', '❌', 3000);
       } finally {
         if (btn) btn.classList.remove('loading');
       }
@@ -2064,11 +2088,11 @@
                 <span class="node-name">${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <div class="action-group">
-                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Download project as ZIP">
+                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Pobierz projekt jako ZIP">
                       📦 ZIP
                     </button>
-                    ${readmeChild ? `<button class="readme-badge" onclick="openReadmeModal('${readmeChild.path.replace(/'/g, "\\'")}', '${readmeChild.name.replace(/'/g, "\\'")}', event)" title="View README documentation">📝 README</button>` : ''}
-                    ${hasConfig ? `<button class="info-btn" onclick="openPhpRunModal('${safePath}', event)" title="View instructions to run this PHP project">⚡ How to Run</button>` : ''}
+                    ${readmeChild ? `<button class="readme-badge" onclick="openReadmeModal('${readmeChild.path.replace(/'/g, "\\'")}', '${readmeChild.name.replace(/'/g, "\\'")}', event)" title="Zobacz dokumentację README">📝 README</button>` : ''}
+                    ${hasConfig ? `<button class="info-btn" onclick="openPhpRunModal('${safePath}', event)" title="Zobacz instrukcję uruchomienia projektu PHP">⚡ Jak uruchomić</button>` : ''}
                   </div>
                 </div>
               </div>
@@ -2101,7 +2125,7 @@
                 <span class="node-name">${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <span class="file-size">${formatSize(node.size)}</span>
-                  ${isReadme ? `<button class="readme-badge" onclick="openReadmeModal('${safePath}', '${safeName}', event)" title="View README documentation">📝 README</button>` : ''}
+                  ${isReadme ? `<button class="readme-badge" onclick="openReadmeModal('${safePath}', '${safeName}', event)" title="Zobacz dokumentację README">📝 README</button>` : ''}
                 </div>
               </div>
             </div>
@@ -2116,7 +2140,7 @@
       const filtered = filterTreeNodes(TREE_DATA, currentFilter);
       
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-search">🔍 No files or folders match "${escapeHtml(currentFilter)}"</div>`;
+        container.innerHTML = `<div class="empty-search">🔍 Brak plików lub folderów pasujących do "${escapeHtml(currentFilter)}"</div>`;
       } else {
         container.innerHTML = `<div class="tree-container">${renderTree(filtered)}</div>`;
       }

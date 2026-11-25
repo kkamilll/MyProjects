@@ -1,6 +1,6 @@
-# 🏐 Netherlands Volleyball Team & Tournament Hub
+# 🏐 Portal Reprezentacji Holandii w Siatkówce
 
-A multi-page national team portal featuring player biographies, tournament tables (Group A, B, C), and game recaps.
+Wielostronicowy portal reprezentacji z biografiami zawodników, wynikami turniejowymi i galerią.
 
-## 🚀 How to Run
-Open `index.html` in your web browser.
+## 🚀 Jak uruchomić
+Otwórz główny plik HTML w przeglądarce.

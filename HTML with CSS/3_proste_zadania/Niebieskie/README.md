@@ -1,6 +1,6 @@
-# 💙 Task 2: Blue-Accented Page Layout (`zad2.html`)
+# 💙 Zadanie 2: Układ strony — motyw niebieski (`zad2.html`)
 
-A clean blue-themed structured web page template showcasing typography, borders, and image alignment.
+Przejrzysty szablon strony internetowej z niebieskim motywem kolorystycznym prezentujący typografię i strukturę sekcji.
 
-## 🚀 How to Run
-Open `zad2.html` in any web browser.
+## 🚀 Jak uruchomić
+Otwórz `zad2.html` bezpośrednio w przeglądarce.

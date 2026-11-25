@@ -21,11 +21,11 @@
             "name": "init-db.sql",
             "type": "file",
             "path": "licznik_stron/bazy_danych/init-db.sql",
-            "size": 910,
+            "size": 958,
             "ext": ".sql",
             "isPhp": false,
             "isHtml": false,
-            "mtime": "2026-07-13T21:49:13.204Z"
+            "mtime": "2026-11-25T22:19:54.495Z"
           },
           {
             "name": "licznik.sql",
@@ -41,21 +41,21 @@
             "name": "README.md",
             "type": "file",
             "path": "licznik_stron/bazy_danych/README.md",
-            "size": 659,
+            "size": 644,
             "ext": ".md",
             "isPhp": false,
             "isHtml": false,
-            "mtime": "2026-08-22T10:59:39.434Z"
+            "mtime": "2026-11-25T22:25:43.635Z"
           },
           {
             "name": "test.sql",
             "type": "file",
             "path": "licznik_stron/bazy_danych/test.sql",
-            "size": 3079,
+            "size": 3116,
             "ext": ".sql",
             "isPhp": false,
             "isHtml": false,
-            "mtime": "2020-10-20T06:50:02.000Z"
+            "mtime": "2026-11-25T22:19:54.529Z"
           }
         ]
       },
@@ -63,11 +63,11 @@
         "name": "docker-compose.yml",
         "type": "file",
         "path": "licznik_stron/docker-compose.yml",
-        "size": 472,
+        "size": 657,
         "ext": ".yml",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-07-13T21:52:20.881Z"
+        "mtime": "2026-11-25T22:19:54.572Z"
       },
       {
         "name": "Dockerfile",
@@ -103,21 +103,21 @@
         "name": "README.md",
         "type": "file",
         "path": "licznik_stron/README.md",
-        "size": 2766,
+        "size": 2788,
         "ext": ".md",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-08-22T10:59:29.434Z"
+        "mtime": "2026-11-25T22:22:41.513Z"
       },
       {
         "name": "rejestracja.php",
         "type": "file",
         "path": "licznik_stron/rejestracja.php",
-        "size": 9997,
+        "size": 10089,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T21:49:09.073Z"
+        "mtime": "2026-11-25T22:19:54.593Z"
       },
       {
         "name": "run.bat",
@@ -148,27 +148,47 @@
     "phpCount": 6,
     "htmlCount": 0,
     "mainFile": "logowanie/index.php",
-    "totalFiles": 10,
+    "totalFiles": 12,
     "children": [
       {
         "name": "dashboard.php",
         "type": "file",
         "path": "logowanie/dashboard.php",
-        "size": 5539,
+        "size": 5780,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-08-22T11:07:46.266Z"
+        "mtime": "2026-11-25T22:19:54.631Z"
       },
       {
         "name": "db_connection.php",
         "type": "file",
         "path": "logowanie/db_connection.php",
-        "size": 2596,
+        "size": 2900,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-08-22T11:07:22.407Z"
+        "mtime": "2026-11-25T22:17:54.207Z"
+      },
+      {
+        "name": "docker-compose.yml",
+        "type": "file",
+        "path": "logowanie/docker-compose.yml",
+        "size": 732,
+        "ext": ".yml",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-11-25T22:17:56.530Z"
+      },
+      {
+        "name": "Dockerfile",
+        "type": "file",
+        "path": "logowanie/Dockerfile",
+        "size": 159,
+        "ext": "",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-11-25T22:17:55.258Z"
       },
       {
         "name": "index.php",
@@ -184,11 +204,11 @@
         "name": "login.php",
         "type": "file",
         "path": "logowanie/login.php",
-        "size": 4289,
+        "size": 4271,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-08-22T11:07:32.848Z"
+        "mtime": "2026-11-25T22:19:54.687Z"
       },
       {
         "name": "logout.php",
@@ -204,21 +224,21 @@
         "name": "pracownicy.sql",
         "type": "file",
         "path": "logowanie/pracownicy.sql",
-        "size": 1457,
+        "size": 902,
         "ext": ".sql",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-08-22T11:07:11.444Z"
+        "mtime": "2026-11-25T22:19:54.713Z"
       },
       {
         "name": "README.md",
         "type": "file",
         "path": "logowanie/README.md",
-        "size": 1966,
+        "size": 2213,
         "ext": ".md",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-08-22T10:59:45.172Z"
+        "mtime": "2026-11-25T22:22:42.483Z"
       },
       {
         "name": "rejestracja.php",
@@ -256,10 +276,10 @@
     "name": "notes_app",
     "type": "dir",
     "path": "notes_app",
-    "phpCount": 12,
+    "phpCount": 11,
     "htmlCount": 0,
     "mainFile": "notes_app/index.php",
-    "totalFiles": 19,
+    "totalFiles": 17,
     "children": [
       {
         "name": "assets",
@@ -283,11 +303,11 @@
                 "name": "style.css",
                 "type": "file",
                 "path": "notes_app/assets/css/style.css",
-                "size": 824,
+                "size": 1091,
                 "ext": ".css",
                 "isPhp": false,
                 "isHtml": false,
-                "mtime": "2026-07-13T20:17:41.537Z"
+                "mtime": "2026-11-25T22:17:08.247Z"
               }
             ]
           }
@@ -318,51 +338,41 @@
         "name": "add_note.php",
         "type": "file",
         "path": "notes_app/add_note.php",
-        "size": 1267,
+        "size": 1270,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:19:21.459Z"
+        "mtime": "2026-11-25T22:23:21.098Z"
       },
       {
         "name": "change_password.php",
         "type": "file",
         "path": "notes_app/change_password.php",
-        "size": 2458,
+        "size": 2572,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:18:45.907Z"
-      },
-      {
-        "name": "db_connection.php",
-        "type": "file",
-        "path": "notes_app/db_connection.php",
-        "size": 341,
-        "ext": ".php",
-        "isPhp": true,
-        "isHtml": false,
-        "mtime": "2026-07-12T17:04:48.390Z"
+        "mtime": "2026-11-25T22:23:23.356Z"
       },
       {
         "name": "delete_note.php",
         "type": "file",
         "path": "notes_app/delete_note.php",
-        "size": 274,
+        "size": 479,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-08T22:22:14.213Z"
+        "mtime": "2026-11-25T22:19:54.771Z"
       },
       {
         "name": "docker-compose.yml",
         "type": "file",
         "path": "notes_app/docker-compose.yml",
-        "size": 504,
+        "size": 665,
         "ext": ".yml",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-07-13T20:17:30.141Z"
+        "mtime": "2026-11-25T22:19:54.800Z"
       },
       {
         "name": "Dockerfile",
@@ -378,31 +388,31 @@
         "name": "edit_note.php",
         "type": "file",
         "path": "notes_app/edit_note.php",
-        "size": 1699,
+        "size": 2087,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-08T22:22:01.703Z"
+        "mtime": "2026-11-25T22:23:22.545Z"
       },
       {
         "name": "home.php",
         "type": "file",
         "path": "notes_app/home.php",
-        "size": 1453,
+        "size": 1890,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:19:05.260Z"
+        "mtime": "2026-11-25T22:23:20.168Z"
       },
       {
         "name": "index.php",
         "type": "file",
         "path": "notes_app/index.php",
-        "size": 142,
+        "size": 165,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:18:00.676Z"
+        "mtime": "2026-11-25T22:19:54.899Z"
       },
       {
         "name": "init.sql",
@@ -418,41 +428,41 @@
         "name": "login.php",
         "type": "file",
         "path": "notes_app/login.php",
-        "size": 1735,
+        "size": 1858,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:18:26.894Z"
+        "mtime": "2026-11-25T22:23:17.481Z"
       },
       {
         "name": "logout.php",
         "type": "file",
         "path": "notes_app/logout.php",
-        "size": 81,
+        "size": 100,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2023-11-20T17:03:29.829Z"
+        "mtime": "2026-11-25T22:16:59.587Z"
       },
       {
         "name": "README.md",
         "type": "file",
         "path": "notes_app/README.md",
-        "size": 2311,
+        "size": 2575,
         "ext": ".md",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-08-22T10:59:50.605Z"
+        "mtime": "2026-11-25T22:22:43.310Z"
       },
       {
         "name": "register.php",
         "type": "file",
         "path": "notes_app/register.php",
-        "size": 2228,
+        "size": 2422,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-13T20:18:12.697Z"
+        "mtime": "2026-11-25T22:23:18.994Z"
       },
       {
         "name": "run.bat",
@@ -465,24 +475,14 @@
         "mtime": "2026-08-22T10:44:45.800Z"
       },
       {
-        "name": "style.css",
-        "type": "file",
-        "path": "notes_app/style.css",
-        "size": 830,
-        "ext": ".css",
-        "isPhp": false,
-        "isHtml": false,
-        "mtime": "2023-11-20T17:03:22.087Z"
-      },
-      {
         "name": "view_note.php",
         "type": "file",
         "path": "notes_app/view_note.php",
-        "size": 896,
+        "size": 1176,
         "ext": ".php",
         "isPhp": true,
         "isHtml": false,
-        "mtime": "2026-07-08T22:22:28.635Z"
+        "mtime": "2026-11-25T22:23:21.811Z"
       }
     ]
   },
@@ -759,11 +759,11 @@
         "name": "README.md",
         "type": "file",
         "path": "PHP_overview/README.md",
-        "size": 2891,
+        "size": 2526,
         "ext": ".md",
         "isPhp": false,
         "isHtml": false,
-        "mtime": "2026-08-22T10:59:23.325Z"
+        "mtime": "2026-11-25T22:22:40.520Z"
       },
       {
         "name": "rectangle.php",

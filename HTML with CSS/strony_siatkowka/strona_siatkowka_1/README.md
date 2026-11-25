@@ -1,6 +1,6 @@
-# 🏐 Volleyball Match Showcase (Poland vs Iran)
+# 🏐 Zapowiedź Meczu Siatkówki (Polska vs Iran)
 
-A match preview layout with squad rosters, player stats, and game details.
+Strona meczowa ze składami drużyn, statystykami zawodników oraz szczegółami spotkania.
 
-## 🚀 How to Run
-Open `index.html` in your web browser.
+## 🚀 Jak uruchomić
+Otwórz główny plik HTML w przeglądarce.

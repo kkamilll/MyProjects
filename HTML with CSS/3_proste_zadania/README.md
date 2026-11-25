@@ -1,19 +1,11 @@
-# 📋 3 Simple HTML & CSS Form Tasks
+# 📋 3 Proste Zadania z HTML i CSS
 
-A collection of beginner-to-intermediate tasks demonstrating HTML form controls, radio button options, fieldsets, and color-themed CSS cards.
+Zestaw trzech prostych ćwiczeń prezentujących formularze HTML, kontrolki wyboru oraz układy stron w różnych motywach kolorystycznych.
 
----
+## 📂 Zawarte zadania
+- **Formularz z danymi (`zad1.html`):** Formularz danych osobowych z polami tekstowymi i przyciskami wyboru.
+- **Niebieskie (`zad2.html`):** Strona o układzie z niebieskim motywem kolorystycznym.
+- **Zielone (`zad3.html`):** Strona o układzie z zielonym motywem kolorystycznym.
 
-## 📁 Sub-Projects
-
-1. **`Formularz z danymi/` (`zad1.html`)**
-   - Personal data form with text inputs, radio selections, dropdown menus, and image previews.
-2. **`Niebieskie/` (`zad2.html`)**
-   - Blue-accented layout showcasing typography, container borders, and graphic placement.
-3. **`Zielone/` (`zad3.html`)**
-   - Green-accented structured layout focusing on semantic containers and color harmonies.
-
----
-
-## 🚀 How to Run
-Open `Formularz z danymi/zad1.html`, `Niebieskie/zad2.html`, or `Zielone/zad3.html` directly in any web browser.
+## 🚀 Jak uruchomić
+Otwórz wybrany plik HTML bezpośrednio w przeglądarce.

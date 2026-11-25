@@ -41,6 +41,7 @@ $userCount = $checkUsers ? $checkUsers->fetch_assoc()['count'] : 0;
 if ($userCount == 0) {
     $adminPass = password_hash('admin123', PASSWORD_DEFAULT);
     $userPass = password_hash('pracownik1', PASSWORD_DEFAULT);
+    $managerPass = password_hash('pracownik2', PASSWORD_DEFAULT);
     
     $stmt = $conn->prepare("INSERT INTO `uzytkownicy` (`login`, `haslo`, `imie`, `nazwisko`, `email`, `rola`, `stanowisko`) VALUES (?, ?, ?, ?, ?, ?, ?)");
     
@@ -50,6 +51,10 @@ if ($userCount == 0) {
     
     $l2 = 'jan.kowalski'; $im2 = 'Jan'; $nz2 = 'Kowalski'; $em2 = 'jan.kowalski@firma.pl'; $r2 = 'Pracownik'; $st2 = 'Programista PHP';
     $stmt->bind_param('sssssss', $l2, $userPass, $im2, $nz2, $em2, $r2, $st2);
+    $stmt->execute();
+
+    $l3 = 'anna.nowak'; $im3 = 'Anna'; $nz3 = 'Nowak'; $em3 = 'anna.nowak@firma.pl'; $r3 = 'Kierownik'; $st3 = 'Kierownik Projektu';
+    $stmt->bind_param('sssssss', $l3, $managerPass, $im3, $nz3, $em3, $r3, $st3);
     $stmt->execute();
 }
 ?>

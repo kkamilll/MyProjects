@@ -31,11 +31,11 @@ CREATE TABLE `test` (
   `imie` varchar(100) NOT NULL DEFAULT '',
   `email` varchar(100) NOT NULL DEFAULT '',
   `wiek` int(11) NOT NULL,
-  `haslo` text NOT NULL,
+  `haslo` varchar(255) NOT NULL,
   `nazwisko` text NOT NULL,
-  `telefon` varchar(9) NOT NULL,
+  `telefon` varchar(15) NOT NULL,
   `miejscowosc` text NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Zrzut danych tabeli `test`

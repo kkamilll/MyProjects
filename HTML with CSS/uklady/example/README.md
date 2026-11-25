@@ -1,6 +1,6 @@
-# 📐 Multi-Page Layout Example 1
+# 📐 Przykład Układu Wielostronicowego 1
 
-A multi-page website template (`index.html`, `onas.html`, `kontakt.html`) with header navigation, sidebar panels, and styled content containers.
+Szablon wielostronicowej witryny (`index.html`, `onas.html`, `kontakt.html`) ze wspólnym nagłówkiem, nawigacją i stopką.
 
-## 🚀 How to Run
-Open `index.html` in your web browser.
+## 🚀 Jak uruchomić
+Otwórz `index.html` w przeglądarce.

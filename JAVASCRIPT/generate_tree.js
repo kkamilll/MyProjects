@@ -135,11 +135,11 @@ const treeData = scannedTree.children;
 fs.writeFileSync(path.join(root, 'tree_data.json'), JSON.stringify(treeData, null, 2), 'utf-8');
 
 const htmlContent = `<!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JavaScript Projects Explorer</title>
+  <title>Eksplorator Projektów JavaScript</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -233,6 +233,29 @@ const htmlContent = `<!DOCTYPE html>
       display: flex;
       align-items: center;
       gap: 0.75rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
     }
 
     .status-dot {
@@ -813,24 +836,25 @@ const htmlContent = `<!DOCTYPE html>
     <header>
       <div class="header-banner">
         <div class="logo-group">
+          <a href="../index.html" class="back-btn" title="Powrót do głównego menu">← Menu</a>
           <div class="status-dot"></div>
-          <div class="header-title">JAVASCRIPT PROJECTS</div>
+          <div class="header-title">PROJEKTY JAVASCRIPT</div>
         </div>
 
         <div class="toolbar">
           <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input type="text" id="filter-input" placeholder="Search files..." autocomplete="off">
+            <input type="text" id="filter-input" placeholder="Szukaj plików..." autocomplete="off">
           </div>
           <div class="btn-group">
-            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Section Documentation">
+            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Dokumentacja sekcji">
               <span class="icon-sym">📝</span> README
             </button>
-            <button class="tool-btn" id="expand-all-btn" title="Expand all folders">
-              <span class="icon-sym">+</span> Expand
+            <button class="tool-btn" id="expand-all-btn" title="Rozwiń wszystkie foldery">
+              <span class="icon-sym">+</span> Rozwiń
             </button>
-            <button class="tool-btn" id="collapse-all-btn" title="Collapse all folders">
-              <span class="icon-sym">−</span> Collapse
+            <button class="tool-btn" id="collapse-all-btn" title="Zwiń wszystkie foldery">
+              <span class="icon-sym">−</span> Zwiń
             </button>
           </div>
         </div>
@@ -854,20 +878,20 @@ const htmlContent = `<!DOCTYPE html>
           </div>
         </div>
         <div class="preview-controls">
-          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Copy</button>
-          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Download</a>
-          <button class="tool-btn" onclick="closePreviewModal()">❌ Close</button>
+          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Kopiuj</button>
+          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Pobierz</a>
+          <button class="tool-btn" onclick="closePreviewModal()">❌ Zamknij</button>
         </div>
       </div>
       <div class="preview-body" id="previewBody">
-        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>
+        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>
       </div>
     </div>
   </div>
 
   <div id="zip-toast">
     <span id="zip-toast-icon">📦</span>
-    <span id="zip-toast-text">Preparing ZIP archive...</span>
+    <span id="zip-toast-text">Przygotowywanie archiwum ZIP...</span>
   </div>
 
   <script>
@@ -948,16 +972,16 @@ const htmlContent = `<!DOCTYPE html>
         return;
       }
 
-      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>';
+      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>';
 
       try {
         const res = await fetch(encodeURI(filePath));
-        if (!res.ok) throw new Error('Could not load README');
+        if (!res.ok) throw new Error('Nie udało się wczytać README');
         const text = await res.text();
         currentPreviewRawText = text;
         bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
       } catch (err) {
-        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Failed to load README. You can download the file.</div>';
+        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Nie udało się wczytać README. Możesz pobrać plik.</div>';
       }
     }
 
@@ -968,7 +992,7 @@ const htmlContent = `<!DOCTYPE html>
     function copyPreviewContent() {
       if (currentPreviewRawText) {
         navigator.clipboard.writeText(currentPreviewRawText);
-        showToast('README content copied!', '📋', 2500);
+        showToast('Skopiowano treść README!', '📋', 2500);
       }
     }
 
@@ -1014,20 +1038,20 @@ const htmlContent = `<!DOCTYPE html>
       }
 
       if (typeof JSZip === 'undefined') {
-        alert('JSZip library is not loaded yet.');
+        alert('Biblioteka JSZip nie została jeszcze załadowana.');
         return;
       }
 
       const files = getFolderFiles(folderPath);
       if (files.length === 0) {
-        showToast('No files to package in this folder.', '⚠️', 3000);
+        showToast('Brak plików do spakowania w tym folderze.', '⚠️', 3000);
         return;
       }
 
       const btn = event ? event.currentTarget : null;
       if (btn) btn.classList.add('loading');
 
-      showToast(\`Packaging \${files.length} files for "\${folderName}"...\`, '⏳', 0);
+      showToast(\`Pakowanie \${files.length} plików dla "\${folderName}"...\`, '⏳', 0);
 
       try {
         const zip = new JSZip();
@@ -1039,18 +1063,18 @@ const htmlContent = `<!DOCTYPE html>
           
           try {
             const response = await fetch(encodeURI(filePath));
-            if (!response.ok) throw new Error(\`Failed to fetch \${filePath}\`);
+            if (!response.ok) throw new Error(\`Nie udało się pobrać \${filePath}\`);
             const blob = await response.blob();
             folderZip.file(subPath, blob);
             addedCount++;
           } catch (fetchErr) {
-            console.warn('Warning fetching file:', filePath, fetchErr);
+            console.warn('Ostrzeżenie podczas pobierania pliku:', filePath, fetchErr);
             folderZip.file(subPath, \`/* \${subPath} */\`);
             addedCount++;
           }
         }
 
-        showToast(\`Generating \${folderName}.zip...\`, '⚙️', 0);
+        showToast(\`Generowanie \${folderName}.zip...\`, '⚙️', 0);
         const zipBlob = await zip.generateAsync({ type: 'blob' });
 
         const downloadUrl = URL.createObjectURL(zipBlob);
@@ -1063,10 +1087,10 @@ const htmlContent = `<!DOCTYPE html>
         
         setTimeout(() => URL.revokeObjectURL(downloadUrl), 15000);
 
-        showToast(\`Downloaded \${folderName}.zip (\${addedCount} files)!\`, '✅', 3500);
+        showToast(\`Pobrano \${folderName}.zip (\${addedCount} plików)!\`, '✅', 3500);
       } catch (err) {
-        console.error('Error creating ZIP:', err);
-        showToast('Failed to create ZIP archive.', '❌', 3000);
+        console.error('Błąd podczas tworzenia ZIP:', err);
+        showToast('Nie udało się utworzyć archiwum ZIP.', '❌', 3000);
       } finally {
         if (btn) btn.classList.remove('loading');
       }
@@ -1120,11 +1144,11 @@ const htmlContent = `<!DOCTYPE html>
                 <span class="node-name">\${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <div class="action-group">
-                    <button class="zip-btn" onclick="downloadProjectZip('\${safePath}', '\${safeName}', event)" title="Download as ZIP">
+                    <button class="zip-btn" onclick="downloadProjectZip('\${safePath}', '\${safeName}', event)" title="Pobierz jako ZIP">
                       📦 ZIP
                     </button>
-                    \${readmeChild ? \`<button class="readme-badge" onclick="openReadmeModal('\${readmeChild.path.replace(/'/g, "\\\\'")}', '\${readmeChild.name.replace(/'/g, "\\\\'")}', event)" title="View README documentation">📝 README</button>\` : ''}
-                    \${node.mainHtml ? \`<button class="launch-btn" onclick="openProjectUrl('\${safeMain}', event)">▶ Open</button>\` : ''}
+                    \${readmeChild ? \`<button class="readme-badge" onclick="openReadmeModal('\${readmeChild.path.replace(/'/g, "\\\\'")}', '\${readmeChild.name.replace(/'/g, "\\\\'")}', event)" title="Zobacz dokumentację README">📝 README</button>\` : ''}
+                    \${node.mainHtml ? \`<button class="launch-btn" onclick="openProjectUrl('\${safeMain}', event)">▶ Otwórz</button>\` : ''}
                   </div>
                 </div>
               </div>
@@ -1158,8 +1182,8 @@ const htmlContent = `<!DOCTYPE html>
                 <span class="node-name">\${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <span class="file-size">\${formatSize(node.size)}</span>
-                  \${isReadme ? \`<button class="readme-badge" onclick="openReadmeModal('\${safePath}', '\${safeName}', event)" title="View README documentation">📝 README</button>\` : ''}
-                  \${isHtml ? \`<button class="launch-btn" onclick="openProjectUrl('\${safePath}', event)">🚀 Launch</button>\` : ''}
+                  \${isReadme ? \`<button class="readme-badge" onclick="openReadmeModal('\${safePath}', '\${safeName}', event)" title="Zobacz dokumentację README">📝 README</button>\` : ''}
+                  \${isHtml ? \`<button class="launch-btn" onclick="openProjectUrl('\${safePath}', event)">🚀 Uruchom</button>\` : ''}
                 </div>
               </div>
             </div>
@@ -1174,7 +1198,7 @@ const htmlContent = `<!DOCTYPE html>
       const filtered = filterTreeNodes(TREE_DATA, currentFilter);
       
       if (filtered.length === 0) {
-        container.innerHTML = \`<div class="empty-search">🔍 No files or folders match "\${escapeHtml(currentFilter)}"</div>\`;
+        container.innerHTML = \`<div class="empty-search">🔍 Brak plików lub folderów pasujących do "\${escapeHtml(currentFilter)}"</div>\`;
       } else {
         container.innerHTML = \`<div class="tree-container">\${renderTree(filtered)}</div>\`;
       }

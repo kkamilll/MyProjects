@@ -1,32 +1,31 @@
-# 🌐 HTML & CSS Web Projects Showcase
+# 🌐 Galeria Projektów HTML i CSS
 
-An interactive web portfolio and showcase of educational and demo web projects built with pure **HTML5** and **Vanilla CSS**.
+Interaktywne portfolio i zbiór projektów edukacyjnych zbudowanych w czystym **HTML5** i **CSS3**.
 
-The repository features a standalone, modern dark-themed **Directory Tree Explorer** (`index.html`), allowing you to launch and preview any project directly in the browser and download individual project folders as `.zip` archives.
+Moduł zawiera samodzielny, nowoczesny **Eksplorator Drzewa Katalogów** (`index.html`), który pozwala uruchamiać i podglądać każdy projekt bezpośrednio w przeglądarce oraz pobierać poszczególne foldery jako archiwa `.zip`.
 
 ---
 
-## 📂 Project Structure
+## 📂 Struktura Projektów
 
-| Directory | Description |
+| Katalog | Opis |
 |---|---|
-| 📁 `3_proste_zadania/` | Form data inputs, radio selections, and structured color themes |
-| 📁 `formularze/` | Comprehensive HTML form layouts, fieldsets, and custom controls |
-| 📁 `plany_lekcji/` | School timetable templates built with HTML tables and CSS grids |
-| 📁 `strona_samouczek/` | Multi-page interactive HTML tutorial and tag reference guide |
-| 📁 `strona_skra/` | Volleyball club fan website for PGE Skra Bełchatów (v1 & v2) |
-| 📁 `strona_tutorial/` | HTML/CSS tutorial showcasing layouts and graphic integration |
-| 📁 `strony_siatkowka/` | Volleyball match and league standings websites |
-| 📁 `uklady/` | CSS layout techniques (tables vs divs, floats, flexbox) |
-| 📁 `uklady_marquee/` | Dynamic marquee animations and scrolling effects |
-| 📁 `uklady_obrazek/` | Responsive image positioning and graphic container layouts |
+| 📁 `3_proste_zadania/` | Formularze danych, pola wyboru i układy kolorystyczne |
+| 📁 `formularze/` | Rozbudowane formularze HTML, sekcje `fieldset` i własne kontrolki |
+| 📁 `plany_lekcji/` | Szablony planów lekcji wykonane za pomocą tabel HTML i CSS Grid |
+| 📁 `strona_samouczek/` | Wielostronicowy interaktywny samouczek i ściągawka ze znaczników HTML |
+| 📁 `strona_skra/` | Strony kibicowskie klubu PGE Skra Bełchatów (v1 i v2) |
+| 📁 `strona_tutorial/` | Tutorial HTML/CSS prezentujący układy i osadzanie multimediów |
+| 📁 `strony_siatkowka/` | Strony meczowe i tabele ligowe związane z siatkówką |
+| 📁 `uklady/` | Techniki układów CSS (tabele vs divy, float, flexbox) |
+| 📁 `uklady_marquee/` | Dynamiczne animacje przewijania tekstu (marquee) |
+| 📁 `uklady_obrazek/` | Responsywne pozycjonowanie obrazów i kontenery graficzne |
 
 ---
 
-## ✨ Features
+## ✨ Funkcje
 
-- **🌳 Interactive Tree Navigator:** Explore the full project directory with expandable/collapsible folders (`➕ Expand` / `➖ Collapse`).
-- **🚀 One-Click Launch:** Direct links to every HTML page — smoothly return to the explorer using standard browser Back navigation.
-- **📦 Client-Side ZIP Download:** Dedicated `📦 ZIP` button on every project folder to pack and download files on the fly.
-- **⚡ 100% Static & Lightweight:** Zero backend dependencies, vanilla JavaScript, instant load time.
-
+- **🌳 Interaktywne drzewo katalogów:** Przeglądaj wszystkie foldery z możliwością rozwijania i zwijania (`+ Rozwiń` / `− Zwiń`).
+- **🚀 Uruchamianie jednym kliknięciem:** Bezpośrednie linki do każdej strony HTML.
+- **📦 Pobieranie jako ZIP:** Przycisk `📦 ZIP` przy każdym folderze pakuje i pobiera pliki po stronie przeglądarki.
+- **⚡ 100% statyczne i lekkie:** Zero zależności backendowych, czysty JavaScript, natychmiastowe ładowanie.

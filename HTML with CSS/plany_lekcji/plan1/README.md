@@ -1,6 +1,6 @@
-# 📅 Weekly Timetable 1 (`plan1`)
+# 📅 Plan Lekcji 1 (`plan1`)
 
-A standard weekly school timetable layout with table headers, alternating row colors, and subject blocks.
+Standardowy tygodniowy plan lekcji z nagłówkami tabeli, czytelną siatką i naprzemiennym kolorowaniem wierszy.
 
-## 🚀 How to Run
-Open `index.html` in your web browser.
+## 🚀 Jak uruchomić
+Otwórz `index.html` w przeglądarce.

@@ -21,26 +21,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/style.css">
-    <title>Add Note</title>
+    <title>Dodaj notatkę</title>
 </head>
 <body>
     <div class="container">
-        <h2>Add New Note</h2>
-        <a href="home.php">Back to Home</a>
+        <h2>Dodaj nową notatkę</h2>
+        <a href="home.php">Powrót do listy</a>
 
         <form action="add_note.php" method="post">
-            <label for="topic">Topic:</label>
-            <input type="text" name="topic" required>
+            <label for="topic">Tytuł:</label>
+            <input type="text" id="topic" name="topic" required>
 
-            <label for="content">Content:</label>
-            <textarea name="content" required></textarea>
+            <label for="content">Treść:</label>
+            <textarea id="content" name="content" required></textarea>
 
-            <button type="submit">Add Note</button>
+            <button type="submit">Zapisz notatkę</button>
         </form>
     </div>
 </body>

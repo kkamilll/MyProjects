@@ -1,126 +1,88 @@
-# ⚡ JavaScript Projects Explorer
+# ⚡ Eksplorator Projektów JavaScript
 
-> **My personal collection of JavaScript projects, featured in an interactive directory tree explorer with live previews.**
-
----
-
-## 🚀 Overview
-
-Welcome to my personal collection of **JavaScript projects**, web applications, and interactive coding exercises! This repository brings together a variety of JavaScript implementations—ranging from practical DOM exercises and algorithmic tasks to full-featured interactive web apps—all organized within a custom **interactive directory tree explorer**.
-
-With this explorer, you can effortlessly browse the codebase, inspect JavaScript logic alongside HTML/CSS, and preview every application live in real time directly in your browser.
+> **Moja kolekcja projektów JavaScript zaprezentowana w interaktywnym eksploratorze drzewa katalogów z podglądem na żywo.**
 
 ---
 
-## ✨ Key Features of the Explorer
+## 🚀 Przegląd
 
-- 🌳 **Interactive Directory Tree:** Browse through all JavaScript project folders and files with a fast, collapsible tree view.
-- 👁️ **Live Interactive Previews:** Instant inline iframe preview to interact with every JavaScript application and script live.
-- 💻 **Source Code Inspector:** Inspect JavaScript (`.js`), HTML, and CSS source code with syntax formatting.
-- 🔍 **Instant Search & Filter:** Quickly filter through exercises, scripts, and components.
-- 🎨 **Modern Dark UI:** Sleek glassmorphism dark theme designed with CSS variables and custom typography.
-- ⚡ **Zero Setup Required:** Pure client-side explorer—open and run directly in any modern browser without heavy toolchains.
+Witaj w mojej kolekcji **projektów JavaScript**, aplikacji webowych i interaktywnych ćwiczeń programistycznych! Repozytorium gromadzi różnorodne realizacje — od praktycznych zadań z DOM i algorytmów po kompletne aplikacje — uporządkowane w **interaktywnym eksploratorze drzewa katalogów**.
 
 ---
 
-## 📂 Repository Structure & Projects
+## ✨ Najważniejsze funkcje eksploratora
 
-```
+- 🌳 **Interaktywne drzewo katalogów:** Szybkie przeglądanie wszystkich folderów i plików projektów JavaScript.
+- 🚀 **Natychmiastowe uruchamianie:** Otwieranie każdej aplikacji i zadania bezpośrednio w przeglądarce.
+- 📝 **Podgląd dokumentacji README:** Wbudowany czytnik plików Markdown dla każdego projektu.
+- 🔍 **Wyszukiwanie na żywo:** Błyskawiczne filtrowanie plików i folderów.
+- 📦 **Pobieranie paczek ZIP:** Pakowanie wybranych folderów po stronie klienta.
+- ⚡ **Zero konfiguracji:** Działa od razu w każdej nowoczesnej przeglądarce.
+
+---
+
+## 📂 Struktura i Projekty
+
+```text
 JAVASCRIPT/
-├── 📁 kalkulator/          # Modern Glassmorphic Web Calculator (OOP JavaScript)
-├── 📁 proste_zadania/      # Practical JS & DOM manipulation exercises (1.html, 2.html, 3.html, ...)
-├── 📁 strona_kurs/         # Multi-page multimedia web course & educational portal
-├── 📁 strona_test/         # Interactive test & sandbox JavaScript project
-├── 📄 index.html           # Main Directory Tree Explorer & Live Preview Dashboard
-├── 📄 app.js               # Core frontend JavaScript logic for the explorer UI
-├── 📄 style.css            # Dark mode & glassmorphic styling
-├── 📄 generate_tree.js     # Node.js scanner script to index and generate the project tree
-├── 📄 tree_data.json       # Generated metadata and structure of all projects
-└── 📄 package.json         # Project metadata and npm scripts
+├── 📁 kalkulator/          # Nowoczesny kalkulator webowy (OOP JavaScript)
+├── 📁 proste_zadania/      # Praktyczne ćwiczenia z JS i DOM (1.html, 2.html, 3.html)
+├── 📁 strona_kurs/         # Wielostronicowy portal multimedialny kursu webowego
+├── 📁 strona_test/         # Interaktywny quiz i strona testowa
+├── 📄 index.html           # Główny eksplorator drzewa katalogów
+├── 📄 generate_tree.js     # Skrypt Node.js indeksujący projekty i generujący portal
+├── 📄 tree_data.json       # Wygenerowane metadane i struktura plików
+└── 📄 package.json         # Metadane i skrypty npm
 ```
 
 ---
 
-## 🌟 Featured JavaScript Projects
+## 🌟 Wyróżnione Projekty JavaScript
 
-### 1. 🧮 [Modern Calculator Pro](./kalkulator/index.html) (`/kalkulator`)
-- **Description:** An elegant, glassmorphic web calculator engineered with clean Object-Oriented JavaScript.
-- **Highlights:**
-  - `Calculator` ES6 class architecture.
-  - Comprehensive keyboard event handling & state management.
-  - Dynamic display font scaling and precision rounding logic.
-  - Zero-division error handling and boundary limits.
+### 1. 🧮 [Nowoczesny Kalkulator Pro](./kalkulator/index.html) (`/kalkulator`)
+- **Opis:** Elegancki kalkulator w stylu Glassmorphism napisany w obiektowym JavaScript.
+- **Najważniejsze cechy:**
+  - Architektura oparta na klasie ES6 `Calculator`.
+  - Pełna obsługa klawiatury i zarządzanie stanem.
+  - Dynamiczne skalowanie rozmiaru czcionki i precyzyjne obliczenia.
+  - Obsługa dzielenia przez zero i limitów zakresu liczb.
 
-### 2. 📝 [JavaScript & DOM Practice Tasks](./proste_zadania/index.html) (`/proste_zadania`)
-- **Description:** A series of targeted JavaScript exercises focusing on core concepts and DOM interactions.
-- **Highlights:**
-  - Event listeners, event bubbling, and dynamic DOM rendering.
-  - Form validation and input processing.
-  - Fundamental algorithmic tasks and logic building.
+### 2. 📝 [Zadania z JavaScript i DOM](./proste_zadania/index.html) (`/proste_zadania`)
+- **Opis:** Zestaw ćwiczeń skupiających się na podstawach JS i interakcji z DOM.
+- **Najważniejsze cechy:**
+  - Obsługa zdarzeń i dynamiczne modyfikowanie strony.
+  - Walidacja danych wejściowych i proste algorytmy.
 
-### 3. 🎓 [Web Course Portal](./strona_kurs/index.html) (`/strona_kurs`)
-- **Description:** A multi-page educational web portal integrating interactive JavaScript components and media.
-- **Highlights:** Dynamic interactive elements, fractal rendering, galleries, and form handling.
+### 3. 🎓 [Portal Kursu Webowego](./strona_kurs/index.html) (`/strona_kurs`)
+- **Opis:** Wielostronicowy portal edukacyjny z multimediami i komponentami JavaScript.
+- **Najważniejsze cechy:** Zegar z dynamicznym powitaniem, galerie, fraktale, wideo i formularze.
 
-### 4. 🧪 [Interactive Sandbox & Test Page](./strona_test/index.html) (`/strona_test`)
-- **Description:** A dedicated testing ground for prototyping new JavaScript behaviors, DOM utilities, and animations.
-
----
-
-## 🛠️ Tech Stack
-
-- **Core Logic:** Pure Vanilla JavaScript (ES6+)
-- **Markup & Styling:** HTML5, CSS3 (CSS Grid, Flexbox, Glassmorphism, CSS Custom Properties)
-- **Fonts & Libraries:** Google Fonts (*Inter*, *Fira Code*), JSZip
-- **Automation / Scripting:** Node.js (`generate_tree.js` for project structure indexing)
+### 4. 🧪 [Interaktywny Quiz / Strona Testowa](./strona_test/index.html) (`/strona_test`)
+- **Opis:** Interaktywny test wiedzy z automatycznym zliczaniem punktów i wyniku procentowego.
 
 ---
 
-## ⚡ Quick Start & Usage
+## ⚡ Szybki Start
 
-### 1. Open Directly in Browser
-You can run the explorer immediately without installing any dependencies:
-
+### 1. Otwórz bezpośrednio w przeglądarce
 ```powershell
-# Windows PowerShell:
 start index.html
 ```
+Możesz też otworzyć dowolny projekt osobno (np. `start kalkulator/index.html`).
 
-Or open individual JavaScript projects directly (e.g. `start kalkulator/index.html`).
-
-### 2. Optional: Run with a Local Static Server
-If you prefer running through a local development server:
-
+### 2. Opcjonalnie: uruchom przez lokalny serwer
 ```bash
-# Using npx serve:
 npx serve .
-
-# Or using Python:
-python -m http.server 3000
 ```
 
-### 3. Update the Project Tree
-Whenever you add new JavaScript projects, tasks, or files, update the explorer metadata:
-
+### 3. Aktualizacja drzewa projektów
+Po dodaniu nowych plików lub zadań odśwież indeks:
 ```bash
 npm run scan
-# or
-npm run build
 ```
 
-This executes `node generate_tree.js` and refreshes `tree_data.json` and the explorer interface.
-
 ---
 
-## 📜 Available Scripts
+## 📄 Licencja
 
-| Command | Action |
-|---|---|
-| `npm run scan` | Scans directories and updates `tree_data.json` & `index.html` |
-| `npm run build` | Alias for `npm run scan` |
-
----
-
-## 📄 License
-
-This repository is licensed under the [ISC License](./package.json).
+Udostępniane na licencji [ISC](./package.json).

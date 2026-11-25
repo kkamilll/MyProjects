@@ -1,6 +1,3 @@
-# 🖼️ Image Alignment Layout 1
+# 🖼️ Układ z Obrazkiem 1
 
-Demonstrating float-based image positioning with right-side text wrapping and responsive margins.
-
-## 🚀 How to Run
-Open `index.html` in your web browser.
+Pozycjonowanie obrazka z opływaniem tekstu z boku i responsywnym marginesem.

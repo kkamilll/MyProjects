@@ -61,3 +61,21 @@ a:hover {
   color: #4caf50;
   margin-top: 10px;
 }
+
+.inline-delete-form {
+  display: inline;
+  margin: 0;
+}
+
+.btn-delete {
+  background-color: transparent;
+  color: #e53935;
+  padding: 0;
+  font-size: inherit;
+  border-radius: 0;
+}
+
+.btn-delete:hover {
+  background-color: transparent;
+  text-decoration: underline;
+}

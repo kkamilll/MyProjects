@@ -1,12 +1,12 @@
-# 🗄️ Database Schemas — Visitor Counter & Registration
+# 🗄️ Schematy Baz Danych — Licznik Odwiedzin i Rejestracja
 
-This directory contains MySQL database dump files and initialization scripts:
+Ten katalog zawiera pliki SQL do inicjalizacji baz danych MySQL:
 
-- **`init-db.sql`**: Consolidated startup script for Docker container initialization (creates `licznik` and `test` databases with tables).
-- **`licznik.sql`**: Schema and `polaczenia` table (records unique visitor IP addresses).
-- **`test.sql`**: Schema and `dane` table (records user registration submissions).
+- **`init-db.sql`**: Zbiorczy skrypt startowy dla Dockera (tworzy bazy `licznik` i `test` wraz z tabelami w `utf8mb4`).
+- **`licznik.sql`**: Schemat tabeli `polaczenia` (zapisuje unikalne adresy IP odwiedzających).
+- **`test.sql`**: Schemat tabeli `test` (zapisuje zarejestrowanych użytkowników).
 
-### How to Import in phpMyAdmin
-1. Open [http://localhost/phpmyadmin](http://localhost/phpmyadmin).
-2. Create database `licznik` and import `licznik.sql`.
-3. Create database `test` and import `test.sql`.
+### Jak zaimportować w phpMyAdmin
+1. Otwórz [http://localhost/phpmyadmin](http://localhost/phpmyadmin).
+2. Utwórz bazę `licznik` i zaimportuj `licznik.sql`.
+3. Utwórz bazę `test` i zaimportuj `test.sql`.

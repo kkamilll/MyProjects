@@ -1,6 +1,6 @@
-# 📅 Extended School Timetable (`plan2`)
+# 📅 Rozszerzony Plan Lekcji (`plan2`)
 
-An extended school schedule template featuring lesson hours, classroom room assignments, subject tags, and overflow controls.
+Rozbudowany szablon szkolnego planu lekcji uwzględniający godziny zajęć, sale lekcyjne i podział na dni tygodnia.
 
-## 🚀 How to Run
-Open `index.html` in your web browser.
+## 🚀 Jak uruchomić
+Otwórz `index.html` w przeglądarce.

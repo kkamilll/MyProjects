@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HTML & CSS Projects Explorer</title>
+  <title>Eksplorator Projektów HTML i CSS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -97,6 +97,29 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
     }
 
     .status-dot {
@@ -677,24 +700,25 @@
     <header>
       <div class="header-banner">
         <div class="logo-group">
+          <a href="../index.html" class="back-btn" title="Powrót do głównego menu">← Menu</a>
           <div class="status-dot"></div>
-          <div class="header-title">HTML & CSS PROJECTS</div>
+          <div class="header-title">PROJEKTY HTML & CSS</div>
         </div>
 
         <div class="toolbar">
           <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input type="text" id="filter-input" placeholder="Search files..." autocomplete="off">
+            <input type="text" id="filter-input" placeholder="Szukaj plików..." autocomplete="off">
           </div>
           <div class="btn-group">
-            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Section Documentation">
+            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Dokumentacja sekcji">
               <span class="icon-sym">📝</span> README
             </button>
-            <button class="tool-btn" id="expand-all-btn" title="Expand all folders">
-              <span class="icon-sym">+</span> Expand
+            <button class="tool-btn" id="expand-all-btn" title="Rozwiń wszystkie foldery">
+              <span class="icon-sym">+</span> Rozwiń
             </button>
-            <button class="tool-btn" id="collapse-all-btn" title="Collapse all folders">
-              <span class="icon-sym">−</span> Collapse
+            <button class="tool-btn" id="collapse-all-btn" title="Zwiń wszystkie foldery">
+              <span class="icon-sym">−</span> Zwiń
             </button>
           </div>
         </div>
@@ -718,20 +742,20 @@
           </div>
         </div>
         <div class="preview-controls">
-          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Copy</button>
-          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Download</a>
-          <button class="tool-btn" onclick="closePreviewModal()">❌ Close</button>
+          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Kopiuj</button>
+          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Pobierz</a>
+          <button class="tool-btn" onclick="closePreviewModal()">❌ Zamknij</button>
         </div>
       </div>
       <div class="preview-body" id="previewBody">
-        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>
+        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>
       </div>
     </div>
   </div>
 
   <div id="zip-toast">
     <span id="zip-toast-icon">📦</span>
-    <span id="zip-toast-text">Preparing ZIP archive...</span>
+    <span id="zip-toast-text">Przygotowywanie archiwum ZIP...</span>
   </div>
 
   <script>
@@ -783,10 +807,10 @@
             "name": "README.md",
             "type": "file",
             "path": "3_proste_zadania/Formularz z danymi/README.md",
-            "size": 246,
+            "size": 248,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:01:51.010Z"
+            "mtime": "2026-11-25T22:26:17.713Z"
           },
           {
             "name": "zad1.html",
@@ -811,10 +835,10 @@
             "name": "README.md",
             "type": "file",
             "path": "3_proste_zadania/Niebieskie/README.md",
-            "size": 215,
+            "size": 265,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:01:54.929Z"
+            "mtime": "2026-11-25T22:26:17.713Z"
           },
           {
             "name": "zad2.html",
@@ -848,10 +872,10 @@
             "name": "README.md",
             "type": "file",
             "path": "3_proste_zadania/Zielone/README.md",
-            "size": 215,
+            "size": 271,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:01:58.645Z"
+            "mtime": "2026-11-25T22:26:17.714Z"
           },
           {
             "name": "zad3.html",
@@ -877,10 +901,10 @@
         "name": "README.md",
         "type": "file",
         "path": "3_proste_zadania/README.md",
-        "size": 735,
+        "size": 564,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:20.550Z"
+        "mtime": "2026-11-25T22:26:17.712Z"
       }
     ]
   },
@@ -905,10 +929,10 @@
         "name": "README.md",
         "type": "file",
         "path": "formularze/README.md",
-        "size": 582,
+        "size": 246,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:27.317Z"
+        "mtime": "2026-11-25T22:26:17.714Z"
       }
     ]
   },
@@ -941,10 +965,10 @@
             "name": "README.md",
             "type": "file",
             "path": "plany_lekcji/plan1/README.md",
-            "size": 202,
+            "size": 208,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:02.623Z"
+            "mtime": "2026-11-25T22:26:17.715Z"
           }
         ]
       },
@@ -969,10 +993,10 @@
             "name": "README.md",
             "type": "file",
             "path": "plany_lekcji/plan2/README.md",
-            "size": 229,
+            "size": 223,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:05.949Z"
+            "mtime": "2026-11-25T22:26:17.715Z"
           }
         ]
       },
@@ -980,10 +1004,10 @@
         "name": "README.md",
         "type": "file",
         "path": "plany_lekcji/README.md",
-        "size": 559,
+        "size": 419,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:31.942Z"
+        "mtime": "2026-11-25T22:26:17.714Z"
       }
     ]
   },
@@ -1189,10 +1213,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_samouczek/README.md",
-        "size": 987,
+        "size": 290,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:36.577Z"
+        "mtime": "2026-11-25T22:26:17.715Z"
       },
       {
         "name": "style.css",
@@ -1678,7 +1702,7 @@
             "size": 220,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:09.869Z"
+            "mtime": "2026-11-25T22:26:17.717Z"
           },
           {
             "name": "relo.JPG",
@@ -2279,10 +2303,10 @@
             "name": "README.md",
             "type": "file",
             "path": "strona_skra/strona_skra_2/README.md",
-            "size": 200,
+            "size": 225,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:13.513Z"
+            "mtime": "2026-11-25T22:26:17.717Z"
           },
           {
             "name": "rozgrywajacy.jpg",
@@ -2389,10 +2413,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_skra/README.md",
-        "size": 687,
+        "size": 309,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:40.730Z"
+        "mtime": "2026-11-25T22:26:17.716Z"
       }
     ]
   },
@@ -2408,10 +2432,10 @@
         "name": "index.html",
         "type": "file",
         "path": "strona_tutorial/index.html",
-        "size": 10306,
+        "size": 10346,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-22T11:25:17.251Z"
+        "mtime": "2026-11-25T22:19:14.977Z"
       },
       {
         "name": "panda.jpg",
@@ -2426,10 +2450,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_tutorial/README.md",
-        "size": 1584,
+        "size": 272,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-22T11:01:17.690Z"
+        "mtime": "2026-11-25T22:26:17.717Z"
       },
       {
         "name": "style.css",
@@ -2508,10 +2532,10 @@
             "name": "README.md",
             "type": "file",
             "path": "strony_siatkowka/strona_siatkowka_1/README.md",
-            "size": 185,
+            "size": 213,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:17.965Z"
+            "mtime": "2026-11-25T22:26:17.718Z"
           }
         ]
       },
@@ -2608,10 +2632,10 @@
             "name": "README.md",
             "type": "file",
             "path": "strony_siatkowka/strona_siatkowka_2/README.md",
-            "size": 228,
+            "size": 217,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:22.443Z"
+            "mtime": "2026-11-25T22:26:17.718Z"
           }
         ]
       },
@@ -2619,10 +2643,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strony_siatkowka/README.md",
-        "size": 630,
+        "size": 392,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:46.091Z"
+        "mtime": "2026-11-25T22:26:17.718Z"
       }
     ]
   },
@@ -2673,10 +2697,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady/example/README.md",
-            "size": 240,
+            "size": 234,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:26.197Z"
+            "mtime": "2026-11-25T22:26:17.719Z"
           },
           {
             "name": "style.css",
@@ -2710,10 +2734,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady/example2/README.md",
-            "size": 197,
+            "size": 201,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:30.051Z"
+            "mtime": "2026-11-25T22:26:17.719Z"
           },
           {
             "name": "strona1.html",
@@ -2774,10 +2798,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady/tabele_i_divy/README.md",
-            "size": 254,
+            "size": 187,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:34.020Z"
+            "mtime": "2026-11-25T22:26:17.720Z"
           },
           {
             "name": "reklama.jpg",
@@ -2803,10 +2827,10 @@
         "name": "README.md",
         "type": "file",
         "path": "uklady/README.md",
-        "size": 813,
+        "size": 197,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:55.619Z"
+        "mtime": "2026-11-25T22:26:17.719Z"
       }
     ]
   },
@@ -2830,10 +2854,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady_marquee/uklad_1/README.md",
-            "size": 196,
+            "size": 142,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:37.686Z"
+            "mtime": "2026-11-25T22:26:17.720Z"
           }
         ]
       },
@@ -2849,10 +2873,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady_marquee/uklad_2/README.md",
-            "size": 202,
+            "size": 124,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:41.347Z"
+            "mtime": "2026-11-25T22:26:17.721Z"
           }
         ]
       },
@@ -2878,10 +2902,10 @@
         "name": "README.md",
         "type": "file",
         "path": "uklady_marquee/README.md",
-        "size": 347,
+        "size": 139,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:59.295Z"
+        "mtime": "2026-11-25T22:26:17.720Z"
       }
     ]
   },
@@ -2905,10 +2929,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady_obrazek/uklad_1/README.md",
-            "size": 193,
+            "size": 110,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:45.121Z"
+            "mtime": "2026-11-25T22:26:17.722Z"
           }
         ]
       },
@@ -2924,10 +2948,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady_obrazek/uklad_2/README.md",
-            "size": 185,
+            "size": 104,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:48.639Z"
+            "mtime": "2026-11-25T22:26:17.722Z"
           }
         ]
       },
@@ -2943,10 +2967,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady_obrazek/uklad_3/README.md",
-            "size": 198,
+            "size": 105,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:52.523Z"
+            "mtime": "2026-11-25T22:26:17.722Z"
           }
         ]
       },
@@ -2972,10 +2996,10 @@
         "name": "README.md",
         "type": "file",
         "path": "uklady_obrazek/README.md",
-        "size": 443,
+        "size": 164,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:20:03.951Z"
+        "mtime": "2026-11-25T22:26:17.721Z"
       },
       {
         "name": "style.css",
@@ -2990,35 +3014,35 @@
   }
 ];
     const README_DATA = {
-  "README.md": "# 🌐 HTML & CSS Web Projects Showcase\r\n\r\nAn interactive web portfolio and showcase of educational and demo web projects built with pure **HTML5** and **Vanilla CSS**.\r\n\r\nThe repository features a standalone, modern dark-themed **Directory Tree Explorer** (`index.html`), allowing you to launch and preview any project directly in the browser and download individual project folders as `.zip` archives.\r\n\r\n---\r\n\r\n## 📂 Project Structure\r\n\r\n| Directory | Description |\r\n|---|---|\r\n| 📁 `3_proste_zadania/` | Form data inputs, radio selections, and structured color themes |\r\n| 📁 `formularze/` | Comprehensive HTML form layouts, fieldsets, and custom controls |\r\n| 📁 `plany_lekcji/` | School timetable templates built with HTML tables and CSS grids |\r\n| 📁 `strona_samouczek/` | Multi-page interactive HTML tutorial and tag reference guide |\r\n| 📁 `strona_skra/` | Volleyball club fan website for PGE Skra Bełchatów (v1 & v2) |\r\n| 📁 `strona_tutorial/` | HTML/CSS tutorial showcasing layouts and graphic integration |\r\n| 📁 `strony_siatkowka/` | Volleyball match and league standings websites |\r\n| 📁 `uklady/` | CSS layout techniques (tables vs divs, floats, flexbox) |\r\n| 📁 `uklady_marquee/` | Dynamic marquee animations and scrolling effects |\r\n| 📁 `uklady_obrazek/` | Responsive image positioning and graphic container layouts |\r\n\r\n---\r\n\r\n## ✨ Features\r\n\r\n- **🌳 Interactive Tree Navigator:** Explore the full project directory with expandable/collapsible folders (`➕ Expand` / `➖ Collapse`).\r\n- **🚀 One-Click Launch:** Direct links to every HTML page — smoothly return to the explorer using standard browser Back navigation.\r\n- **📦 Client-Side ZIP Download:** Dedicated `📦 ZIP` button on every project folder to pack and download files on the fly.\r\n- **⚡ 100% Static & Lightweight:** Zero backend dependencies, vanilla JavaScript, instant load time.\r\n\r\n",
-  "3_proste_zadania/Formularz z danymi/README.md": "# 📋 Task 1: Personal Data Form (`zad1.html`)\n\nA classic HTML form layout capturing personal information with custom input styling, radio options, dropdown selects, and graphic elements.\n\n## 🚀 How to Run\nOpen `zad1.html` in any web browser.\n",
-  "3_proste_zadania/Niebieskie/README.md": "# 💙 Task 2: Blue-Accented Page Layout (`zad2.html`)\n\nA clean blue-themed structured web page template showcasing typography, borders, and image alignment.\n\n## 🚀 How to Run\nOpen `zad2.html` in any web browser.\n",
-  "3_proste_zadania/Zielone/README.md": "# 💚 Task 3: Green-Accented Page Layout (`zad3.html`)\n\nA green-accented structured layout focusing on semantic elements, card borders, and color harmonies.\n\n## 🚀 How to Run\nOpen `zad3.html` in any web browser.\n",
-  "3_proste_zadania/README.md": "# 📋 3 Simple HTML & CSS Form Tasks\n\nA collection of beginner-to-intermediate tasks demonstrating HTML form controls, radio button options, fieldsets, and color-themed CSS cards.\n\n---\n\n## 📁 Sub-Projects\n\n1. **`Formularz z danymi/` (`zad1.html`)**\n   - Personal data form with text inputs, radio selections, dropdown menus, and image previews.\n2. **`Niebieskie/` (`zad2.html`)**\n   - Blue-accented layout showcasing typography, container borders, and graphic placement.\n3. **`Zielone/` (`zad3.html`)**\n   - Green-accented structured layout focusing on semantic containers and color harmonies.\n\n---\n\n## 🚀 How to Run\nOpen `Formularz z danymi/zad1.html`, `Niebieskie/zad2.html`, or `Zielone/zad3.html` directly in any web browser.\n",
-  "formularze/README.md": "# 📝 Comprehensive HTML Forms & Controls\n\nAn advanced demonstration of semantic HTML5 form elements, user input validation patterns, grouped fieldsets, and custom CSS styling for web forms.\n\n---\n\n## ✨ Features\n- **Field Groups:** Structured `<fieldset>` and `<legend>` blocks for logical separation.\n- **Input Types:** Text, email, passwords, radio buttons, checkboxes, dropdown `<select>`, and multi-line `<textarea>`.\n- **Styling:** Custom CSS focusing on input focus states, label alignment, and hover effects.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "plany_lekcji/plan1/README.md": "# 📅 Weekly Timetable 1 (`plan1`)\n\nA standard weekly school timetable layout with table headers, alternating row colors, and subject blocks.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "plany_lekcji/plan2/README.md": "# 📅 Extended School Timetable (`plan2`)\n\nAn extended school schedule template featuring lesson hours, classroom room assignments, subject tags, and overflow controls.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "plany_lekcji/README.md": "# 📅 Timetable & Schedule Layouts\n\nTemplates for school timetables and weekly schedules designed with HTML `<table>` structures and CSS styling.\n\n---\n\n## 📁 Sub-Projects\n\n1. **`plan1/` (`index.html`)**\n   - Clean, standard weekly timetable layout with table headers, alternating row colors, and subject blocks.\n2. **`plan2/` (`index.html`)**\n   - Extended school timetable with lesson hours, room allocations, subject tagging, and responsive table overflow.\n\n---\n\n## 🚀 How to Run\nOpen `plan1/index.html` or `plan2/index.html` directly in your browser.\n",
-  "strona_samouczek/README.md": "# 📚 Interactive HTML Tutorial & Tag Reference\n\nA multi-page educational web tutorial providing practical examples and explanations for essential HTML tags, typography, media embedding, and links.\n\n---\n\n## 📑 Included Topics & Pages\n\n- **`index.html`:** Main table of contents and navigation menu.\n- **`alt_i_start.html`:** Image `alt` attributes and basic page boilerplate.\n- **`cytaty.html`:** Blockquotes (`<blockquote>`), inline quotes (`<q>`), and citations.\n- **`hiperlacza.html`:** Anchor tags (`<a>`), relative vs absolute links, and target attributes.\n- **`ikona.html`:** Favicon integration and metadata tags.\n- **`linie_hr.html`:** Horizontal rules (`<hr>`) and custom divider styling.\n- **`multimedia.html`:** Audio (`<audio>`), video (`<video>`), and embedded media.\n- **`odsylacze.html`:** Bookmarks and in-page navigation anchors.\n- **`poczta.html`:** `mailto:` links and email integration.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` to explore all tutorial chapters.\n",
-  "strona_skra/strona_skra/README.md": "# 🏐 Skra Bełchatów Club Website (v1)\n\nA themed volleyball fan portal dedicated to PGE Skra Bełchatów with club news, roster tables, and photo highlights.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "strona_skra/strona_skra_2/README.md": "# 🏐 Skra Bełchatów Match Portal (v2)\n\nAn enhanced volleyball portal layout with fixture tables, match history, and multimedia previews.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "strona_skra/README.md": "# 🏐 PGE Skra Bełchatów Volleyball Fan Websites\n\nA collection of fan websites and club portals dedicated to the Polish volleyball team PGE Skra Bełchatów.\n\n---\n\n## 📁 Versions\n\n1. **`strona_skra/` (Version 1)**\n   - Classic fan page layout with team news, squad roster, and match information.\n2. **`strona_skra_2/` (Version 2)**\n   - Enhanced multi-page layout including player profiles (`atakujacy.html`, `rozgrywajacy.html`, `przyjmujacy.html`, `srodkowi.html`, `libero.html`), match results (`wyniki.html`), league table (`tabela.html`), and club history (`historia.html`).\n\n---\n\n## 🚀 How to Run\nOpen `strona_skra/index.html` or `strona_skra_2/index.html` in your browser.\n",
-  "strona_tutorial/README.md": "# 📖 Comprehensive HTML & CSS Tutorial\n\nA structured educational project showcasing fundamental HTML elements and CSS styling techniques.\n\n---\n\n## 📁 Project Structure\n\n* **`index.html`** — Main document containing structured HTML sections and interactive tag demos.\n* **`style.css`** — CSS stylesheet managing page layout, typography, colors, and responsive cards.\n* **`panda.jpg`** — Sample graphic asset used in image alignment demos.\n\n---\n\n## 🚀 How to Run\n\n### Method 1: Local Development Server (Recommended)\nBecause section 7 embeds a YouTube video iframe, running via HTTP protocol prevents `Error 153`:\n\n```bash\n# Using npm:\nnpm run dev\n# or using npx:\nnpx serve .\n# or using Python:\npython -m http.server 8000\n```\nOpen **[http://localhost:8000](http://localhost:8000)** in your browser.\n\n### Method 2: Direct File Open\nDouble-click `index.html` in your file explorer.\n\n---\n\n## 📑 Topics Covered\n\n1. Text formatting (bold, italic, underline)\n2. Text colors, sizing, and CSS classes\n3. Ordered and unordered lists (`<ol>`, `<ul>`, `<li>`)\n4. Data tables (`<table>`, `<tr>`, `<td>`, `<th>`)\n5. Interactive forms (inputs, selects, buttons)\n6. Images and alignment (`<img>`)\n7. Video embedding (`<iframe>`)\n8. Superscript and subscript (`<sup>`, `<sub>`)\n9. Blockquotes (`<blockquote>`)\n10. Horizontal dividers (`<hr>`)\n11. Buttons & interactions (`<button>`)\n12. Semantic layout containers (`<div>`, `<header>`, `<main>`)\n13. Preformatted text blocks (`<pre>`)\n14. Hyperlinks with target attributes (`<a>`)\n15. HTML5 Audio and Video players (`<audio>`, `<video>`)\n",
+  "README.md": "# 🌐 Galeria Projektów HTML i CSS\n\nInteraktywne portfolio i zbiór projektów edukacyjnych zbudowanych w czystym **HTML5** i **CSS3**.\n\nModuł zawiera samodzielny, nowoczesny **Eksplorator Drzewa Katalogów** (`index.html`), który pozwala uruchamiać i podglądać każdy projekt bezpośrednio w przeglądarce oraz pobierać poszczególne foldery jako archiwa `.zip`.\n\n---\n\n## 📂 Struktura Projektów\n\n| Katalog | Opis |\n|---|---|\n| 📁 `3_proste_zadania/` | Formularze danych, pola wyboru i układy kolorystyczne |\n| 📁 `formularze/` | Rozbudowane formularze HTML, sekcje `fieldset` i własne kontrolki |\n| 📁 `plany_lekcji/` | Szablony planów lekcji wykonane za pomocą tabel HTML i CSS Grid |\n| 📁 `strona_samouczek/` | Wielostronicowy interaktywny samouczek i ściągawka ze znaczników HTML |\n| 📁 `strona_skra/` | Strony kibicowskie klubu PGE Skra Bełchatów (v1 i v2) |\n| 📁 `strona_tutorial/` | Tutorial HTML/CSS prezentujący układy i osadzanie multimediów |\n| 📁 `strony_siatkowka/` | Strony meczowe i tabele ligowe związane z siatkówką |\n| 📁 `uklady/` | Techniki układów CSS (tabele vs divy, float, flexbox) |\n| 📁 `uklady_marquee/` | Dynamiczne animacje przewijania tekstu (marquee) |\n| 📁 `uklady_obrazek/` | Responsywne pozycjonowanie obrazów i kontenery graficzne |\n\n---\n\n## ✨ Funkcje\n\n- **🌳 Interaktywne drzewo katalogów:** Przeglądaj wszystkie foldery z możliwością rozwijania i zwijania (`+ Rozwiń` / `− Zwiń`).\n- **🚀 Uruchamianie jednym kliknięciem:** Bezpośrednie linki do każdej strony HTML.\n- **📦 Pobieranie jako ZIP:** Przycisk `📦 ZIP` przy każdym folderze pakuje i pobiera pliki po stronie przeglądarki.\n- **⚡ 100% statyczne i lekkie:** Zero zależności backendowych, czysty JavaScript, natychmiastowe ładowanie.\n",
+  "3_proste_zadania/Formularz z danymi/README.md": "# 📋 Zadanie 1: Formularz z danymi (`zad1.html`)\n\nKlasyczny formularz HTML zbierający dane osobowe użytkownika z wykorzystaniem podstawowych kontrolek i stylowania CSS.\n\n## 🚀 Jak uruchomić\nOtwórz `zad1.html` bezpośrednio w przeglądarce.\n",
+  "3_proste_zadania/Niebieskie/README.md": "# 💙 Zadanie 2: Układ strony — motyw niebieski (`zad2.html`)\n\nPrzejrzysty szablon strony internetowej z niebieskim motywem kolorystycznym prezentujący typografię i strukturę sekcji.\n\n## 🚀 Jak uruchomić\nOtwórz `zad2.html` bezpośrednio w przeglądarce.\n",
+  "3_proste_zadania/Zielone/README.md": "# 💚 Zadanie 3: Układ strony — motyw zielony (`zad3.html`)\n\nStrukturalny układ strony w zielonej kolorystyce skupiający się na semantycznych elementach i czytelnym rozmieszczeniu treści.\n\n## 🚀 Jak uruchomić\nOtwórz `zad3.html` bezpośrednio w przeglądarce.\n",
+  "3_proste_zadania/README.md": "# 📋 3 Proste Zadania z HTML i CSS\n\nZestaw trzech prostych ćwiczeń prezentujących formularze HTML, kontrolki wyboru oraz układy stron w różnych motywach kolorystycznych.\n\n## 📂 Zawarte zadania\n- **Formularz z danymi (`zad1.html`):** Formularz danych osobowych z polami tekstowymi i przyciskami wyboru.\n- **Niebieskie (`zad2.html`):** Strona o układzie z niebieskim motywem kolorystycznym.\n- **Zielone (`zad3.html`):** Strona o układzie z zielonym motywem kolorystycznym.\n\n## 🚀 Jak uruchomić\nOtwórz wybrany plik HTML bezpośrednio w przeglądarce.\n",
+  "formularze/README.md": "# 📝 Rozbudowane Formularze HTML5\n\nDemonstracja semantycznych elementów formularzy HTML5, walidacji pól wejściowych, sekcji `fieldset` oraz własnych kontrolek CSS.\n\n## 🚀 Jak uruchomić\nOtwórz `index.html` bezpośrednio w przeglądarce.\n",
+  "plany_lekcji/plan1/README.md": "# 📅 Plan Lekcji 1 (`plan1`)\n\nStandardowy tygodniowy plan lekcji z nagłówkami tabeli, czytelną siatką i naprzemiennym kolorowaniem wierszy.\n\n## 🚀 Jak uruchomić\nOtwórz `index.html` w przeglądarce.\n",
+  "plany_lekcji/plan2/README.md": "# 📅 Rozszerzony Plan Lekcji (`plan2`)\n\nRozbudowany szablon szkolnego planu lekcji uwzględniający godziny zajęć, sale lekcyjne i podział na dni tygodnia.\n\n## 🚀 Jak uruchomić\nOtwórz `index.html` w przeglądarce.\n",
+  "plany_lekcji/README.md": "# 📅 Plany Lekcji i Harmonogramy\n\nSzablony tygodniowych planów lekcji zaprojektowane przy użyciu tabel HTML (`<table>`) oraz stylowania CSS.\n\n## 📂 Warianty\n- **`plan1/`:** Standardowy tygodniowy plan lekcji z naprzemiennym kolorowaniem wierszy.\n- **`plan2/`:** Rozszerzony plan lekcji z godzinami zajęć i numerami sal.\n\n## 🚀 Jak uruchomić\nOtwórz `plan1/index.html` lub `plan2/index.html` w przeglądarce.\n",
+  "strona_samouczek/README.md": "# 📚 Interaktywny Samouczek HTML i Ściągawka\n\nWielostronicowy samouczek edukacyjny z praktycznymi przykładami najważniejszych znaczników HTML (hiperłącza, cytaty, multimedia, linie poziome, ikony, poczta i odsyłacze).\n\n## 🚀 Jak uruchomić\nOtwórz `index.html` w przeglądarce.\n",
+  "strona_skra/strona_skra/README.md": "# 🏐 Strona Klubu Skra Bełchatów (v1)\n\nTematyczna strona kibicowska poświęcona PGE Skra Bełchatów z informacjami o klubie, składzie i galerii.\n\n## 🚀 Jak uruchomić\nOtwórz główny plik HTML w przeglądarce.\n",
+  "strona_skra/strona_skra_2/README.md": "# 🏐 Portal Meczowy Skra Bełchatów (v2)\n\nRozbudowana wersja portalu siatkarskiego z tabelami rozgrywek, historią meczów i wielostronicową nawigacją.\n\n## 🚀 Jak uruchomić\nOtwórz główny plik HTML w przeglądarce.\n",
+  "strona_skra/README.md": "# 🏐 Strony Kibicowskie PGE Skra Bełchatów\n\nZestaw stron kibicowskich i portali poświęconych polskiemu klubowi siatkarskiemu PGE Skra Bełchatów (wersje v1 i v2).\n\n## 📂 Wersje\n- **`strona_skra/`:** Pierwsza wersja strony klubowej.\n- **`strona_skra_2/`:** Rozbudowana druga wersja portalu meczowego.\n",
+  "strona_tutorial/README.md": "# 📖 Kompletny Tutorial HTML i CSS\n\nUporządkowany projekt edukacyjny prezentujący podstawowe znaczniki HTML (nagłówki, listy, tabele, formularze, obrazy, cytaty, iframe, audio/wideo) oraz stylowanie CSS.\n\n## 🚀 Jak uruchomić\nOtwórz `index.html` w przeglądarce.\n",
   "strony_siatkowka/strona_siatkowka/README.md": "# 🏐 VolleyWorld — Polska vs Iran · MŚ 2018\n\nStrona zapowiedzi meczu siatkówki **Polska–Iran** na Mistrzostwach Świata 2018 w Bułgarii.\n\n---\n\n## ✨ Funkcje\n\n- 🔥 **Hero section** z animowaną planszą drużyn (Polska vs Iran), flagami i countdown do meczu\n- 💬 **Cytaty trenerów** — Vital Heynen (Polska) & Igor Kolaković (Iran) w stylowych kartach\n- 📊 **Forma przed meczem** — tabelka wyników obu drużyn\n- 🖼️ **Galeria multimedialna** — zdjęcie z meczu + wbudowany skrót wideo z YouTube\n- 🌑 **Premium dark mode** z animowanymi cząsteczkami w tle\n- 📱 **Pełna responsywność** — działa na mobile, tablecie i desktopie\n- ⚡ **Animacje scroll-in** i efekty hover na wszystkich elementach\n\n---\n\n## 🚀 Uruchomienie\n\n### Wymagania\n\n- [Node.js](https://nodejs.org/) w wersji 18+\n- npm (wbudowany z Node.js)\n\n### Instalacja i start\n\n```bash\n# Zainstaluj zależności (tylko raz)\nnpm install\n\n# Uruchom serwer deweloperski\nnpm run dev\n```\n\nStrona otworzy się automatycznie w przeglądarce pod adresem `http://localhost:5173`.\n\n> **Uwaga:** Strona musi działać przez lokalny serwer HTTP (nie przez `file://`), żeby skrót meczu z YouTube był widoczny. `npm run dev` uruchamia właśnie taki serwer.\n\n### Inne komendy\n\n```bash\n# Zbuduj wersję produkcyjną (do folderu /dist)\nnpm run build\n\n# Podgląd buildu produkcyjnego\nnpm run preview\n```\n\n---\n\n## 📁 Struktura projektu\n\n```\nstrona_siatkowka/\n├── index.html          # Główna strona HTML\n├── style.css           # Wszystkie style (vanilla CSS)\n├── mecz-polska-iran.jpg # Zdjęcie z meczu\n├── package.json        # Konfiguracja projektu i skrypty npm\n└── README.md           # Ten plik\n```\n\n---\n\n## 🛠️ Technologie\n\n| Technologia | Zastosowanie |\n|-------------|-------------|\n| HTML5       | Semantyczna struktura strony |\n| CSS3        | Animacje, Grid, Flexbox, Custom Properties |\n| Vanilla JS  | Scroll-in animations (IntersectionObserver), parallax |\n| Vite        | Lokalny serwer deweloperski |\n| Google Fonts | Montserrat, Oswald, Inter |\n\n---\n\n## 🎨 Paleta kolorów\n\n| Nazwa | Wartość | Użycie |\n|-------|---------|--------|\n| `--polish-red` | `#dc143c` | Akcent Polski, CTA, cytaty |\n| `--iran-green` | `#009a44` | Akcent Iranu, cytaty |\n| `--accent-gold` | `#ffd700` | VS badge, czas meczu, gwiazdki |\n| `--dark-bg` | `#080d14` | Tło całej strony |\n| `--dark-card` | `#0f1724` | Tło kart z treścią |\n\n---\n\n## 📰 Źródło treści\n\nTreść artykułu pochodzi z serwisu [Sportowe Fakty WP](https://sportowefakty.wp.pl/siatkowka).  \nSkrót meczu dostępny na [YouTube](https://www.youtube.com/watch?v=FftbsHVUxxE).\n\n---\n\n*Projekt stworzony jako demonstracja technik nowoczesnego web designu.*\n",
-  "strony_siatkowka/strona_siatkowka_1/README.md": "# 🏐 Volleyball Match Showcase (Poland vs Iran)\n\nA match preview layout with squad rosters, player stats, and game details.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "strony_siatkowka/strona_siatkowka_2/README.md": "# 🏐 Netherlands Volleyball Team & Tournament Hub\n\nA multi-page national team portal featuring player biographies, tournament tables (Group A, B, C), and game recaps.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "strony_siatkowka/README.md": "# 🏐 Volleyball Tournament & Team Websites\n\nDemonstrations of sports team websites, tournament standing tables, match previews, and photo galleries.\n\n---\n\n## 📁 Sub-Projects\n\n1. **`strona_siatkowka/`**\n   - Match summary and team lineup showcase for international matches (Poland vs Iran).\n2. **`strona_siatkowka_2/`**\n   - Multi-page tournament layout covering national teams (e.g. Netherlands national volleyball team), player spotlights (Nimir Abdel-Aziz), group standings (Group A, B, C), and schedule tables.\n\n---\n\n## 🚀 How to Run\nOpen `strona_siatkowka/index.html` or `strona_siatkowka_2/index.html` in your browser.\n",
-  "uklady/example/README.md": "# 📐 Multi-Page Layout Example 1\n\nA multi-page website template (`index.html`, `onas.html`, `kontakt.html`) with header navigation, sidebar panels, and styled content containers.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "uklady/example2/README.md": "# 📐 Multi-Page Layout Example 2\n\nA fluid website layout featuring responsive columns, navigation bar, and structured content sections.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "uklady/tabele_i_divy/README.md": "# 📐 Tables vs Divs Layout Comparison\n\nA direct comparison of page layouts built using traditional HTML tables (`tabele.html`) vs modern CSS divs and positioning (`divy.html`).\n\n## 🚀 How to Run\nOpen `tabele.html` or `divy.html` in your web browser.\n",
-  "uklady/README.md": "# 📐 CSS Layout Techniques & Comparative Studies\n\nA comparative study and practical implementations of fundamental web page layouts, contrasting classic CSS techniques with modern block structures.\n\n---\n\n## 📁 Sub-Projects\n\n1. **`example/`**\n   - Multi-page semantic layout (`index.html`, `onas.html`, `kontakt.html`) with header navigation, sidebar panels, and styled content containers.\n2. **`example2/`**\n   - Responsive multi-page template with navigation bar, fluid content areas, and footer elements.\n3. **`tabele_i_divy/`**\n   - **`tabele.html`:** Classic table-based layout (`<table>`).\n   - **`divy.html`:** Modern CSS block & div-based layout (`<div>`, floats, and box-sizing).\n\n---\n\n## 🚀 How to Run\nOpen `example/index.html`, `example2/index.html`, or `tabele_i_divy/divy.html` in your browser.\n",
-  "uklady_marquee/uklad_1/README.md": "# 🎞️ Scrolling Marquee Layout 1\n\nDemonstrating horizontal text tickers, continuous scrolling banners, and animation speed controls.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "uklady_marquee/uklad_2/README.md": "# 🎞️ Scrolling Marquee Layout 2\n\nAn extended demonstration of multi-directional marquee scrolling, embedded images, and speed parameters.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "uklady_marquee/README.md": "# 🎞️ Dynamic Marquee & Scrolling Animations\n\nDemonstrating horizontal content scrolling, ticker animations, and dynamic marquee behavior using HTML and CSS.\n\n---\n\n## ✨ Features\n- Text ticker and animated banner effects.\n- Image integration and loop animation timing controls.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "uklady_obrazek/uklad_1/README.md": "# 🖼️ Image Alignment Layout 1\n\nDemonstrating float-based image positioning with right-side text wrapping and responsive margins.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "uklady_obrazek/uklad_2/README.md": "# 🖼️ Image Alignment Layout 2\n\nDemonstrating centered images, decorative frame borders, and responsive image containers.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "uklady_obrazek/uklad_3/README.md": "# 🖼️ Image Alignment Layout 3\n\nDemonstrating left-floated image layout with adjacent paragraph flow, caption styling, and clearfixes.\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n",
-  "uklady_obrazek/README.md": "# 🖼️ Image Alignment & Graphic Container Layouts\n\nDemonstrates responsive image positioning, text wrapping (`float`, `clear`), aspect ratio maintenance, and decorative container styling with CSS.\n\n---\n\n## ✨ Features\n- Floating images with adjacent text wrapping.\n- Custom border radiuses, shadows, and responsive margins.\n- Clean typography and structured paragraph flow.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n"
+  "strony_siatkowka/strona_siatkowka_1/README.md": "# 🏐 Zapowiedź Meczu Siatkówki (Polska vs Iran)\n\nStrona meczowa ze składami drużyn, statystykami zawodników oraz szczegółami spotkania.\n\n## 🚀 Jak uruchomić\nOtwórz główny plik HTML w przeglądarce.\n",
+  "strony_siatkowka/strona_siatkowka_2/README.md": "# 🏐 Portal Reprezentacji Holandii w Siatkówce\n\nWielostronicowy portal reprezentacji z biografiami zawodników, wynikami turniejowymi i galerią.\n\n## 🚀 Jak uruchomić\nOtwórz główny plik HTML w przeglądarce.\n",
+  "strony_siatkowka/README.md": "# 🏐 Strony Siatkarskie i Turniejowe\n\nZbiór stron poświęconych drużynom siatkarskim, zapowiedziom meczów oraz tabelom turniejowym.\n\n## 📂 Projekty\n- **`strona_siatkowka/`:** VolleyWorld — zapowiedź meczu Polska vs Iran (MŚ 2018).\n- **`strona_siatkowka_1/`:** Prezentacja meczu Polska vs Iran ze składami.\n- **`strona_siatkowka_2/`:** Portal reprezentacji Holandii w siatkówce.\n",
+  "uklady/example/README.md": "# 📐 Przykład Układu Wielostronicowego 1\n\nSzablon wielostronicowej witryny (`index.html`, `onas.html`, `kontakt.html`) ze wspólnym nagłówkiem, nawigacją i stopką.\n\n## 🚀 Jak uruchomić\nOtwórz `index.html` w przeglądarce.\n",
+  "uklady/example2/README.md": "# 📐 Przykład Układu Wielostronicowego 2\n\nElastyczny układ strony z kolumnami, paskiem nawigacji i uporządkowanymi sekcjami treści.\n\n## 🚀 Jak uruchomić\nOtwórz `index.html` w przeglądarce.\n",
+  "uklady/tabele_i_divy/README.md": "# 📐 Porównanie Układów: Tabele vs Divy\n\nBezpośrednie porównanie klasycznego układu strony zbudowanego na tabelach HTML z nowoczesnym układem opartym na kontenerach `div` i CSS.\n",
+  "uklady/README.md": "# 📐 Techniki Układów CSS i Porównania\n\nPraktyczne przykłady różnych metod budowania układów stron internetowych: tradycyjne tabele, elementy `div`, `float` oraz układy wielostronicowe.\n",
+  "uklady_marquee/uklad_1/README.md": "# 🎞️ Układ Przewijany (Marquee) 1\n\nDemonstracja przewijanych pasków tekstowych i płynnych banerów z różną prędkością animacji.\n",
+  "uklady_marquee/uklad_2/README.md": "# 🎞️ Układ Przewijany (Marquee) 2\n\nRozszerzony przykład wielokierunkowego przewijania tekstu oraz osadzonych grafik.\n",
+  "uklady_marquee/README.md": "# 🎞️ Animacje Przewijania Tekstu (Marquee)\n\nPrzykłady poziomego i wielokierunkowego przewijania tekstu oraz banerów informacyjnych.\n",
+  "uklady_obrazek/uklad_1/README.md": "# 🖼️ Układ z Obrazkiem 1\n\nPozycjonowanie obrazka z opływaniem tekstu z boku i responsywnym marginesem.\n",
+  "uklady_obrazek/uklad_2/README.md": "# 🖼️ Układ z Obrazkiem 2\n\nWyśrodkowane obrazy z dekoracyjnymi ramkami i kontenerami graficznymi.\n",
+  "uklady_obrazek/uklad_3/README.md": "# 🖼️ Układ z Obrazkiem 3\n\nObraz wyrównany do lewej krawędzi z opływającym akapitem i podpisem.\n",
+  "uklady_obrazek/README.md": "# 🖼️ Wyrównywanie Obrazków i Kontenery Graficzne\n\nPrzykłady pozycjonowania obrazów w tekście, opływania (`float`), centrowania oraz ramek dekoracyjnych.\n"
 };
     const expandedFolders = new Set();
     let currentFilter = '';
@@ -3095,16 +3119,16 @@
         return;
       }
 
-      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>';
+      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>';
 
       try {
         const res = await fetch(encodeURI(filePath));
-        if (!res.ok) throw new Error('Could not load README');
+        if (!res.ok) throw new Error('Nie udało się wczytać README');
         const text = await res.text();
         currentPreviewRawText = text;
         bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
       } catch (err) {
-        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Failed to load README. You can download the file.</div>';
+        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Nie udało się wczytać README. Możesz pobrać plik.</div>';
       }
     }
 
@@ -3115,7 +3139,7 @@
     function copyPreviewContent() {
       if (currentPreviewRawText) {
         navigator.clipboard.writeText(currentPreviewRawText);
-        showToast('README content copied!', '📋', 2500);
+        showToast('Skopiowano treść README!', '📋', 2500);
       }
     }
 
@@ -3161,20 +3185,20 @@
       }
 
       if (typeof JSZip === 'undefined') {
-        alert('JSZip library is not loaded yet.');
+        alert('Biblioteka JSZip nie została jeszcze załadowana.');
         return;
       }
 
       const files = getFolderFiles(folderPath);
       if (files.length === 0) {
-        showToast('No files to package in this folder.', '⚠️', 3000);
+        showToast('Brak plików do spakowania w tym folderze.', '⚠️', 3000);
         return;
       }
 
       const btn = event ? event.currentTarget : null;
       if (btn) btn.classList.add('loading');
 
-      showToast(`Packaging ${files.length} files for "${folderName}"...`, '⏳', 0);
+      showToast(`Pakowanie ${files.length} plików dla "${folderName}"...`, '⏳', 0);
 
       try {
         const zip = new JSZip();
@@ -3186,18 +3210,18 @@
           
           try {
             const response = await fetch(encodeURI(filePath));
-            if (!response.ok) throw new Error(`Failed to fetch ${filePath}`);
+            if (!response.ok) throw new Error(`Nie udało się pobrać ${filePath}`);
             const blob = await response.blob();
             folderZip.file(subPath, blob);
             addedCount++;
           } catch (fetchErr) {
-            console.warn('Warning fetching file:', filePath, fetchErr);
+            console.warn('Ostrzeżenie podczas pobierania pliku:', filePath, fetchErr);
             folderZip.file(subPath, `/* ${subPath} */`);
             addedCount++;
           }
         }
 
-        showToast(`Generating ${folderName}.zip...`, '⚙️', 0);
+        showToast(`Generowanie ${folderName}.zip...`, '⚙️', 0);
         const zipBlob = await zip.generateAsync({ type: 'blob' });
 
         const downloadUrl = URL.createObjectURL(zipBlob);
@@ -3210,10 +3234,10 @@
         
         setTimeout(() => URL.revokeObjectURL(downloadUrl), 15000);
 
-        showToast(`Downloaded ${folderName}.zip (${addedCount} files)!`, '✅', 3500);
+        showToast(`Pobrano ${folderName}.zip (${addedCount} plików)!`, '✅', 3500);
       } catch (err) {
-        console.error('Error creating ZIP:', err);
-        showToast('Failed to create ZIP archive.', '❌', 3000);
+        console.error('Błąd podczas tworzenia ZIP:', err);
+        showToast('Nie udało się utworzyć archiwum ZIP.', '❌', 3000);
       } finally {
         if (btn) btn.classList.remove('loading');
       }
@@ -3267,11 +3291,11 @@
                 <span class="node-name">${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <div class="action-group">
-                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Download as ZIP">
+                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Pobierz jako ZIP">
                       📦 ZIP
                     </button>
-                    ${readmeChild ? `<button class="readme-badge" onclick="openReadmeModal('${readmeChild.path.replace(/'/g, "\\'")}', '${readmeChild.name.replace(/'/g, "\\'")}', event)" title="View README documentation">📝 README</button>` : ''}
-                    ${node.mainHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safeMain}', event)">▶ Open</button>` : ''}
+                    ${readmeChild ? `<button class="readme-badge" onclick="openReadmeModal('${readmeChild.path.replace(/'/g, "\\'")}', '${readmeChild.name.replace(/'/g, "\\'")}', event)" title="Zobacz dokumentację README">📝 README</button>` : ''}
+                    ${node.mainHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safeMain}', event)">▶ Otwórz</button>` : ''}
                   </div>
                 </div>
               </div>
@@ -3305,8 +3329,8 @@
                 <span class="node-name">${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <span class="file-size">${formatSize(node.size)}</span>
-                  ${isReadme ? `<button class="readme-badge" onclick="openReadmeModal('${safePath}', '${safeName}', event)" title="View README documentation">📝 README</button>` : ''}
-                  ${isHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safePath}', event)">🚀 Launch</button>` : ''}
+                  ${isReadme ? `<button class="readme-badge" onclick="openReadmeModal('${safePath}', '${safeName}', event)" title="Zobacz dokumentację README">📝 README</button>` : ''}
+                  ${isHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safePath}', event)">🚀 Uruchom</button>` : ''}
                 </div>
               </div>
             </div>
@@ -3321,7 +3345,7 @@
       const filtered = filterTreeNodes(TREE_DATA, currentFilter);
       
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-search">🔍 No files or folders match "${escapeHtml(currentFilter)}"</div>`;
+        container.innerHTML = `<div class="empty-search">🔍 Brak plików lub folderów pasujących do "${escapeHtml(currentFilter)}"</div>`;
       } else {
         container.innerHTML = `<div class="tree-container">${renderTree(filtered)}</div>`;
       }

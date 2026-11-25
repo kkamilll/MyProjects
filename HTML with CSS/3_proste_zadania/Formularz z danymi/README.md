@@ -1,6 +1,6 @@
-# 📋 Task 1: Personal Data Form (`zad1.html`)
+# 📋 Zadanie 1: Formularz z danymi (`zad1.html`)
 
-A classic HTML form layout capturing personal information with custom input styling, radio options, dropdown selects, and graphic elements.
+Klasyczny formularz HTML zbierający dane osobowe użytkownika z wykorzystaniem podstawowych kontrolek i stylowania CSS.
 
-## 🚀 How to Run
-Open `zad1.html` in any web browser.
+## 🚀 Jak uruchomić
+Otwórz `zad1.html` bezpośrednio w przeglądarce.

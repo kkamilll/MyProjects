@@ -25,47 +25,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt2 = $conn->prepare("UPDATE users SET password=? WHERE id=?");
             $stmt2->bind_param("si", $hashed_new_password, $userId);
             $stmt2->execute();
-            $success_message = "Password updated successfully!";
+            $success_message = "Hasło zostało pomyślnie zmienione!";
         } else {
-            $error_message = "Invalid current password or passwords do not match.";
+            $error_message = "Nieprawidłowe obecne hasło lub nowe hasła nie są identyczne.";
         }
     } else {
-        $error_message = "User not found.";
+        $error_message = "Nie znaleziono użytkownika.";
     }
 }
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/style.css">
-    <title>Change Password</title>
+    <title>Zmiana hasła</title>
 </head>
 <body>
     <div class="container">
-        <h2>Change Password</h2>
-        <a href="home.php">Back to Home</a>
+        <h2>Zmiana hasła</h2>
+        <a href="home.php">Powrót do listy</a>
 
         <form action="change_password.php" method="post">
-            <label for="current_password">Current Password:</label>
-            <input type="password" name="current_password" required>
+            <label for="current_password">Obecne hasło:</label>
+            <input type="password" id="current_password" name="current_password" required>
 
-            <label for="new_password">New Password:</label>
-            <input type="password" name="new_password" required>
+            <label for="new_password">Nowe hasło:</label>
+            <input type="password" id="new_password" name="new_password" required>
 
-            <label for="confirm_password">Confirm Password:</label>
-            <input type="password" name="confirm_password" required>
+            <label for="confirm_password">Powtórz nowe hasło:</label>
+            <input type="password" id="confirm_password" name="confirm_password" required>
 
-            <button type="submit">Change Password</button>
+            <button type="submit">Zmień hasło</button>
         </form>
 
         <?php
         if (isset($success_message)) {
-            echo "<p class='success'>$success_message</p>";
+            echo "<p class='success'>" . htmlspecialchars($success_message, ENT_QUOTES, 'UTF-8') . "</p>";
         } elseif (isset($error_message)) {
-            echo "<p class='error'>$error_message</p>";
+            echo "<p class='error'>" . htmlspecialchars($error_message, ENT_QUOTES, 'UTF-8') . "</p>";
         }
         ?>
     </div>

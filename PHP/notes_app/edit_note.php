@@ -1,53 +1,67 @@
 <?php
 session_start();
-include 'db_connection.php';
+include 'config/db_connection.php';
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+
+$userId = (int)$_SESSION['user_id'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $noteId = $_POST['note_id'];
-    $newTopic = $_POST['new_topic'];
-    $newContent = $_POST['new_content'];
+    $noteId = isset($_POST['note_id']) ? (int)$_POST['note_id'] : 0;
+    $newTopic = $_POST['new_topic'] ?? '';
+    $newContent = $_POST['new_content'] ?? '';
 
-    $stmt = $conn->prepare("UPDATE notes SET topic=?, content=?, modified_at=NOW() WHERE id=?");
-    $stmt->bind_param("ssi", $newTopic, $newContent, $noteId);
+    $stmt = $conn->prepare("UPDATE notes SET topic = ?, content = ?, modified_at = NOW() WHERE id = ? AND user_id = ?");
+    $stmt->bind_param("ssii", $newTopic, $newContent, $noteId, $userId);
     $stmt->execute();
     header("Location: home.php");
+    exit();
 }
 
 if (isset($_GET['id'])) {
-    $noteId = $_GET['id'];
-    $stmt = $conn->prepare("SELECT * FROM notes WHERE id=?");
-    $stmt->bind_param("i", $noteId);
+    $noteId = (int)$_GET['id'];
+    $stmt = $conn->prepare("SELECT * FROM notes WHERE id = ? AND user_id = ?");
+    $stmt->bind_param("ii", $noteId, $userId);
     $stmt->execute();
     $noteResult = $stmt->get_result();
     $note = $noteResult->fetch_assoc();
+
+    if (!$note) {
+        header("Location: home.php");
+        exit();
+    }
 } else {
     header("Location: home.php");
+    exit();
 }
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Edit Note</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Edytuj notatkę</title>
 </head>
 <body>
     <div class="container">
-        <h2>Edit Note</h2>
-        <a href="home.php">Back to Home</a>
+        <h2>Edytuj notatkę</h2>
+        <a href="home.php">Powrót do listy</a>
 
         <form action="edit_note.php" method="post">
             <input type="hidden" name="note_id" value="<?php echo $noteId; ?>">
 
-            <label for="new_topic">New Topic:</label>
-            <input type="text" name="new_topic" value="<?php echo htmlspecialchars($note['topic'] ?? ''); ?>" required>
+            <label for="new_topic">Nowy tytuł:</label>
+            <input type="text" id="new_topic" name="new_topic" value="<?php echo htmlspecialchars($note['topic'], ENT_QUOTES, 'UTF-8'); ?>" required>
 
-            <label for="new_content">New Content:</label>
-            <textarea name="new_content" required><?php echo htmlspecialchars($note['content'] ?? ''); ?></textarea>
+            <label for="new_content">Nowa treść:</label>
+            <textarea id="new_content" name="new_content" required><?php echo htmlspecialchars($note['content'], ENT_QUOTES, 'UTF-8'); ?></textarea>
 
-            <button type="submit">Save Changes</button>
+            <button type="submit">Zapisz zmiany</button>
         </form>
     </div>
 </body>

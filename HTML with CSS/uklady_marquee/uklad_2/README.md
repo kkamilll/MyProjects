@@ -1,6 +1,3 @@
-# 🎞️ Scrolling Marquee Layout 2
+# 🎞️ Układ Przewijany (Marquee) 2
 
-An extended demonstration of multi-directional marquee scrolling, embedded images, and speed parameters.
-
-## 🚀 How to Run
-Open `index.html` in your web browser.
+Rozszerzony przykład wielokierunkowego przewijania tekstu oraz osadzonych grafik.

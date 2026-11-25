@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JavaScript Projects Explorer</title>
+  <title>Eksplorator Projektów JavaScript</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -97,6 +97,29 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
     }
 
     .status-dot {
@@ -677,24 +700,25 @@
     <header>
       <div class="header-banner">
         <div class="logo-group">
+          <a href="../index.html" class="back-btn" title="Powrót do głównego menu">← Menu</a>
           <div class="status-dot"></div>
-          <div class="header-title">JAVASCRIPT PROJECTS</div>
+          <div class="header-title">PROJEKTY JAVASCRIPT</div>
         </div>
 
         <div class="toolbar">
           <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input type="text" id="filter-input" placeholder="Search files..." autocomplete="off">
+            <input type="text" id="filter-input" placeholder="Szukaj plików..." autocomplete="off">
           </div>
           <div class="btn-group">
-            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Section Documentation">
+            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Dokumentacja sekcji">
               <span class="icon-sym">📝</span> README
             </button>
-            <button class="tool-btn" id="expand-all-btn" title="Expand all folders">
-              <span class="icon-sym">+</span> Expand
+            <button class="tool-btn" id="expand-all-btn" title="Rozwiń wszystkie foldery">
+              <span class="icon-sym">+</span> Rozwiń
             </button>
-            <button class="tool-btn" id="collapse-all-btn" title="Collapse all folders">
-              <span class="icon-sym">−</span> Collapse
+            <button class="tool-btn" id="collapse-all-btn" title="Zwiń wszystkie foldery">
+              <span class="icon-sym">−</span> Zwiń
             </button>
           </div>
         </div>
@@ -718,20 +742,20 @@
           </div>
         </div>
         <div class="preview-controls">
-          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Copy</button>
-          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Download</a>
-          <button class="tool-btn" onclick="closePreviewModal()">❌ Close</button>
+          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Kopiuj</button>
+          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Pobierz</a>
+          <button class="tool-btn" onclick="closePreviewModal()">❌ Zamknij</button>
         </div>
       </div>
       <div class="preview-body" id="previewBody">
-        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>
+        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>
       </div>
     </div>
   </div>
 
   <div id="zip-toast">
     <span id="zip-toast-icon">📦</span>
-    <span id="zip-toast-text">Preparing ZIP archive...</span>
+    <span id="zip-toast-text">Przygotowywanie archiwum ZIP...</span>
   </div>
 
   <script>
@@ -748,28 +772,28 @@
         "name": "index.html",
         "type": "file",
         "path": "kalkulator/index.html",
-        "size": 4533,
+        "size": 1443,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-22T11:23:45.040Z"
+        "mtime": "2026-11-25T22:19:54.239Z"
       },
       {
         "name": "README.md",
         "type": "file",
         "path": "kalkulator/README.md",
-        "size": 1939,
+        "size": 1343,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-22T10:59:59.440Z"
+        "mtime": "2026-11-25T22:25:40.189Z"
       },
       {
         "name": "script.js",
         "type": "file",
         "path": "kalkulator/script.js",
-        "size": 7383,
+        "size": 7432,
         "ext": ".js",
         "isHtml": false,
-        "mtime": "2026-06-29T20:32:42.005Z"
+        "mtime": "2026-11-25T22:19:54.372Z"
       },
       {
         "name": "styles.css",
@@ -830,10 +854,10 @@
         "name": "README.md",
         "type": "file",
         "path": "proste_zadania/README.md",
-        "size": 823,
+        "size": 750,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:20:08.326Z"
+        "mtime": "2026-11-25T22:25:41.025Z"
       },
       {
         "name": "Zadania.txt",
@@ -1220,10 +1244,10 @@
                 "name": "fontello-embedded.css",
                 "type": "file",
                 "path": "strona_kurs/font/css1/fontello-embedded.css",
-                "size": 12007,
+                "size": 12011,
                 "ext": ".css",
                 "isHtml": false,
-                "mtime": "2019-02-11T08:50:58.000Z"
+                "mtime": "2026-11-25T22:19:54.429Z"
               },
               {
                 "name": "fontello-ie7-codes.css",
@@ -1247,10 +1271,10 @@
                 "name": "fontello.css",
                 "type": "file",
                 "path": "strona_kurs/font/css1/fontello.css",
-                "size": 1791,
+                "size": 1798,
                 "ext": ".css",
                 "isHtml": false,
-                "mtime": "2019-02-11T08:50:58.000Z"
+                "mtime": "2026-11-25T22:19:54.482Z"
               }
             ]
           },
@@ -1496,10 +1520,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_kurs/README.md",
-        "size": 1321,
+        "size": 885,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:20:12.856Z"
+        "mtime": "2026-11-25T22:25:42.002Z"
       },
       {
         "name": "s.css",
@@ -1569,10 +1593,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_test/README.md",
-        "size": 501,
+        "size": 447,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:20:17.559Z"
+        "mtime": "2026-11-25T22:25:42.820Z"
       },
       {
         "name": "script.js",
@@ -1596,11 +1620,11 @@
   }
 ];
     const README_DATA = {
-  "README.md": "# ⚡ JavaScript Projects Explorer\n\n> **My personal collection of JavaScript projects, featured in an interactive directory tree explorer with live previews.**\n\n---\n\n## 🚀 Overview\n\nWelcome to my personal collection of **JavaScript projects**, web applications, and interactive coding exercises! This repository brings together a variety of JavaScript implementations—ranging from practical DOM exercises and algorithmic tasks to full-featured interactive web apps—all organized within a custom **interactive directory tree explorer**.\n\nWith this explorer, you can effortlessly browse the codebase, inspect JavaScript logic alongside HTML/CSS, and preview every application live in real time directly in your browser.\n\n---\n\n## ✨ Key Features of the Explorer\n\n- 🌳 **Interactive Directory Tree:** Browse through all JavaScript project folders and files with a fast, collapsible tree view.\n- 👁️ **Live Interactive Previews:** Instant inline iframe preview to interact with every JavaScript application and script live.\n- 💻 **Source Code Inspector:** Inspect JavaScript (`.js`), HTML, and CSS source code with syntax formatting.\n- 🔍 **Instant Search & Filter:** Quickly filter through exercises, scripts, and components.\n- 🎨 **Modern Dark UI:** Sleek glassmorphism dark theme designed with CSS variables and custom typography.\n- ⚡ **Zero Setup Required:** Pure client-side explorer—open and run directly in any modern browser without heavy toolchains.\n\n---\n\n## 📂 Repository Structure & Projects\n\n```\nJAVASCRIPT/\n├── 📁 kalkulator/          # Modern Glassmorphic Web Calculator (OOP JavaScript)\n├── 📁 proste_zadania/      # Practical JS & DOM manipulation exercises (1.html, 2.html, 3.html, ...)\n├── 📁 strona_kurs/         # Multi-page multimedia web course & educational portal\n├── 📁 strona_test/         # Interactive test & sandbox JavaScript project\n├── 📄 index.html           # Main Directory Tree Explorer & Live Preview Dashboard\n├── 📄 app.js               # Core frontend JavaScript logic for the explorer UI\n├── 📄 style.css            # Dark mode & glassmorphic styling\n├── 📄 generate_tree.js     # Node.js scanner script to index and generate the project tree\n├── 📄 tree_data.json       # Generated metadata and structure of all projects\n└── 📄 package.json         # Project metadata and npm scripts\n```\n\n---\n\n## 🌟 Featured JavaScript Projects\n\n### 1. 🧮 [Modern Calculator Pro](./kalkulator/index.html) (`/kalkulator`)\n- **Description:** An elegant, glassmorphic web calculator engineered with clean Object-Oriented JavaScript.\n- **Highlights:**\n  - `Calculator` ES6 class architecture.\n  - Comprehensive keyboard event handling & state management.\n  - Dynamic display font scaling and precision rounding logic.\n  - Zero-division error handling and boundary limits.\n\n### 2. 📝 [JavaScript & DOM Practice Tasks](./proste_zadania/index.html) (`/proste_zadania`)\n- **Description:** A series of targeted JavaScript exercises focusing on core concepts and DOM interactions.\n- **Highlights:**\n  - Event listeners, event bubbling, and dynamic DOM rendering.\n  - Form validation and input processing.\n  - Fundamental algorithmic tasks and logic building.\n\n### 3. 🎓 [Web Course Portal](./strona_kurs/index.html) (`/strona_kurs`)\n- **Description:** A multi-page educational web portal integrating interactive JavaScript components and media.\n- **Highlights:** Dynamic interactive elements, fractal rendering, galleries, and form handling.\n\n### 4. 🧪 [Interactive Sandbox & Test Page](./strona_test/index.html) (`/strona_test`)\n- **Description:** A dedicated testing ground for prototyping new JavaScript behaviors, DOM utilities, and animations.\n\n---\n\n## 🛠️ Tech Stack\n\n- **Core Logic:** Pure Vanilla JavaScript (ES6+)\n- **Markup & Styling:** HTML5, CSS3 (CSS Grid, Flexbox, Glassmorphism, CSS Custom Properties)\n- **Fonts & Libraries:** Google Fonts (*Inter*, *Fira Code*), JSZip\n- **Automation / Scripting:** Node.js (`generate_tree.js` for project structure indexing)\n\n---\n\n## ⚡ Quick Start & Usage\n\n### 1. Open Directly in Browser\nYou can run the explorer immediately without installing any dependencies:\n\n```powershell\n# Windows PowerShell:\nstart index.html\n```\n\nOr open individual JavaScript projects directly (e.g. `start kalkulator/index.html`).\n\n### 2. Optional: Run with a Local Static Server\nIf you prefer running through a local development server:\n\n```bash\n# Using npx serve:\nnpx serve .\n\n# Or using Python:\npython -m http.server 3000\n```\n\n### 3. Update the Project Tree\nWhenever you add new JavaScript projects, tasks, or files, update the explorer metadata:\n\n```bash\nnpm run scan\n# or\nnpm run build\n```\n\nThis executes `node generate_tree.js` and refreshes `tree_data.json` and the explorer interface.\n\n---\n\n## 📜 Available Scripts\n\n| Command | Action |\n|---|---|\n| `npm run scan` | Scans directories and updates `tree_data.json` & `index.html` |\n| `npm run build` | Alias for `npm run scan` |\n\n---\n\n## 📄 License\n\nThis repository is licensed under the [ISC License](./package.json).\n",
-  "kalkulator/README.md": "# 🧮 Modern Calculator Pro\n\nA sleek, elegant web calculator featuring Glassmorphism styling, full keyboard navigation support, and dynamic font scaling.\n\n---\n\n## 🖥️ Live Preview\nOpen `index.html` directly in your browser — zero setup or dependencies required.\n\n---\n\n## ✨ Features\n\n- **Core Operations:** Addition, subtraction, multiplication, and division.\n- **Keyboard Navigation:** Complete hands-free keyboard support.\n- **Dynamic Font Scaling:** Digits auto-scale down dynamically as equation length increases.\n- **Precision Rounding:** Results rounded up to 6 decimal places with clean zero-stripping.\n- **Safety Guards:**\n  - Division by zero prevention (`Error: / 0`).\n  - Decimal point validation (prevents duplicate dots).\n  - 12-character display capacity limit.\n  - Overflow safety for large numerical values.\n- **Smart Operator Switching:** Changing operators before entering the second operand replaces the active operator without calculating prematurely.\n- **Glassmorphism UI:** Modern frosted glass backdrop filter.\n\n---\n\n## ⌨️ Keyboard Shortcuts\n\n| Key | Action |\n|---|---|\n| `0`–`9`, `.` | Input digit / decimal point |\n| `+`, `-`, `*`, `/` | Select operation |\n| `Enter` or `=` | Calculate result |\n| `Backspace` | Delete last character |\n| `Escape` | Clear all (AC) |\n\n---\n\n## 📁 File Structure\n\n```text\nkalkulator/\n├── index.html   # Calculator HTML structure\n├── styles.css   # Styles (Glassmorphism, animations, responsive design)\n├── script.js    # Calculator logic (OOP Calculator class)\n└── README.md    # Documentation\n```\n\n---\n\n## 🛠️ Tech Stack\n\n- **HTML5:** Semantic markup\n- **CSS3:** Glassmorphism, CSS Grid, custom properties (`--var`)\n- **Vanilla JavaScript:** ES6 `Calculator` class, DOM event handling\n\n---\n\n## 🚀 How to Run\n\n```bash\n# Simply launch in your default browser:\nstart index.html\n```\nOr drag and drop `index.html` into any web browser window.\n",
-  "proste_zadania/README.md": "# ⚡ JavaScript & DOM Manipulation Practice Tasks\n\nA collection of targeted algorithmic exercises, input handlers, and interactive DOM manipulation challenges written in Vanilla JavaScript.\n\n---\n\n## 📁 Included Exercises\n\n- **`index.html`:** Quick launcher dashboard linking to all exercises with problem statements and notes.\n- **`1.html` (Exercise 1):** DOM event handling, conditional logic, and element styling via JavaScript.\n- **`2.html` (Exercise 2):** Array processing, string manipulations, loops, and dynamic list generation.\n- **`3.html` (Exercise 3):** User input processing, validation, and real-time computation.\n- **`Zadania.txt`:** Original task requirements and algorithmic problem descriptions.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` (or `1.html`, `2.html`, `3.html`) directly in your web browser.\n",
-  "strona_kurs/README.md": "# 🎓 Web Development Course & Multimedia Portal\n\nA comprehensive, multi-page educational web portal integrating interactive JavaScript components, multimedia galleries, timer scripts, fractal visualizations, and modular CSS.\n\n---\n\n## 📑 Portal Pages & Modules\n\n- **`index.html`:** Main portal hub with navigation and course module overviews.\n- **`glowna.html`:** Homepage featuring course introduction, timer widgets, and interactive panels.\n- **`demo.html`:** Interactive interactive components and demonstrations.\n- **`pierwsza.html` / `druga.html` / `trzecia.html`:** Course lecture notes and structured assignments.\n- **`fraktale.html`:** Dynamic fractal renderings and graphic computations.\n- **`fotomontaz.html` & `zdjecia.html`:** Multimedia galleries with custom hover transitions.\n- **`film.html`:** Video player integration with custom player controls.\n- **`tabela.html`:** Interactive data tables and schedule views.\n- **`kontakt.html`:** Contact form with live client-side validation logic.\n\n---\n\n## 🛠️ Assets & Scripts\n- `js/timer.js`: Dynamic countdown and real-time clock scripting.\n- `css/animation.css` & `style.css`: Custom animations and responsive styles.\n- `font/`: Custom Fontello web fonts and icon packs.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` (or `glowna.html`) in your web browser.\n",
-  "strona_test/README.md": "# 🧪 Interactive Sandbox & DOM Testing Ground\n\nA dedicated experimental sandbox designed for testing new JavaScript APIs, rapid prototyping of DOM utilities, interactive event listeners, and CSS layout behaviors.\n\n---\n\n## ✨ Features\n- **`index.html`:** Interactive test harness and visual playground.\n- **`script.js`:** Experimental JavaScript functions and helper methods.\n- **`style.css`:** Flexible styling for component testing.\n\n---\n\n## 🚀 How to Run\nOpen `index.html` in your web browser.\n"
+  "README.md": "# ⚡ Eksplorator Projektów JavaScript\n\n> **Moja kolekcja projektów JavaScript zaprezentowana w interaktywnym eksploratorze drzewa katalogów z podglądem na żywo.**\n\n---\n\n## 🚀 Przegląd\n\nWitaj w mojej kolekcji **projektów JavaScript**, aplikacji webowych i interaktywnych ćwiczeń programistycznych! Repozytorium gromadzi różnorodne realizacje — od praktycznych zadań z DOM i algorytmów po kompletne aplikacje — uporządkowane w **interaktywnym eksploratorze drzewa katalogów**.\n\n---\n\n## ✨ Najważniejsze funkcje eksploratora\n\n- 🌳 **Interaktywne drzewo katalogów:** Szybkie przeglądanie wszystkich folderów i plików projektów JavaScript.\n- 🚀 **Natychmiastowe uruchamianie:** Otwieranie każdej aplikacji i zadania bezpośrednio w przeglądarce.\n- 📝 **Podgląd dokumentacji README:** Wbudowany czytnik plików Markdown dla każdego projektu.\n- 🔍 **Wyszukiwanie na żywo:** Błyskawiczne filtrowanie plików i folderów.\n- 📦 **Pobieranie paczek ZIP:** Pakowanie wybranych folderów po stronie klienta.\n- ⚡ **Zero konfiguracji:** Działa od razu w każdej nowoczesnej przeglądarce.\n\n---\n\n## 📂 Struktura i Projekty\n\n```text\nJAVASCRIPT/\n├── 📁 kalkulator/          # Nowoczesny kalkulator webowy (OOP JavaScript)\n├── 📁 proste_zadania/      # Praktyczne ćwiczenia z JS i DOM (1.html, 2.html, 3.html)\n├── 📁 strona_kurs/         # Wielostronicowy portal multimedialny kursu webowego\n├── 📁 strona_test/         # Interaktywny quiz i strona testowa\n├── 📄 index.html           # Główny eksplorator drzewa katalogów\n├── 📄 generate_tree.js     # Skrypt Node.js indeksujący projekty i generujący portal\n├── 📄 tree_data.json       # Wygenerowane metadane i struktura plików\n└── 📄 package.json         # Metadane i skrypty npm\n```\n\n---\n\n## 🌟 Wyróżnione Projekty JavaScript\n\n### 1. 🧮 [Nowoczesny Kalkulator Pro](./kalkulator/index.html) (`/kalkulator`)\n- **Opis:** Elegancki kalkulator w stylu Glassmorphism napisany w obiektowym JavaScript.\n- **Najważniejsze cechy:**\n  - Architektura oparta na klasie ES6 `Calculator`.\n  - Pełna obsługa klawiatury i zarządzanie stanem.\n  - Dynamiczne skalowanie rozmiaru czcionki i precyzyjne obliczenia.\n  - Obsługa dzielenia przez zero i limitów zakresu liczb.\n\n### 2. 📝 [Zadania z JavaScript i DOM](./proste_zadania/index.html) (`/proste_zadania`)\n- **Opis:** Zestaw ćwiczeń skupiających się na podstawach JS i interakcji z DOM.\n- **Najważniejsze cechy:**\n  - Obsługa zdarzeń i dynamiczne modyfikowanie strony.\n  - Walidacja danych wejściowych i proste algorytmy.\n\n### 3. 🎓 [Portal Kursu Webowego](./strona_kurs/index.html) (`/strona_kurs`)\n- **Opis:** Wielostronicowy portal edukacyjny z multimediami i komponentami JavaScript.\n- **Najważniejsze cechy:** Zegar z dynamicznym powitaniem, galerie, fraktale, wideo i formularze.\n\n### 4. 🧪 [Interaktywny Quiz / Strona Testowa](./strona_test/index.html) (`/strona_test`)\n- **Opis:** Interaktywny test wiedzy z automatycznym zliczaniem punktów i wyniku procentowego.\n\n---\n\n## ⚡ Szybki Start\n\n### 1. Otwórz bezpośrednio w przeglądarce\n```powershell\nstart index.html\n```\nMożesz też otworzyć dowolny projekt osobno (np. `start kalkulator/index.html`).\n\n### 2. Opcjonalnie: uruchom przez lokalny serwer\n```bash\nnpx serve .\n```\n\n### 3. Aktualizacja drzewa projektów\nPo dodaniu nowych plików lub zadań odśwież indeks:\n```bash\nnpm run scan\n```\n\n---\n\n## 📄 Licencja\n\nUdostępniane na licencji [ISC](./package.json).\n",
+  "kalkulator/README.md": "# 🧮 Nowoczesny Kalkulator Pro\n\nElegancki kalkulator webowy w stylu Glassmorphism z pełną obsługą klawiatury i dynamicznym skalowaniem czcionki.\n\n---\n\n## 🖥️ Podgląd na żywo\nOtwórz `index.html` bezpośrednio w przeglądarce — nie wymaga żadnej instalacji ani konfiguracji.\n\n---\n\n## ✨ Funkcje\n\n- **Podstawowe działania:** Dodawanie, odejmowanie, mnożenie i dzielenie.\n- **Obsługa klawiatury:** Pełna nawigacja bez użycia myszy.\n- **Dynamiczne skalowanie czcionki:** Rozmiar cyfr automatycznie zmniejsza się wraz z długością liczby.\n- **Precyzja i zabezpieczenia:**\n  - Ochrona przed dzieleniem przez zero (`Błąd: / 0`).\n  - Blokada wielu kropek dziesiętnych i poprawne wyświetlanie zer po przecinku.\n  - Limit 12 znaków oraz zabezpieczenie przed przepełnieniem zakresu (`Zbyt duża`).\n- **Inteligentna zmiana operatora:** Zmiana znaku działania przed wpisaniem drugiej liczby podmienia operator bez przedwczesnego liczenia.\n\n---\n\n## ⌨️ Skróty klawiszowe\n\n| Klawisz | Działanie |\n|---|---|\n| `0`–`9`, `.` | Wpisanie cyfry / kropki dziesiętnej |\n| `+`, `-`, `*`, `/` | Wybór operacji |\n| `Enter` lub `=` | Obliczenie wyniku |\n| `Backspace` | Usunięcie ostatniego znaku |\n| `Escape` | Wyzerowanie wszystkiego (AC) |\n\n---\n\n## 🚀 Jak uruchomić\nOtwórz plik `index.html` bezpośrednio w przeglądarce.\n",
+  "proste_zadania/README.md": "# ⚡ Zadania z JavaScript i Manipulacji DOM\n\nZbiór ćwiczeń algorytmicznych, obsługi zdarzeń i interaktywnej manipulacji drzewem DOM w czystym JavaScript.\n\n---\n\n## 📁 Zawarte ćwiczenia\n\n- **`index.html`:** Panel startowy z linkami do wszystkich zadań i ich opisami.\n- **`1.html` (Zadanie 1):** Obsługa zdarzeń DOM, instrukcje warunkowe i zmiana stylów przez JavaScript.\n- **`2.html` (Zadanie 2):** Przetwarzanie tablic, operacje na napisach, pętle i dynamiczne generowanie list.\n- **`3.html` (Zadanie 3):** Walidacja danych wejściowych użytkownika i obliczenia na żywo.\n- **`Zadania.txt`:** Oryginalne treści zadań.\n\n---\n\n## 🚀 Jak uruchomić\nOtwórz `index.html` (lub `1.html`, `2.html`, `3.html`) bezpośrednio w przeglądarce.\n",
+  "strona_kurs/README.md": "# 🎓 Portal Kursu Webowego i Multimediów\n\nWielostronicowy portal edukacyjny łączący komponenty JavaScript, galerie multimedialne, zegar czasu rzeczywistego, wizualizacje fraktali i modularny CSS.\n\n---\n\n## 📑 Podstrony portalu\n\n- **`index.html`:** Główny hub portalu z nawigacją.\n- **`glowna.html`:** Strona główna z wprowadzeniem, zegarem i dynamicznym powitaniem.\n- **`demo.html`:** Interaktywne demonstracje komponentów.\n- **`pierwsza.html` / `druga.html` / `trzecia.html`:** Materiały i zadania kursowe.\n- **`fraktale.html`:** Galeria i wizualizacje fraktali.\n- **`fotomontaz.html` i `zdjecia.html`:** Galerie zdjęć z efektami przejść.\n- **`film.html`:** Osadzony odtwarzacz wideo.\n- **`tabela.html`:** Tabele danych.\n- **`kontakt.html`:** Formularz kontaktowy.\n\n---\n\n## 🚀 Jak uruchomić\nOtwórz `index.html` (lub `glowna.html`) bezpośrednio w przeglądarce.\n",
+  "strona_test/README.md": "# 🧪 Interaktywny Quiz i Strona Testowa\n\nInteraktywny test wiedzy w JavaScript z automatycznym sprawdzaniem odpowiedzi oraz wyliczaniem wyniku punktowego i procentowego.\n\n---\n\n## ✨ Pliki\n- **`index.html`:** Formularz quizu z pytaniami wielokrotnego wyboru.\n- **`script.js`:** Klucz odpowiedzi i logika obliczania wyniku.\n- **`style.css`:** Arkusz stylów quizu.\n\n---\n\n## 🚀 Jak uruchomić\nOtwórz `index.html` bezpośrednio w przeglądarce.\n"
 };
     const expandedFolders = new Set();
     let currentFilter = '';
@@ -1677,16 +1701,16 @@
         return;
       }
 
-      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Loading documentation...</div>';
+      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>';
 
       try {
         const res = await fetch(encodeURI(filePath));
-        if (!res.ok) throw new Error('Could not load README');
+        if (!res.ok) throw new Error('Nie udało się wczytać README');
         const text = await res.text();
         currentPreviewRawText = text;
         bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
       } catch (err) {
-        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Failed to load README. You can download the file.</div>';
+        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Nie udało się wczytać README. Możesz pobrać plik.</div>';
       }
     }
 
@@ -1697,7 +1721,7 @@
     function copyPreviewContent() {
       if (currentPreviewRawText) {
         navigator.clipboard.writeText(currentPreviewRawText);
-        showToast('README content copied!', '📋', 2500);
+        showToast('Skopiowano treść README!', '📋', 2500);
       }
     }
 
@@ -1743,20 +1767,20 @@
       }
 
       if (typeof JSZip === 'undefined') {
-        alert('JSZip library is not loaded yet.');
+        alert('Biblioteka JSZip nie została jeszcze załadowana.');
         return;
       }
 
       const files = getFolderFiles(folderPath);
       if (files.length === 0) {
-        showToast('No files to package in this folder.', '⚠️', 3000);
+        showToast('Brak plików do spakowania w tym folderze.', '⚠️', 3000);
         return;
       }
 
       const btn = event ? event.currentTarget : null;
       if (btn) btn.classList.add('loading');
 
-      showToast(`Packaging ${files.length} files for "${folderName}"...`, '⏳', 0);
+      showToast(`Pakowanie ${files.length} plików dla "${folderName}"...`, '⏳', 0);
 
       try {
         const zip = new JSZip();
@@ -1768,18 +1792,18 @@
           
           try {
             const response = await fetch(encodeURI(filePath));
-            if (!response.ok) throw new Error(`Failed to fetch ${filePath}`);
+            if (!response.ok) throw new Error(`Nie udało się pobrać ${filePath}`);
             const blob = await response.blob();
             folderZip.file(subPath, blob);
             addedCount++;
           } catch (fetchErr) {
-            console.warn('Warning fetching file:', filePath, fetchErr);
+            console.warn('Ostrzeżenie podczas pobierania pliku:', filePath, fetchErr);
             folderZip.file(subPath, `/* ${subPath} */`);
             addedCount++;
           }
         }
 
-        showToast(`Generating ${folderName}.zip...`, '⚙️', 0);
+        showToast(`Generowanie ${folderName}.zip...`, '⚙️', 0);
         const zipBlob = await zip.generateAsync({ type: 'blob' });
 
         const downloadUrl = URL.createObjectURL(zipBlob);
@@ -1792,10 +1816,10 @@
         
         setTimeout(() => URL.revokeObjectURL(downloadUrl), 15000);
 
-        showToast(`Downloaded ${folderName}.zip (${addedCount} files)!`, '✅', 3500);
+        showToast(`Pobrano ${folderName}.zip (${addedCount} plików)!`, '✅', 3500);
       } catch (err) {
-        console.error('Error creating ZIP:', err);
-        showToast('Failed to create ZIP archive.', '❌', 3000);
+        console.error('Błąd podczas tworzenia ZIP:', err);
+        showToast('Nie udało się utworzyć archiwum ZIP.', '❌', 3000);
       } finally {
         if (btn) btn.classList.remove('loading');
       }
@@ -1849,11 +1873,11 @@
                 <span class="node-name">${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <div class="action-group">
-                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Download as ZIP">
+                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Pobierz jako ZIP">
                       📦 ZIP
                     </button>
-                    ${readmeChild ? `<button class="readme-badge" onclick="openReadmeModal('${readmeChild.path.replace(/'/g, "\\'")}', '${readmeChild.name.replace(/'/g, "\\'")}', event)" title="View README documentation">📝 README</button>` : ''}
-                    ${node.mainHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safeMain}', event)">▶ Open</button>` : ''}
+                    ${readmeChild ? `<button class="readme-badge" onclick="openReadmeModal('${readmeChild.path.replace(/'/g, "\\'")}', '${readmeChild.name.replace(/'/g, "\\'")}', event)" title="Zobacz dokumentację README">📝 README</button>` : ''}
+                    ${node.mainHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safeMain}', event)">▶ Otwórz</button>` : ''}
                   </div>
                 </div>
               </div>
@@ -1887,8 +1911,8 @@
                 <span class="node-name">${escapeHtml(node.name)}</span>
                 <div class="node-meta">
                   <span class="file-size">${formatSize(node.size)}</span>
-                  ${isReadme ? `<button class="readme-badge" onclick="openReadmeModal('${safePath}', '${safeName}', event)" title="View README documentation">📝 README</button>` : ''}
-                  ${isHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safePath}', event)">🚀 Launch</button>` : ''}
+                  ${isReadme ? `<button class="readme-badge" onclick="openReadmeModal('${safePath}', '${safeName}', event)" title="Zobacz dokumentację README">📝 README</button>` : ''}
+                  ${isHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safePath}', event)">🚀 Uruchom</button>` : ''}
                 </div>
               </div>
             </div>
@@ -1903,7 +1927,7 @@
       const filtered = filterTreeNodes(TREE_DATA, currentFilter);
       
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-search">🔍 No files or folders match "${escapeHtml(currentFilter)}"</div>`;
+        container.innerHTML = `<div class="empty-search">🔍 Brak plików lub folderów pasujących do "${escapeHtml(currentFilter)}"</div>`;
       } else {
         container.innerHTML = `<div class="tree-container">${renderTree(filtered)}</div>`;
       }

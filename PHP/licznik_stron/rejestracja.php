@@ -30,10 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Walidacja czy wszystkie pola zostały uzupełnione
     if ($imie !== '' && $email !== '' && $wiek !== null && $haslo !== '' && $nazwisko !== '' && $telefon !== '' && $miejscowosc !== '') {
         if ($db_online) {
-            // Dodawanie rekordu przy użyciu bezpiecznych Prepared Statements
+            // Dodawanie rekordu przy użyciu bezpiecznych Prepared Statements i hashowania hasła
+            $haslo_hash = password_hash($haslo, PASSWORD_DEFAULT);
             $zapytanie_insert = "INSERT INTO test (imie, email, wiek, haslo, nazwisko, telefon, miejscowosc) VALUES (?, ?, ?, ?, ?, ?, ?)";
             if ($stmt = mysqli_prepare($polaczenie, $zapytanie_insert)) {
-                mysqli_stmt_bind_param($stmt, "ssissss", $imie, $email, $wiek, $haslo, $nazwisko, $telefon, $miejscowosc);
+                mysqli_stmt_bind_param($stmt, "ssissss", $imie, $email, $wiek, $haslo_hash, $nazwisko, $telefon, $miejscowosc);
                 
                 if (mysqli_stmt_execute($stmt)) {
                     $message = "Rekord został dodany poprawnie!";

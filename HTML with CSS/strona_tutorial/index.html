@@ -394,14 +394,15 @@ iframe {
 
   <section id="audio-video">
     <h2>15. Audio i wideo</h2>
-    <audio controls>
-      <source src="sample.mp3" type="audio/mpeg">
-      Twoja przeglądarka nie obsługuje audio.
-    </audio>
-    <video controls width="300">
-      <source src="sample.mp4" type="video/mp4">
-      Twoja przeglądarka nie obsługuje wideo.
-    </video>
+    <pre><code>&lt;audio controls&gt;
+  &lt;source src="twoj-plik.mp3" type="audio/mpeg"&gt;
+  Twoja przeglądarka nie obsługuje audio.
+&lt;/audio&gt;
+
+&lt;video controls width="300"&gt;
+  &lt;source src="twoj-plik.mp4" type="video/mp4"&gt;
+  Twoja przeglądarka nie obsługuje wideo.
+&lt;/video&gt;</code></pre>
     <p><strong>Wyjaśnienie:</strong> Tag <code>&lt;audio&gt;</code> odtwarza pliki dźwiękowe, <code>&lt;video&gt;</code>
       – wideo. Atrybut <code>controls</code> dodaje przyciski odtwarzania, pauzy i głośności.</p>
   </section>

@@ -1,17 +1,8 @@
-# 🏐 Volleyball Tournament & Team Websites
+# 🏐 Strony Siatkarskie i Turniejowe
 
-Demonstrations of sports team websites, tournament standing tables, match previews, and photo galleries.
+Zbiór stron poświęconych drużynom siatkarskim, zapowiedziom meczów oraz tabelom turniejowym.
 
----
-
-## 📁 Sub-Projects
-
-1. **`strona_siatkowka/`**
-   - Match summary and team lineup showcase for international matches (Poland vs Iran).
-2. **`strona_siatkowka_2/`**
-   - Multi-page tournament layout covering national teams (e.g. Netherlands national volleyball team), player spotlights (Nimir Abdel-Aziz), group standings (Group A, B, C), and schedule tables.
-
----
-
-## 🚀 How to Run
-Open `strona_siatkowka/index.html` or `strona_siatkowka_2/index.html` in your browser.
+## 📂 Projekty
+- **`strona_siatkowka/`:** VolleyWorld — zapowiedź meczu Polska vs Iran (MŚ 2018).
+- **`strona_siatkowka_1/`:** Prezentacja meczu Polska vs Iran ze składami.
+- **`strona_siatkowka_2/`:** Portal reprezentacji Holandii w siatkówce.

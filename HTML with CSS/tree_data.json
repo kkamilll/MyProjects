@@ -46,10 +46,10 @@
             "name": "README.md",
             "type": "file",
             "path": "3_proste_zadania/Formularz z danymi/README.md",
-            "size": 246,
+            "size": 248,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:01:51.010Z"
+            "mtime": "2026-11-25T22:26:17.713Z"
           },
           {
             "name": "zad1.html",
@@ -74,10 +74,10 @@
             "name": "README.md",
             "type": "file",
             "path": "3_proste_zadania/Niebieskie/README.md",
-            "size": 215,
+            "size": 265,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:01:54.929Z"
+            "mtime": "2026-11-25T22:26:17.713Z"
           },
           {
             "name": "zad2.html",
@@ -111,10 +111,10 @@
             "name": "README.md",
             "type": "file",
             "path": "3_proste_zadania/Zielone/README.md",
-            "size": 215,
+            "size": 271,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:01:58.645Z"
+            "mtime": "2026-11-25T22:26:17.714Z"
           },
           {
             "name": "zad3.html",
@@ -140,10 +140,10 @@
         "name": "README.md",
         "type": "file",
         "path": "3_proste_zadania/README.md",
-        "size": 735,
+        "size": 564,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:20.550Z"
+        "mtime": "2026-11-25T22:26:17.712Z"
       }
     ]
   },
@@ -168,10 +168,10 @@
         "name": "README.md",
         "type": "file",
         "path": "formularze/README.md",
-        "size": 582,
+        "size": 246,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:27.317Z"
+        "mtime": "2026-11-25T22:26:17.714Z"
       }
     ]
   },
@@ -204,10 +204,10 @@
             "name": "README.md",
             "type": "file",
             "path": "plany_lekcji/plan1/README.md",
-            "size": 202,
+            "size": 208,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:02.623Z"
+            "mtime": "2026-11-25T22:26:17.715Z"
           }
         ]
       },
@@ -232,10 +232,10 @@
             "name": "README.md",
             "type": "file",
             "path": "plany_lekcji/plan2/README.md",
-            "size": 229,
+            "size": 223,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:05.949Z"
+            "mtime": "2026-11-25T22:26:17.715Z"
           }
         ]
       },
@@ -243,10 +243,10 @@
         "name": "README.md",
         "type": "file",
         "path": "plany_lekcji/README.md",
-        "size": 559,
+        "size": 419,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:31.942Z"
+        "mtime": "2026-11-25T22:26:17.714Z"
       }
     ]
   },
@@ -452,10 +452,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_samouczek/README.md",
-        "size": 987,
+        "size": 290,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:36.577Z"
+        "mtime": "2026-11-25T22:26:17.715Z"
       },
       {
         "name": "style.css",
@@ -941,7 +941,7 @@
             "size": 220,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:09.869Z"
+            "mtime": "2026-11-25T22:26:17.717Z"
           },
           {
             "name": "relo.JPG",
@@ -1542,10 +1542,10 @@
             "name": "README.md",
             "type": "file",
             "path": "strona_skra/strona_skra_2/README.md",
-            "size": 200,
+            "size": 225,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:13.513Z"
+            "mtime": "2026-11-25T22:26:17.717Z"
           },
           {
             "name": "rozgrywajacy.jpg",
@@ -1652,10 +1652,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_skra/README.md",
-        "size": 687,
+        "size": 309,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:40.730Z"
+        "mtime": "2026-11-25T22:26:17.716Z"
       }
     ]
   },
@@ -1671,10 +1671,10 @@
         "name": "index.html",
         "type": "file",
         "path": "strona_tutorial/index.html",
-        "size": 10306,
+        "size": 10346,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-22T11:25:17.251Z"
+        "mtime": "2026-11-25T22:19:14.977Z"
       },
       {
         "name": "panda.jpg",
@@ -1689,10 +1689,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_tutorial/README.md",
-        "size": 1584,
+        "size": 272,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-22T11:01:17.690Z"
+        "mtime": "2026-11-25T22:26:17.717Z"
       },
       {
         "name": "style.css",
@@ -1771,10 +1771,10 @@
             "name": "README.md",
             "type": "file",
             "path": "strony_siatkowka/strona_siatkowka_1/README.md",
-            "size": 185,
+            "size": 213,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:17.965Z"
+            "mtime": "2026-11-25T22:26:17.718Z"
           }
         ]
       },
@@ -1871,10 +1871,10 @@
             "name": "README.md",
             "type": "file",
             "path": "strony_siatkowka/strona_siatkowka_2/README.md",
-            "size": 228,
+            "size": 217,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:22.443Z"
+            "mtime": "2026-11-25T22:26:17.718Z"
           }
         ]
       },
@@ -1882,10 +1882,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strony_siatkowka/README.md",
-        "size": 630,
+        "size": 392,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:46.091Z"
+        "mtime": "2026-11-25T22:26:17.718Z"
       }
     ]
   },
@@ -1936,10 +1936,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady/example/README.md",
-            "size": 240,
+            "size": 234,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:26.197Z"
+            "mtime": "2026-11-25T22:26:17.719Z"
           },
           {
             "name": "style.css",
@@ -1973,10 +1973,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady/example2/README.md",
-            "size": 197,
+            "size": 201,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:30.051Z"
+            "mtime": "2026-11-25T22:26:17.719Z"
           },
           {
             "name": "strona1.html",
@@ -2037,10 +2037,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady/tabele_i_divy/README.md",
-            "size": 254,
+            "size": 187,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:34.020Z"
+            "mtime": "2026-11-25T22:26:17.720Z"
           },
           {
             "name": "reklama.jpg",
@@ -2066,10 +2066,10 @@
         "name": "README.md",
         "type": "file",
         "path": "uklady/README.md",
-        "size": 813,
+        "size": 197,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:55.619Z"
+        "mtime": "2026-11-25T22:26:17.719Z"
       }
     ]
   },
@@ -2093,10 +2093,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady_marquee/uklad_1/README.md",
-            "size": 196,
+            "size": 142,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:37.686Z"
+            "mtime": "2026-11-25T22:26:17.720Z"
           }
         ]
       },
@@ -2112,10 +2112,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady_marquee/uklad_2/README.md",
-            "size": 202,
+            "size": 124,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:41.347Z"
+            "mtime": "2026-11-25T22:26:17.721Z"
           }
         ]
       },
@@ -2141,10 +2141,10 @@
         "name": "README.md",
         "type": "file",
         "path": "uklady_marquee/README.md",
-        "size": 347,
+        "size": 139,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:19:59.295Z"
+        "mtime": "2026-11-25T22:26:17.720Z"
       }
     ]
   },
@@ -2168,10 +2168,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady_obrazek/uklad_1/README.md",
-            "size": 193,
+            "size": 110,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:45.121Z"
+            "mtime": "2026-11-25T22:26:17.722Z"
           }
         ]
       },
@@ -2187,10 +2187,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady_obrazek/uklad_2/README.md",
-            "size": 185,
+            "size": 104,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:48.639Z"
+            "mtime": "2026-11-25T22:26:17.722Z"
           }
         ]
       },
@@ -2206,10 +2206,10 @@
             "name": "README.md",
             "type": "file",
             "path": "uklady_obrazek/uklad_3/README.md",
-            "size": 198,
+            "size": 105,
             "ext": ".md",
             "isHtml": false,
-            "mtime": "2026-08-22T11:02:52.523Z"
+            "mtime": "2026-11-25T22:26:17.722Z"
           }
         ]
       },
@@ -2235,10 +2235,10 @@
         "name": "README.md",
         "type": "file",
         "path": "uklady_obrazek/README.md",
-        "size": 443,
+        "size": 164,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:20:03.951Z"
+        "mtime": "2026-11-25T22:26:17.721Z"
       },
       {
         "name": "style.css",

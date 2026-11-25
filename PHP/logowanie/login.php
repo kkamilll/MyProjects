@@ -22,8 +22,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = $stmt->get_result();
 
         if ($user = $result->fetch_assoc()) {
-            // Weryfikacja hasła bcrypt lub fallback plain text dla kompatybilności
-            if (password_verify($haslo, $user['haslo']) || $haslo === $user['haslo']) {
+            // Bezpieczna weryfikacja hasła bcrypt
+            if (password_verify($haslo, $user['haslo'])) {
+                session_regenerate_id(true);
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['login'] = $user['login'];
                 $_SESSION['imie'] = $user['imie'];

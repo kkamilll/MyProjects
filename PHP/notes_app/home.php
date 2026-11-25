@@ -18,32 +18,38 @@ $result = $stmt->get_result();
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/style.css">
-    <title>Home</title>
+    <title>Moje notatki</title>
 </head>
 <body>
     <div class="container">
-        <h2>Welcome, <?php echo htmlspecialchars($username); ?>!</h2>
-        <a href="logout.php">Logout</a>
+        <h2>Witaj, <?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>!</h2>
+        <a href="logout.php">Wyloguj się</a>
 
-        <h3>Your Notes:</h3>
+        <h3>Twoje notatki:</h3>
         <ul>
             <?php
             while ($row = $result->fetch_assoc()) {
-                echo "<li>" . htmlspecialchars($row['topic']) . " - {$row['modified_at']} 
-                      <a href='view_note.php?id={$row['id']}'>View</a>
-                      <a href='edit_note.php?id={$row['id']}'>Edit</a> 
-                      <a href='delete_note.php?id={$row['id']}'>Delete</a></li>";
+                $noteId = (int)$row['id'];
+                $topic = htmlspecialchars($row['topic'], ENT_QUOTES, 'UTF-8');
+                $modifiedAt = htmlspecialchars($row['modified_at'], ENT_QUOTES, 'UTF-8');
+                echo "<li>{$topic} - {$modifiedAt} 
+                      <a href='view_note.php?id={$noteId}'>Podgląd</a>
+                      <a href='edit_note.php?id={$noteId}'>Edytuj</a>
+                      <form action='delete_note.php' method='post' class='inline-delete-form' onsubmit=\"return confirm('Czy na pewno usunąć tę notatkę?');\">
+                        <input type='hidden' name='id' value='{$noteId}'>
+                        <button type='submit' class='btn-delete'>Usuń</button>
+                      </form></li>";
             }
             ?>
         </ul>
 
-        <a href="add_note.php">Add New Note</a>
-        <a href="change_password.php">Change Password</a>
+        <a href="add_note.php">Dodaj nową notatkę</a>
+        <a href="change_password.php">Zmień hasło</a>
     </div>
 </body>
 </html>

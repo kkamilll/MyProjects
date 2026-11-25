@@ -1,66 +1,66 @@
-# 📝 Notes App (PHP + MySQL CRUD)
+# 📝 Aplikacja Notatek (PHP + MySQL CRUD)
 
-A fullstack personal notes management application built in **PHP 8** with **MySQL**, **Docker Compose**, and a responsive web interface.
-
----
-
-## 🌟 Key Features
-
-- **User Authentication:** Secure registration (`register.php`), login (`login.php`), and logout (`logout.php`).
-- **Complete CRUD Operations:**
-  - ➕ **Create:** Add new notes with titles and rich text content (`add_note.php`).
-  - 👁️ **Read:** Dashboard notes list (`home.php`) and full note viewer (`view_note.php`).
-  - ✏️ **Update:** In-place note editing (`edit_note.php`).
-  - 🗑️ **Delete:** Secure note deletion (`delete_note.php`).
-- **Account Management:** User password update functionality (`change_password.php`).
-- **Docker Ready:** Multi-container configuration with automatic database initialization.
+Pełna aplikacja webowa do zarządzania prywatnymi notatkami, napisana w **PHP 8** z bazą danych **MySQL** i konfiguracją **Docker Compose**.
 
 ---
 
-## 🚀 How to Run
+## 🌟 Główne Funkcje
 
-### Method 1: 1-Click Launcher (Windows)
-Double-click **`run.bat`** in this directory.
+- **Uwierzytelnianie użytkowników:** Bezpieczna rejestracja (`register.php`), logowanie (`login.php`) i wylogowanie (`logout.php`).
+- **Pełne operacje CRUD:**
+  - ➕ **Dodawanie:** Tworzenie nowych notatek z tytułem i treścią (`add_note.php`).
+  - 👁️ **Przeglądanie:** Lista notatek użytkownika (`home.php`) i pełny widok pojedynczej notatki (`view_note.php`).
+  - ✏️ **Edycja:** Modyfikacja własnych notatek (`edit_note.php`).
+  - 🗑️ **Usuwanie:** Bezpieczne usuwanie notatek metodą `POST` (`delete_note.php`).
+- **Zarządzanie kontem:** Zmiana hasła zalogowanego użytkownika (`change_password.php`).
+- **Gotowy Docker:** Wielokontenerowa konfiguracja z automatycznym utworzeniem bazy danych i `healthcheck`.
 
 ---
 
-### Method 2: Docker Compose (Automated Setup)
+## 🚀 Jak uruchomić
+
+### Metoda 1: Docker Compose (zalecana — automatyczna konfiguracja)
 ```bash
 docker compose up -d --build
 ```
-Open in browser: **[http://localhost:8000/login.php](http://localhost:8000/login.php)**
+Otwórz w przeglądarce: **[http://localhost:8000/login.php](http://localhost:8000/login.php)**
 
 ---
 
-### Method 3: Built-in PHP CLI Server
-1. Start MySQL in XAMPP.
-2. In phpMyAdmin, create database `notes_db` and import `init.sql`.
-3. Open terminal in this folder:
+### Metoda 2: Uruchomienie 1 kliknięciem (Windows)
+Kliknij dwukrotnie **`run.bat`** w tym katalogu (wymaga uruchomionego MySQL, np. w XAMPP).
+
+---
+
+### Metoda 3: Wbudowany serwer PHP CLI
+1. Uruchom MySQL w XAMPP.
+2. W phpMyAdmin utwórz bazę `notes_db` i zaimportuj `init.sql`.
+3. Uruchom w terminalu:
 ```powershell
 php -S localhost:8000
 ```
-4. Access: **[http://localhost:8000/login.php](http://localhost:8000/login.php)**
+4. Otwórz: **[http://localhost:8000/login.php](http://localhost:8000/login.php)**
 
 ---
 
-### Method 4: Traditional XAMPP Setup (htdocs)
-1. Start **Apache** and **MySQL** in XAMPP.
-2. Create database `notes_db` and import `init.sql` in phpMyAdmin.
-3. Copy `notes_app` into `C:\xampp\htdocs\notes_app`.
-4. Open: **[http://localhost/notes_app/login.php](http://localhost/notes_app/login.php)**
+### Metoda 4: Tradycyjnie przez XAMPP (`htdocs`)
+1. Uruchom **Apache** i **MySQL** w XAMPP.
+2. Utwórz bazę `notes_db` i zaimportuj `init.sql` w phpMyAdmin.
+3. Skopiuj `notes_app` do `C:\xampp\htdocs\notes_app`.
+4. Otwórz: **[http://localhost/notes_app/login.php](http://localhost/notes_app/login.php)**
 
 ---
 
-## 📂 File Overview
+## 📂 Przegląd Plików
 
-- 📄 `login.php` — User sign in
-- 📄 `register.php` — New account registration
-- 📄 `home.php` — Main user notes dashboard
-- 📄 `add_note.php` — Create note form
-- 📄 `edit_note.php` — Edit note form
-- 📄 `view_note.php` — Note detail view
-- 📄 `delete_note.php` — Note deletion handler
-- 📄 `change_password.php` — Password change form
-- 📄 `db_connection.php` — PDO MySQL database connection
-- 💾 `init.sql` — Schema and table definitions
-- 🐳 `Dockerfile` & `docker-compose.yml` — Container configuration
+- 📄 `login.php` — Logowanie użytkownika
+- 📄 `register.php` — Rejestracja nowego konta
+- 📄 `home.php` — Główny panel z listą notatek
+- 📄 `add_note.php` — Formularz dodawania notatki
+- 📄 `edit_note.php` — Formularz edycji notatki
+- 📄 `view_note.php` — Podgląd notatki
+- 📄 `delete_note.php` — Obsługa usuwania notatki (`POST`)
+- 📄 `change_password.php` — Zmiana hasła
+- 📄 `config/db_connection.php` — Połączenie z bazą danych MySQLi
+- 💾 `init.sql` — Schemat tabel bazy danych
+- 🐳 `Dockerfile` i `docker-compose.yml` — Konfiguracja Dockera

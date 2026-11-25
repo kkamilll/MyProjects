@@ -1,65 +1,65 @@
-# Visitor Counter & User Registration System (PHP & MySQL)
+# Licznik Odwiedzin i Rejestracja Użytkowników (PHP i MySQL)
 
-A modern, secure web application in PHP featuring two independent modules: a unique visitor counter (based on client IP) and a user registration system saving to a local MySQL database. Built with a Glassmorphism dark UI and secure `mysqli` Prepared Statements.
-
----
-
-## 🚀 Key Modules & Pages
-
-1. **Visitor Counter Dashboard (`index.html` / `index.php`)**:
-   - Reads visitor IP address and checks for uniqueness in the database.
-   - Displays the total unique visitor count in an illuminated stats card.
-   - Shows real-time database connection status.
-
-2. **User Registration Portal (`rejestracja.php`)**:
-   - Validated form for user input (first name, last name, email, age, password, phone, city).
-   - Dynamic table rendering registered user records in reverse chronological order.
-   - Alert banners for success and validation feedback.
+Nowoczesna aplikacja webowa w PHP składająca się z dwóch modułów: licznika unikalnych odwiedzin (na podstawie adresu IP) oraz formularza rejestracji użytkowników zapisującego dane w bazie MySQL. Całość wykorzystuje bezpieczne zapytania `mysqli` (Prepared Statements) oraz hashowanie haseł (`password_hash`).
 
 ---
 
-## 🛠️ Requirements
+## 🚀 Główne Moduły
 
-* Web server with PHP 7.x / 8.x
-* **MySQL** or **MariaDB** database (e.g. via **XAMPP**, **Laragon**, or Docker)
+1. **Panel Licznika Odwiedzin (`index.php`)**:
+   - Odczytuje adres IP odwiedzającego i sprawdza jego unikalność w bazie.
+   - Wyświetla łączną liczbę unikalnych odwiedzin.
+   - Pokazuje na żywo status połączenia z bazą danych.
+
+2. **Portal Rejestracji (`rejestracja.php`)**:
+   - Walidowany formularz rejestracji (imię, nazwisko, e-mail, wiek, hasło, telefon, miejscowość).
+   - Dynamiczna tabela wyświetlająca zapisane rekordy od najnowszych.
+   - Banery z komunikatami o sukcesie lub błędach walidacji.
 
 ---
 
-## 🚀 How to Run
+## 🛠️ Wymagania
 
-### Method 1: 1-Click Launcher (Windows with XAMPP MySQL)
-1. Ensure MySQL is running in XAMPP.
-2. Import databases (see below).
-3. Double-click **`run.bat`** in this directory.
+* Serwer z obsługą PHP 7.x / 8.x
+* Baza danych **MySQL** lub **MariaDB** (np. przez **Docker**, **XAMPP** lub **Laragon**)
 
-### Method 2: Docker Compose (Fully Automated)
+---
+
+## 🚀 Jak uruchomić
+
+### Metoda 1: Docker Compose (zalecana — w pełni automatyczna)
 ```bash
 docker compose up -d --build
 ```
-Access the app at: [http://localhost:8080](http://localhost:8080) (database and tables are initialized automatically from `bazy_danych/init-db.sql`).
+Otwórz w przeglądarce: [http://localhost:8080](http://localhost:8080) *(bazy danych i tabele tworzą się automatycznie z pliku `bazy_danych/init-db.sql`)*.
 
-### Method 3: Manual Setup with XAMPP
-1. Open phpMyAdmin at [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/).
-2. Create database **`licznik`** and import [bazy_danych/licznik.sql](bazy_danych/licznik.sql).
-3. Create database **`test`** and import [bazy_danych/test.sql](bazy_danych/test.sql).
-4. Run with `php -S localhost:8000` or copy to `C:\xampp\htdocs\licznik_stron`.
+### Metoda 2: Uruchomienie 1 kliknięciem (Windows + XAMPP)
+1. Uruchom MySQL w XAMPP.
+2. Zaimportuj bazy danych (patrz niżej).
+3. Kliknij dwukrotnie **`run.bat`** w tym katalogu.
 
----
-
-## 📂 Project Structure
-
-* 📄 `index.php` — Main landing page with visitor counter.
-* 📄 `licznik.php` — Core logic for IP uniqueness checking and stats retrieval.
-* 📄 `rejestracja.php` — Registration form and database table viewer.
-* 📄 `style.css` — Modern dark theme styling (Glassmorphism, Outfit font).
-* 📁 `bazy_danych/` — Database schemas (`init-db.sql`, `licznik.sql`, `test.sql`).
-* 🐳 `Dockerfile` & `docker-compose.yml` — Container configurations.
-* ⚡ `run.bat` — Windows quick start launcher.
+### Metoda 3: Ręczna konfiguracja w XAMPP
+1. Otwórz phpMyAdmin pod adresem [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/).
+2. Utwórz bazę **`licznik`** i zaimportuj [bazy_danych/licznik.sql](bazy_danych/licznik.sql).
+3. Utwórz bazę **`test`** i zaimportuj [bazy_danych/test.sql](bazy_danych/test.sql).
+4. Uruchom przez `php -S localhost:8000` lub skopiuj folder do `C:\xampp\htdocs\licznik_stron`.
 
 ---
 
-## 🔒 Security & Code Highlights
+## 📂 Struktura Plików
 
-1. **SQL Injection Defense**: Uses parameterized queries and **Prepared Statements** (`mysqli_stmt`).
-2. **PHP 7 & 8 Compatible**: Replaced legacy deprecated `mysql_*` functions with modern `mysqli`.
-3. **Graceful Error Handling**: Fallbacks and user-friendly error banners if database is unreachable.
+* 📄 `index.php` — Strona główna z licznikiem odwiedzin.
+* 📄 `licznik.php` — Logika zliczania unikalnych adresów IP.
+* 📄 `rejestracja.php` — Formularz rejestracji i tabela użytkowników.
+* 📄 `style.css` — Ciemny motyw w stylu Glassmorphism.
+* 📁 `bazy_danych/` — Schematy SQL (`init-db.sql`, `licznik.sql`, `test.sql`).
+* 🐳 `Dockerfile` i `docker-compose.yml` — Konfiguracja Dockera.
+* ⚡ `run.bat` — Szybkie uruchomienie pod Windows.
+
+---
+
+## 🔒 Bezpieczeństwo
+
+1. **Ochrona przed SQL Injection:** Wszystkie zapytania używają **Prepared Statements** (`mysqli_stmt`).
+2. **Bezpieczne hasła:** Hasła są hashowane przez `password_hash()`.
+3. **Obsługa błędów:** Czytelne komunikaty w razie braku połączenia z bazą.

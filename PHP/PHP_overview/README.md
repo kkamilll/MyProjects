@@ -1,61 +1,53 @@
-# 🚀 PHP Overview & Educational Suite
+# 🚀 Przegląd PHP i Zestaw Edukacyjny
 
-Welcome to the **PHP Overview** project! This is a comprehensive, educational collection of scripts and web applications demonstrating the capabilities of PHP 8, HTML5, CSS3, and JavaScript.
-
----
-
-## 🌟 Key Features
-
-- **Interactive Forms:** Complete handling of form validation, GET/POST methods, dynamic sanitization, and calculations.
-- **Business Applications:** Shopping cart simulator (`car_parts.php`), renovation and cost estimation calculator (`construction_calc.php`), vehicle registration (`registration_form.php`), student search app with JSON database (`students_app.php`).
-- **Games & Quizzes:** Guessing game (`guess_game.php`), arithmetic quiz with real-time scoring (`math_quiz.php`), quadratic equation solver (`quadratic.php`), binary converter (`binary_converter.php`).
-- **Algorithms & Loops:** Visual nested loop demonstrations rendering ASCII pyramids, squares, and rectangles (`pyramid.php`, `squares.php`, `rectangle.php`, `loops.php`).
-- **Modern UI:** Styled using a unified CSS stylesheet (`style.css`) inspired by dark Glassmorphism and flat design principles.
+Witaj w projekcie **PHP Overview**! To rozbudowana kolekcja skryptów i aplikacji webowych demonstrujących możliwości PHP 8, HTML5, CSS3 i JavaScript.
 
 ---
 
-## 📂 Project Structure
+## 🌟 Najważniejsze elementy
 
-### Business Applications & Forms
-* `construction_calc.php` — Renovation surface area and cost calculator.
-* `car_parts.php` — Auto parts shop (cart, VAT calculations, discount logic).
-* `registration_form.php` — Vehicle registration application form.
-* `students_app.php` — Searchable student directory reading from `baza.json`.
-* `animal_hotel.html` — Pet hotel pricing and services calculator.
-
-### Games & Calculators
-* `guess_game.php` — Number guessing game with feedback hints.
-* `math_quiz.php` — Math test with real-time scoring.
-* `quadratic.php` — Quadratic equation solver.
-* `binary_converter.php` — Decimal to binary number converter.
-
-### Foundations & Algorithms (Loops)
-* `simple_loops.php`, `squares.php`, `random_loop.php` — Iteration fundamentals.
-* `rectangle.php`, `loops.php`, `pyramid.php`, `exercises.php` — Nested loops & pattern generation.
-
-### Advanced PHP & OOP
-* `functions.php`, `custom_functions.php`, `advanced_functions.php` — Function definitions & scope.
-* `arrays_tutorial.php` — Advanced multidimensional array operations.
-* `oop_tutorial.php` — Object-Oriented Programming (classes, inheritance, polymorphism).
-* `json_parsing.php` — Reading and writing JSON data.
+- **Interaktywne formularze:** Obsługa metod GET/POST, walidacja, sanityzacja danych i obliczenia.
+- **Aplikacje biznesowe:** Symulator sklepu z częściami (`car_parts.php`), kalkulator kosztorysów remontowych (`construction_calc.php`), rejestracja pojazdu (`registration_form.php`), wyszukiwarka uczniów z bazą JSON (`students_app.php`).
+- **Gry i quizy:** Gra w zgadywanie liczby (`guess_game.php`), quiz matematyczny (`math_quiz.php`), kalkulator równania kwadratowego (`quadratic.php`), konwerter binarny (`binary_converter.php`).
+- **Algorytmy i pętle:** Rysowanie figur znakowych pętlami zagnieżdżonymi (`pyramid.php`, `squares.php`, `rectangle.php`, `loops.php`).
+- **Spójny interfejs:** Wspólny arkusz stylów `style.css`.
 
 ---
 
-## 🚀 How to Run
+## 📂 Struktura Projektu
 
-### Method 1: 1-Click Launcher (Windows)
-Double-click **`run.bat`** in this directory.
+### Aplikacje biznesowe i formularze
+* `construction_calc.php` — Kalkulator powierzchni i kosztów remontu.
+* `car_parts.php` — Sklep z częściami samochodowymi (koszyk, VAT, rabaty).
+* `registration_form.php` — Formularz rejestracji pojazdu.
+* `students_app.php` — Wyszukiwarka uczniów czytająca z `baza.json`.
+* `animal_hotel.html` — Cennik i kalkulator hotelu dla zwierząt.
 
-### Method 2: PHP CLI
+### Gry i kalkulatory
+* `guess_game.php` — Gra „Zgadnij liczbę” z podpowiedziami.
+* `math_quiz.php` — Test matematyczny z punktacją.
+* `quadratic.php` — Rozwiązywanie równania kwadratowego.
+* `binary_converter.php` — Konwerter z systemu dziesiętnego na binarny.
+
+### Podstawy i pętle
+* `simple_loops.php`, `squares.php`, `random_loop.php` — Podstawy iteracji.
+* `rectangle.php`, `loops.php`, `pyramid.php`, `exercises.php` — Pętle zagnieżdżone i wzory.
+
+### Zaawansowane PHP i OOP
+* `functions.php`, `custom_functions.php`, `advanced_functions.php` — Funkcje i zasięg zmiennych.
+* `arrays_tutorial.php` — Operacje na tablicach.
+* `oop_tutorial.php` — Programowanie obiektowe (klasy, dziedziczenie, gettery).
+* `json_parsing.php` — Odczyt i parsowanie plików JSON.
+
+---
+
+## 🚀 Jak uruchomić
+
+### Metoda 1: Uruchomienie 1 kliknięciem (Windows)
+Kliknij dwukrotnie plik **`run.bat`** w tym folderze.
+
+### Metoda 2: Wbudowany serwer PHP CLI
 ```powershell
 php -S localhost:8000
 ```
-Open **[http://localhost:8000/index.php](http://localhost:8000/index.php)** in your web browser.
-
----
-
-## 🎨 Design System
-The interface uses a unified `style.css` stylesheet featuring:
-- **Inter** typography from Google Fonts.
-- Modern dark mode and Glassmorphism accents.
-- Responsive mobile-friendly layouts.
+Następnie otwórz **[http://localhost:8000/index.php](http://localhost:8000/index.php)** w przeglądarce.

@@ -1,6 +1,6 @@
-# 🏐 Skra Bełchatów Match Portal (v2)
+# 🏐 Portal Meczowy Skra Bełchatów (v2)
 
-An enhanced volleyball portal layout with fixture tables, match history, and multimedia previews.
+Rozbudowana wersja portalu siatkarskiego z tabelami rozgrywek, historią meczów i wielostronicową nawigacją.
 
-## 🚀 How to Run
-Open `index.html` in your web browser.
+## 🚀 Jak uruchomić
+Otwórz główny plik HTML w przeglądarce.

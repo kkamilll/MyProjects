@@ -1,6 +1,6 @@
-# 🏐 Skra Bełchatów Club Website (v1)
+# 🏐 Strona Klubu Skra Bełchatów (v1)
 
-A themed volleyball fan portal dedicated to PGE Skra Bełchatów with club news, roster tables, and photo highlights.
+Tematyczna strona kibicowska poświęcona PGE Skra Bełchatów z informacjami o klubie, składzie i galerii.
 
-## 🚀 How to Run
-Open `index.html` in your web browser.
+## 🚀 Jak uruchomić
+Otwórz główny plik HTML w przeglądarce.

@@ -115,15 +115,17 @@ class Calculator {
         return;
     }
 
-    // WALIDACJA: Overflow (wynik zbyt duży dla JS)
-    if (!isFinite(computation) || computation > 999999999999) {
+    // WALIDACJA: Overflow (wynik zbyt duży lub zbyt mały dla JS)
+    if (!isFinite(computation) || Math.abs(computation) > 999999999999) {
       this.currentOperand = "Zbyt duża";
       this.isError = true;
+      this.operation = undefined;
+      this.previousOperand = "";
       return;
     }
 
     // WALIDACJA: Naprawa precyzji (np. 0.1 + 0.2)
-    this.currentOperand = +parseFloat(computation.toFixed(8));
+    this.currentOperand = (+parseFloat(computation.toFixed(8))).toString();
 
     this.operation = undefined;
     this.previousOperand = "";
@@ -133,8 +135,10 @@ class Calculator {
   getDisplayNumber(number) {
     if (this.isError) return number;
     const stringNumber = number.toString();
-    const integerDigits = parseFloat(stringNumber.split(".")[0]);
-    const decimalDigits = stringNumber.split(".")[1];
+    const isNegative = stringNumber.startsWith("-");
+    const unsigned = isNegative ? stringNumber.slice(1) : stringNumber;
+    const [integerPart, decimalDigits] = unsigned.split(".");
+    const integerDigits = parseFloat(integerPart);
     let integerDisplay;
 
     if (isNaN(integerDigits)) {
@@ -145,14 +149,11 @@ class Calculator {
       });
     }
 
+    const sign = isNegative ? "-" : "";
     if (decimalDigits != null) {
-      // Zaokrąglenie: usuń zbędne zera, max 6 cyfr po przecinku
-      const rounded = parseFloat(number).toFixed(6);
-      const trimmed = parseFloat(rounded).toString();
-      const trimmedDecimal = trimmed.split(".")[1];
-      return `${integerDisplay}.${trimmedDecimal ?? ""}`;
+      return `${sign}${integerDisplay}.${decimalDigits}`;
     } else {
-      return integerDisplay;
+      return `${sign}${integerDisplay}`;
     }
   }
 

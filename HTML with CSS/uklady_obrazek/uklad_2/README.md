@@ -1,6 +1,3 @@
-# 🖼️ Image Alignment Layout 2
+# 🖼️ Układ z Obrazkiem 2
 
-Demonstrating centered images, decorative frame borders, and responsive image containers.
-
-## 🚀 How to Run
-Open `index.html` in your web browser.
+Wyśrodkowane obrazy z dekoracyjnymi ramkami i kontenerami graficznymi.

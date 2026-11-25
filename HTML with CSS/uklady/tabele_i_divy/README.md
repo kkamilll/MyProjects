@@ -1,6 +1,3 @@
-# 📐 Tables vs Divs Layout Comparison
+# 📐 Porównanie Układów: Tabele vs Divy
 
-A direct comparison of page layouts built using traditional HTML tables (`tabele.html`) vs modern CSS divs and positioning (`divy.html`).
-
-## 🚀 How to Run
-Open `tabele.html` or `divy.html` in your web browser.
+Bezpośrednie porównanie klasycznego układu strony zbudowanego na tabelach HTML z nowoczesnym układem opartym na kontenerach `div` i CSS.

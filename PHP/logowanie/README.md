@@ -1,55 +1,56 @@
-# Employee Authentication System (PHP + MySQL)
+# System Logowania Pracowników (PHP + MySQL)
 
-A clean, modern user login and registration system built in pure PHP, using MySQL for persistence and a Glassmorphism dark UI (HTML/CSS).
-
----
-
-## 🛠️ Requirements
-- Web server with PHP 7+ / 8+ support (e.g. **XAMPP**, **Laragon**, **WampServer**, or PHP CLI)
-- **MySQL / MariaDB** database
+Nowoczesny system logowania i rejestracji pracowników napisany w czystym PHP, z bazą danych MySQL oraz ciemnym interfejsem Glassmorphism (HTML/CSS).
 
 ---
 
-## 🚀 Step-by-Step Installation & Launch
+## 🛠️ Wymagania
+- **Docker** (najprostsza opcja — wszystko działa od razu)
+- lub lokalny serwer z obsługą PHP 7+/8+ i **MySQL / MariaDB** (np. **XAMPP**, **Laragon**, **WampServer**)
 
-### Step 1: Import Database
-1. Open phpMyAdmin at [http://localhost/phpmyadmin](http://localhost/phpmyadmin).
-2. Go to the **Import** tab.
-3. Choose the `pracownicy.sql` file included in this project and click **Go**.
-   *(The script automatically creates the `pracownicy` database along with tables and default records).*
+---
 
-### Step 2: Run the Application
+## 🚀 Instrukcja uruchomienia
 
-#### Option A: 1-Click Launcher (Windows)
-Double-click **`run.bat`** in this directory.
+### Opcja A: Docker Compose (zalecana — automatyczna konfiguracja)
+```bash
+docker compose up -d --build
+```
+Otwórz w przeglądarce: [http://localhost:8081/login.php](http://localhost:8081/login.php) *(baza danych i konta testowe tworzą się automatycznie).*
 
-#### Option B: Built-in PHP CLI Server
+### Opcja B: Uruchomienie 1 kliknięciem (Windows)
+Uruchom MySQL (np. w XAMPP) i kliknij dwukrotnie **`run.bat`** w tym katalogu.
+
+### Opcja C: Wbudowany serwer PHP CLI
 ```powershell
 php -S localhost:8000
 ```
-Open in browser: [http://localhost:8000/index.php](http://localhost:8000/index.php)
+Otwórz w przeglądarce: [http://localhost:8000/index.php](http://localhost:8000/index.php)
 
-#### Option C: Via XAMPP htdocs
-1. Place this folder into `C:\xampp\htdocs\logowanie`.
-2. Ensure **Apache** and **MySQL** are running in XAMPP.
-3. Access: [http://localhost/logowanie/](http://localhost/logowanie/)
+### Opcja D: Przez XAMPP (`htdocs`)
+1. Skopiuj folder do `C:\xampp\htdocs\logowanie`.
+2. Uruchom **Apache** i **MySQL** w XAMPP.
+3. Otwórz: [http://localhost/logowanie/](http://localhost/logowanie/)
+
+*(Opcjonalnie możesz ręcznie zaimportować `pracownicy.sql` w phpMyAdmin, ale `db_connection.php` tworzy bazę, tabelę i konta automatycznie przy pierwszym połączeniu).*
 
 ---
 
-## 👥 Default Test Accounts
+## 👥 Domyślne konta testowe
 
-The database includes predefined test accounts for quick testing:
+Przy pierwszym uruchomieniu aplikacja automatycznie tworzy 3 konta testowe z poprawnymi hashami bcrypt:
 
-| Role | Username | Password | Email |
+| Rola | Login | Hasło | E-mail |
 |---|---|---|---|
-| 👑 Admin | `admin` | `admin123` | admin@firma.pl |
-| 💼 Employee | `jan.kowalski` | `pracownik1` | jan.kowalski@firma.pl |
+| 👑 Administrator | `admin` | `admin123` | admin@firma.pl |
+| 💼 Pracownik | `jan.kowalski` | `pracownik1` | jan.kowalski@firma.pl |
+| 📋 Kierownik | `anna.nowak` | `pracownik2` | anna.nowak@firma.pl |
 
-*You can also register a new account via the **Registration** form (`rejestracja.php`).*
+*Możesz też założyć nowe konto przez formularz rejestracji (`rejestracja.php`).*
 
 ---
 
-## 🔒 Security & Technical Features
-- **Cryptography:** Passwords are encrypted using bcrypt hashing via PHP's `password_hash()` with `PASSWORD_DEFAULT`.
-- **Session Management:** Secure page access control guarded by `$_SESSION` authentication tokens.
-- **UI Design:** Dark Glassmorphism interface styled with CSS `backdrop-filter` and Google Fonts (*Inter*).
+## 🔒 Bezpieczeństwo i funkcje
+- **Kryptografia:** Hasła są hashowane algorytmem bcrypt (`password_hash` / `password_verify`).
+- **Ochrona sesji:** Kontrola dostępu przez `$_SESSION` oraz regeneracja ID sesji po zalogowaniu (`session_regenerate_id`).
+- **Interfejs:** Ciemny motyw Glassmorphism z obsługą polskich znaków UTF-8.

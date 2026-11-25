@@ -11,28 +11,28 @@
         "name": "index.html",
         "type": "file",
         "path": "kalkulator/index.html",
-        "size": 4533,
+        "size": 1443,
         "ext": ".html",
         "isHtml": true,
-        "mtime": "2026-08-22T11:23:45.040Z"
+        "mtime": "2026-11-25T22:19:54.239Z"
       },
       {
         "name": "README.md",
         "type": "file",
         "path": "kalkulator/README.md",
-        "size": 1939,
+        "size": 1343,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-22T10:59:59.440Z"
+        "mtime": "2026-11-25T22:25:40.189Z"
       },
       {
         "name": "script.js",
         "type": "file",
         "path": "kalkulator/script.js",
-        "size": 7383,
+        "size": 7432,
         "ext": ".js",
         "isHtml": false,
-        "mtime": "2026-06-29T20:32:42.005Z"
+        "mtime": "2026-11-25T22:19:54.372Z"
       },
       {
         "name": "styles.css",
@@ -93,10 +93,10 @@
         "name": "README.md",
         "type": "file",
         "path": "proste_zadania/README.md",
-        "size": 823,
+        "size": 750,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:20:08.326Z"
+        "mtime": "2026-11-25T22:25:41.025Z"
       },
       {
         "name": "Zadania.txt",
@@ -483,10 +483,10 @@
                 "name": "fontello-embedded.css",
                 "type": "file",
                 "path": "strona_kurs/font/css1/fontello-embedded.css",
-                "size": 12007,
+                "size": 12011,
                 "ext": ".css",
                 "isHtml": false,
-                "mtime": "2019-02-11T08:50:58.000Z"
+                "mtime": "2026-11-25T22:19:54.429Z"
               },
               {
                 "name": "fontello-ie7-codes.css",
@@ -510,10 +510,10 @@
                 "name": "fontello.css",
                 "type": "file",
                 "path": "strona_kurs/font/css1/fontello.css",
-                "size": 1791,
+                "size": 1798,
                 "ext": ".css",
                 "isHtml": false,
-                "mtime": "2019-02-11T08:50:58.000Z"
+                "mtime": "2026-11-25T22:19:54.482Z"
               }
             ]
           },
@@ -759,10 +759,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_kurs/README.md",
-        "size": 1321,
+        "size": 885,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:20:12.856Z"
+        "mtime": "2026-11-25T22:25:42.002Z"
       },
       {
         "name": "s.css",
@@ -832,10 +832,10 @@
         "name": "README.md",
         "type": "file",
         "path": "strona_test/README.md",
-        "size": 501,
+        "size": 447,
         "ext": ".md",
         "isHtml": false,
-        "mtime": "2026-08-20T15:20:17.559Z"
+        "mtime": "2026-11-25T22:25:42.820Z"
       },
       {
         "name": "script.js",

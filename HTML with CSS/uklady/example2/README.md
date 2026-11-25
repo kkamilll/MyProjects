@@ -1,6 +1,6 @@
-# 📐 Multi-Page Layout Example 2
+# 📐 Przykład Układu Wielostronicowego 2
 
-A fluid website layout featuring responsive columns, navigation bar, and structured content sections.
+Elastyczny układ strony z kolumnami, paskiem nawigacji i uporządkowanymi sekcjami treści.
 
-## 🚀 How to Run
-Open `index.html` in your web browser.
+## 🚀 Jak uruchomić
+Otwórz `index.html` w przeglądarce.

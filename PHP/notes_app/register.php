@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $confirm_password = $_POST['confirm_password'];
 
     if ($password !== $confirm_password) {
-        $error_message = "Passwords do not match.";
+        $error_message = "Podane hasła nie są identyczne.";
     } else {
         $stmt = $conn->prepare("SELECT id FROM users WHERE username=?");
         $stmt->bind_param("s", $username);
@@ -16,19 +16,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = $stmt->get_result();
 
         if ($result->num_rows > 0) {
-            $error_message = "Username already exists.";
+            $error_message = "Taka nazwa użytkownika już istnieje.";
         } else {
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
             $stmt2 = $conn->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
             $stmt2->bind_param("ss", $username, $hashed_password);
-            
+
             if ($stmt2->execute()) {
+                session_regenerate_id(true);
                 $_SESSION['username'] = $username;
                 $_SESSION['user_id'] = $conn->insert_id;
                 header("Location: home.php");
                 exit();
             } else {
-                $error_message = "Registration failed. Try again.";
+                $error_message = "Rejestracja nie powiodła się. Spróbuj ponownie.";
             }
         }
     }
@@ -36,34 +37,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/style.css">
-    <title>Register</title>
+    <title>Rejestracja</title>
 </head>
 <body>
     <div class="container">
-        <h2>Register</h2>
+        <h2>Rejestracja</h2>
         <form action="register.php" method="post">
-            <label for="username">Username:</label>
-            <input type="text" name="username" required>
+            <label for="username">Nazwa użytkownika:</label>
+            <input type="text" id="username" name="username" required>
 
-            <label for="password">Password:</label>
-            <input type="password" name="password" required>
+            <label for="password">Hasło:</label>
+            <input type="password" id="password" name="password" required>
 
-            <label for="confirm_password">Confirm Password:</label>
-            <input type="password" name="confirm_password" required>
+            <label for="confirm_password">Powtórz hasło:</label>
+            <input type="password" id="confirm_password" name="confirm_password" required>
 
-            <button type="submit">Register</button>
+            <button type="submit">Zarejestruj się</button>
         </form>
 
-        <p>Already have an account? <a href="login.php">Login here</a>.</p>
+        <p>Masz już konto? <a href="login.php">Zaloguj się tutaj</a>.</p>
 
         <?php
         if (isset($error_message)) {
-            echo "<p class='error'>$error_message</p>";
+            echo "<p class='error'>" . htmlspecialchars($error_message, ENT_QUOTES, 'UTF-8') . "</p>";
         }
         ?>
     </div>
