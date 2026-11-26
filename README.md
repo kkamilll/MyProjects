@@ -1,129 +1,117 @@
-# 🚀 Przestrzeń Projektów Webowych
+# 🌐 MyProjects
 
-Kompleksowa kolekcja projektów **HTML5**, **CSS3**, **JavaScript** oraz **PHP i MySQL** z interaktywnymi eksploratorami na żywo, podglądem kodu źródłowego i nowoczesnym interfejsem.
+A collection of **HTML5**, **CSS3**, **JavaScript**, and **PHP / MySQL** web projects organized into a single workspace with interactive browsers, live previews, and source code inspection.
 
----
-
-## 📂 Struktura Repozytorium
-
-Workspace jest podzielony na trzy niezależne, w pełni funkcjonalne moduły:
-
-```text
-MyProjects/
-├── index.html                  # 🌐 Główny hub i strona startowa (moduły HTML, JS, PHP)
-├── package.json                # Metadane projektu i skrypty uruchomieniowe
-│
-├── HTML with CSS/              # 🎨 1. Projekty i układy HTML & CSS
-│   ├── index.html              # Dedykowany eksplorator drzewa katalogów HTML/CSS
-│   ├── 3_proste_zadania/       # Formularze danych i stylowanie przycisków radio
-│   ├── formularze/             # Rozbudowane formularze HTML5 i własne kontrolki
-│   ├── plany_lekcji/           # Plany lekcji w tabelach HTML i CSS Grid
-│   ├── strona_samouczek/       # Interaktywny samouczek i ściągawka ze znaczników HTML
-│   ├── strona_skra/            # Strony kibicowskie klubu siatkarskiego (v1 i v2)
-│   ├── strona_tutorial/        # Tutorial krok po kroku z układami i grafiką
-│   ├── strony_siatkowka/       # Układy meczowe i tabele turniejowe
-│   ├── uklady/                 # Techniki układów CSS (Flexbox, float, tabele vs divy)
-│   ├── uklady_marquee/         # Animacje przewijania tekstu (marquee)
-│   └── uklady_obrazek/         # Wyrównywanie obrazków i kontenery kart
-│
-├── JAVASCRIPT/                 # ⚡ 2. Aplikacje i algorytmy JavaScript
-│   ├── index.html              # Dedykowany eksplorator drzewa z podglądem na żywo
-│   ├── kalkulator/             # Nowoczesny kalkulator obiektowy (OOP) z obsługą klawiatury
-│   ├── proste_zadania/         # Zadania algorytmiczne i manipulacja DOM
-│   ├── strona_kurs/            # Wielostronicowy portal multimedialny
-│   └── strona_test/            # Interaktywny quiz i skrypty testowe
-│
-└── PHP/                        # 🐘 3. Aplikacje PHP, MySQL i Backend
-    ├── index.html              # Dedykowany eksplorator projektów PHP z podglądem kodu
-    ├── README.md               # Przewodnik po module PHP i instrukcje uruchomienia
-    ├── PHP_overview/           # 30+ skryptów edukacyjnych (OOP, formularze, gry, algorytmy, JSON)
-    ├── licznik_stron/          # Licznik unikalnych IP i rejestracja z MySQL i Dockerem
-    ├── logowanie/              # System logowania pracowników (bcrypt, sesje, SQL, Docker)
-    └── notes_app/              # Pełna aplikacja CRUD do notatek z Docker Compose i MySQL
-```
+The repository is split into three independent modules (**HTML & CSS**, **JavaScript**, and **PHP**), all linked from a central hub (`index.html`).
 
 ---
 
-## 🎨 1. Moduł HTML & CSS
+## 🧩 Modules
 
-Poświęcony semantyce HTML5, nowoczesnemu stylowaniu CSS3, systemom układów (**CSS Grid**, **Flexbox**) oraz responsywnemu projektowaniu stron.
+### 1. HTML & CSS (`HTML with CSS/`)
+Focused on semantic HTML5, CSS3 styling, layouts (**Flexbox**, **CSS Grid**), tables, and forms. Open `HTML with CSS/index.html` to browse and preview each exercise in a dedicated explorer.
 
-- **Niezależny eksplorator:** Otwórz `HTML with CSS/index.html`, aby przeglądać, uruchamiać i testować każde ćwiczenie w interaktywnym interfejsie.
-- **Główne zagadnienia:**
-  - Semantyczna struktura HTML5 (`<header>`, `<nav>`, `<main>`, `<article>`, `<footer>`)
-  - Walidacja formularzy i dostępne kontrolki interfejsu
-  - Zaawansowane stylowanie tabel i elastyczne siatki
-  - Responsywne pozycjonowanie i nowoczesne zmienne CSS
+- **Forms & Inputs:** `3_proste_zadania/`, `formularze/` (HTML5 forms, validation, custom radio/input styling)
+- **Tables & Schedules:** `plany_lekcji/`, `strony_siatkowka/` (timetables, match layouts, tournament tables)
+- **Tutorials & Fan Pages:** `strona_samouczek/`, `strona_tutorial/`, `strona_skra/` (HTML tag cheat sheet, step-by-step layouts, volleyball club pages)
+- **Layout Techniques:** `uklady/`, `uklady_marquee/`, `uklady_obrazek/` (Flexbox, floats, table vs. div layouts, marquee scrolling, image cards)
 
----
+### 2. JavaScript (`JAVASCRIPT/`)
+Focused on algorithms, DOM manipulation, events, and standalone vanilla JavaScript (ES6+) apps. Open `JAVASCRIPT/index.html` to launch and test projects live.
 
-## ⚡ 2. Moduł JavaScript
+- **Calculator (`kalkulator/`):** Object-oriented calculator with keyboard support, dynamic font scaling, and error handling.
+- **Exercises & Algorithms (`proste_zadania/`):** Loops, conditionals, arrays, DOM manipulation, and event handling.
+- **Course Portal & Quiz (`strona_kurs/`, `strona_test/`):** Multi-page multimedia layout, animations, forms, and interactive quiz scripts.
 
-Skupia się na zadaniach algorytmicznych, manipulacji DOM, obsłudze zdarzeń oraz samodzielnych aplikacjach napisanych w czystym JavaScript (ES6+).
+### 3. PHP & Backend (`PHP/`)
+Focused on server-side PHP, relational databases (MySQL), session-based authentication, password hashing, and Docker containerization. Open `PHP/index.html` to browse the project tree, read source code, and view per-project docs.
 
-- **Niezależny eksplorator:** Otwórz `JAVASCRIPT/index.html`, aby uruchamiać skrypty i podglądać aplikacje na żywo.
-- **Wyróżnione projekty:**
-  - **Nowoczesny Kalkulator Pro:** Obiektowy kalkulator z pełną obsługą klawiatury, dynamicznym skalowaniem czcionki i walidacją błędów.
-  - **Zadania DOM i algorytmy:** Ćwiczenia z pętli, warunków, tablic i zdarzeń.
-  - **Portal Kursu Multimedialnego:** Dynamiczne elementy strony, animacje i formularze.
-
----
-
-## 🐘 3. Moduł PHP i Backend
-
-Skupia się na programowaniu po stronie serwera, relacyjnych bazach danych (MySQL), uwierzytelnianiu, kryptografii i konteneryzacji z Dockerem.
-
-- **Niezależny eksplorator:** Otwórz `PHP/index.html`, aby przeglądać drzewo projektów, podglądać kod źródłowy, czytać dokumentację i pobierać paczki ZIP.
-- **Wyróżnione projekty:**
-  - **Przegląd PHP (`PHP_overview`):** Ponad 30 praktycznych skryptów obejmujących OOP, własne funkcje, tablice, parsowanie JSON, gry i kalkulatory.
-  - **Licznik Odwiedzin i Rejestracja (`licznik_stron`):** Zliczanie unikalnych adresów IP i formularz rejestracji oparty na bezpiecznych `mysqli` Prepared Statements, hashowaniu haseł i Dockerze.
-  - **System Logowania (`logowanie`):** Logowanie i rejestracja oparte na sesjach, bezpiecznym `password_hash()` (bcrypt), MySQL i Dockerze.
-  - **Aplikacja Notatek (`notes_app`):** Kompletna aplikacja CRUD z uwierzytelnianiem, skonteneryzowana w Docker Compose (Apache + PHP 8 + MySQL 8).
+- **PHP Overview (`PHP_overview/`):** 30+ educational scripts covering OOP, custom functions, arrays, JSON parsing, forms, calculators, and mini-games.
+- **Page Counter & Registration (`licznik_stron/`):** Unique IP visit counter and registration form using `mysqli` prepared statements, password hashing, MySQL, and Docker.
+- **Login System (`logowanie/`):** Employee login and registration using PHP sessions, `password_hash()` (bcrypt), MySQL, and Docker.
+- **Notes App (`notes_app/`):** Full CRUD notes application with user authentication, packaged with Docker Compose (Apache + PHP 8 + MySQL 8).
 
 ---
 
-## 🚀 Szybki Start (Uruchomienie Lokalne)
-
-### Opcja A: Skrypty NPM (zalecane dla HTML, CSS i JS)
-
-Uruchom lokalny serwer statyczny:
+## 💻 Setup & Running Locally
 
 ```bash
-# Uruchom lokalny serwer:
-npm run dev
-# lub
-npm start
+git clone https://github.com/kkamilll/MyProjects.git
+cd MyProjects
 ```
 
-### Opcja B: Uruchamianie projektów PHP
+### HTML, CSS & JavaScript
+Start a local static server from the repository root:
+```bash
+npm run dev
+# or
+npm start
+```
+Then open the displayed `localhost` URL to access the main hub (`index.html`) or any module explorer directly.
 
-Każdy projekt PHP możesz uruchomić przez wbudowany serwer PHP, `run.bat` lub Docker Compose:
-
-```powershell
-# Wbudowany serwer PHP (np. dla PHP_overview):
-cd "PHP/PHP_overview"
+### PHP Projects
+Run PHP projects using the built-in PHP server, the included `run.bat` scripts, or Docker Compose:
+```bash
+# Built-in PHP server (e.g. PHP_overview)
+cd PHP/PHP_overview
 php -S localhost:8000
 
-# Docker Compose (dla notes_app, licznik_stron lub logowanie):
-cd "PHP/notes_app"
+# Docker Compose (for notes_app, licznik_stron, or logowanie)
+cd PHP/notes_app
 docker compose up -d --build
 ```
 
 ---
 
-## 📜 Dostępne skrypty NPM
+## ⚙️ NPM Scripts
 
-| Komenda | Opis |
-|---|---|
-| `npm run dev` / `npm start` | Uruchamia szybki lokalny serwer statyczny dla całego projektu |
-| `npm run scan` | Skanuje wszystkie katalogi (HTML, JS, PHP) i aktualizuje indeksy oraz portale |
-| `npm run scan:html` | Ponownie indeksuje drzewo projektów HTML i CSS |
-| `npm run scan:js` | Ponownie indeksuje drzewo projektów JavaScript |
-| `npm run scan:php` | Ponownie indeksuje drzewo projektów PHP i aktualizuje portal PHP |
-| `npm run build` | Buduje i synchronizuje wszystkie drzewa projektów |
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` / `npm start` | Starts a local static server for the workspace |
+| `npm run scan` | Re-indexes all modules (HTML, JS, PHP) and updates portal data |
+| `npm run scan:html` | Re-indexes the HTML & CSS project tree |
+| `npm run scan:js` | Re-indexes the JavaScript project tree |
+| `npm run scan:php` | Re-indexes the PHP project tree and updates the PHP portal |
+| `npm run build` | Runs all project tree generators |
 
 ---
 
-## 📄 Licencja
+## 📁 Project Structure
 
-Udostępniane na licencji ISC. Autor: [Kamil](https://github.com/kkamilll).
+```text
+MyProjects/
+├── index.html                  # Main hub linking all three modules
+├── package.json                # Project metadata and npm scripts
+├── HTML with CSS/              # HTML5 & CSS3 exercises and explorer
+│   ├── index.html              # Module explorer
+│   ├── 3_proste_zadania/
+│   ├── formularze/
+│   ├── plany_lekcji/
+│   ├── strona_samouczek/
+│   ├── strona_skra/
+│   ├── strona_tutorial/
+│   ├── strony_siatkowka/
+│   ├── uklady/
+│   ├── uklady_marquee/
+│   └── uklady_obrazek/
+├── JAVASCRIPT/                 # Vanilla JS apps, algorithms, and explorer
+│   ├── index.html              # Module explorer
+│   ├── kalkulator/
+│   ├── proste_zadania/
+│   ├── strona_kurs/
+│   └── strona_test/
+├── PHP/                        # PHP, MySQL & Docker apps and explorer
+│   ├── index.html              # Module explorer with source viewer
+│   ├── README.md               # PHP module guide
+│   ├── PHP_overview/
+│   ├── licznik_stron/
+│   ├── logowanie/
+│   └── notes_app/
+└── README.md                   # Documentation
+```
+
+---
+
+## 📄 License
+
+Licensed under the ISC License. Created by [Kamil](https://github.com/kkamilll).
