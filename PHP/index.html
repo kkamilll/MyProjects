@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eksplorator Projektów PHP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #06090f;
+      --bg-surface: #0a0e17;
+      --bg-elevated: #0f1523;
+      --bg-hover: rgba(0, 229, 255, 0.05);
+      --bg-active: rgba(0, 229, 255, 0.1);
+      
+      --border-subtle: #151d2d;
+      --border-line: #17263c;
+      
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #475569;
+      --text-size: #52637a;
+      
+      --accent-cyan: #00e5ff;
+      --accent-cyan-hover: #38bdf8;
+      --accent-emerald: #00f59b;
+      --accent-amber: #f59e0b;
+      
+      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      
+      --radius-sm: 5px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 15%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 3rem;
+    }
+
+    header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .header-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(0, 245, 155, 0.8);
+      animation: pulse-dot 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.15); }
+    }
+
+    .header-title {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    /* Search box */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      background: #060910;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem 0.35rem 1.75rem;
+      width: 180px;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-cyan);
+      width: 230px;
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 7px;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      pointer-events: none;
+    }
+
+    .btn-group {
+      display: flex;
+      background: #05070c;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      gap: 3px;
+    }
+
+    .tool-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .tool-btn:hover {
+      color: #fff;
+      background: var(--bg-elevated);
+    }
+
+    .tool-btn .icon-sym {
+      color: #a78bfa;
+      font-weight: 700;
+    }
+
+    .explorer-window {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+      overflow: hidden;
+    }
+
+    .explorer-content {
+      padding: 0.6rem 0.5rem;
+    }
+
+    /* TREE VIEW */
+    .tree-container {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .tree-node {
+      user-select: none;
+      position: relative;
+    }
+
+    .tree-row {
+      display: flex;
+      align-items: center;
+      padding: 0.38rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease;
+      gap: 0.6rem;
+      color: inherit;
+      min-height: 38px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+
+    .tree-row:hover {
+      background: var(--bg-hover);
+    }
+
+    /* Toggle arrow */
+    .folder-toggle {
+      width: 14px;
+      height: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-cyan);
+      font-size: 0.7rem;
+      line-height: 1;
+      transition: transform 0.15s ease;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .folder-toggle.collapsed {
+      transform: rotate(-90deg);
+      color: #4a5c78;
+    }
+
+    .node-spacer {
+      width: 14px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .node-icon {
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 20px;
+    }
+
+    .node-name {
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.3px;
+    }
+
+    .tree-row.is-file .node-name {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .tree-row.is-file.is-executable .node-name {
+      color: #38bdf8;
+      font-weight: 500;
+    }
+
+    .tree-row.is-file.is-executable:hover .node-name {
+      color: #67e8f9;
+      text-decoration: underline;
+    }
+
+    .tree-row.is-file.is-readme .node-name {
+      color: #f1f5f9;
+      font-weight: 500;
+    }
+
+    .tree-row.is-file.is-readme:hover .node-name {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+    }
+
+    .node-meta {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .file-size {
+      font-size: 0.78rem;
+      color: var(--text-size);
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .action-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ZIP button (amber) */
+    .zip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .zip-btn:hover {
+      background: #f59e0b;
+      color: #000;
+      border-color: #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+    }
+
+    .zip-btn.loading {
+      opacity: 0.7;
+      pointer-events: none;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    /* Info / How to Run button (purple/cyan) */
+    .info-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #c084fc;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .info-btn:hover {
+      background: #a855f7;
+      color: #000;
+      border-color: #a855f7;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+    }
+
+    /* README preview badge button */
+    .readme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .readme-badge:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+
+    /* General Launch / Link button */
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(0, 229, 255, 0.09);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--accent-cyan);
+      padding: 0.22rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .launch-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+    }
+
+    /* Tree children and Guide Line */
+    .tree-children {
+      display: none;
+      position: relative;
+    }
+
+    .tree-children.open {
+      display: block;
+    }
+
+    .tree-children-wrapper {
+      position: relative;
+    }
+
+    .tree-guide-line {
+      position: absolute;
+      top: 0;
+      bottom: 6px;
+      width: 1px;
+      background: var(--border-line);
+      pointer-events: none;
+    }
+
+    .empty-search {
+      padding: 2.5rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* README Modal */
+    .preview-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .preview-modal-overlay.open {
+      display: flex;
+    }
+
+    .preview-modal-card {
+      background: #0d121f;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 900px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+      overflow: hidden;
+      animation: modal-appear 0.2s ease-out;
+    }
+
+    @keyframes modal-appear {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .preview-header {
+      padding: 0.9rem 1.25rem;
+      background: #111728;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .preview-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow: hidden;
+    }
+
+    .preview-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-path {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .preview-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex-grow: 1;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    .markdown-body {
+      font-family: var(--font-sans);
+      color: #cbd5e1;
+    }
+
+    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+      color: #ffffff;
+      margin-top: 1.2rem;
+      margin-bottom: 0.6rem;
+      font-family: var(--font-mono);
+    }
+
+    .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.4rem; }
+    .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.3rem; }
+    .markdown-body h3 { font-size: 1.1rem; }
+
+    .markdown-body p, .markdown-body ul, .markdown-body ol {
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body ul, .markdown-body ol {
+      padding-left: 1.5rem;
+    }
+
+    .markdown-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .markdown-body code {
+      font-family: var(--font-mono);
+      background: #060910;
+      border: 1px solid var(--border-line);
+      color: var(--accent-cyan);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    .markdown-body pre {
+      background: #060910;
+      border: 1px solid var(--border-line);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #e2e8f0;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .markdown-body th, .markdown-body td {
+      border: 1px solid var(--border-line);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+
+    .markdown-body th {
+      background: #0f1628;
+      color: #fff;
+    }
+
+    .markdown-body blockquote {
+      border-left: 3px solid var(--accent-cyan);
+      padding-left: 1rem;
+      margin: 1rem 0;
+      color: #94a3b8;
+    }
+
+    .markdown-body hr {
+      border: none;
+      height: 1px;
+      background: var(--border-line);
+      margin: 1.5rem 0;
+    }
+
+    /* Modal dialog for running PHP */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #0d121f;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      animation: modal-appear 0.2s ease-out;
+    }
+
+    .modal-header {
+      padding: 1rem 1.25rem;
+      background: #111728;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .run-box-cmd {
+      background: #060910;
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #00f59b;
+    }
+
+    .run-box-copy {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.8rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .run-box-copy:hover {
+      color: #fff;
+      background: var(--bg-elevated);
+    }
+
+    .modal-actions {
+      padding: 0.85rem 1.25rem;
+      background: #080c14;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    #zip-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f1624;
+      border: 1px solid var(--accent-cyan);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 9999;
+    }
+
+    @media (max-width: 768px) {
+      .app-container {
+        padding: 0.5rem;
+      }
+      .header-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .toolbar {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .search-box input {
+        width: 140px;
+      }
+      .search-box input:focus {
+        width: 160px;
+      }
+      .tree-row {
+        padding: 0.35rem 0.5rem;
+      }
+      .file-size {
+        display: none;
+      }
+      .preview-modal-overlay {
+        padding: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <div class="header-banner">
+        <div class="logo-group">
+          <a href="../index.html" class="back-btn" title="Powrót do głównego menu">← Menu</a>
+          <div class="header-title">PROJEKTY PHP</div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="filter-input" placeholder="Szukaj plików..." autocomplete="off">
+          </div>
+          <div class="btn-group">
+            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Dokumentacja sekcji">
+              <span class="icon-sym">📝</span> README
+            </button>
+            <button class="tool-btn" id="expand-all-btn" title="Rozwiń wszystkie foldery">
+              <span class="icon-sym">+</span> Rozwiń
+            </button>
+            <button class="tool-btn" id="collapse-all-btn" title="Zwiń wszystkie foldery">
+              <span class="icon-sym">−</span> Zwiń
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="explorer-window">
+      <div class="explorer-content" id="content-container"></div>
+    </main>
+  </div>
+
+  <!-- PHP Run Helper Modal -->
+  <div class="modal-overlay" id="phpModal" onclick="closePhpModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>🐘</span>
+          <span id="modalProjectTitle">Uruchamianie projektu PHP</span>
+        </div>
+        <button class="modal-close" onclick="closePhpModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.25); padding: 0.75rem; border-radius: 6px; color: #a5f3fc;">
+          💡 <strong>Wskazówka:</strong> Kod PHP wymaga lokalnego serwera/interpretera (XAMPP, Laragon lub serwer PHP CLI).
+        </div>
+
+        <div>
+          <strong style="color: #fff;">Opcja 1 (Windows — 1 kliknięcie):</strong>
+          <p style="color: var(--text-muted); margin-top: 0.2rem;">
+            W folderze projektu kliknij dwukrotnie: <code style="color: #00e5ff; background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px;">run.bat</code>
+          </p>
+        </div>
+
+        <div>
+          <strong style="color: #fff;">Opcja 2 (Terminal — PHP CLI):</strong>
+          <p style="color: var(--text-muted); margin-top: 0.2rem;">Uruchom poniższą komendę z głównego katalogu projektu:</p>
+          <div class="run-box-cmd" style="margin-top: 0.4rem;">
+            <span id="modalCmdText">php -S localhost:8000</span>
+            <button class="run-box-copy" onclick="copyCmdText()">📋 Kopiuj</button>
+          </div>
+        </div>
+
+        <div id="modalNotesSection">
+          <strong style="color: #fff;">Baza danych i informacje:</strong>
+          <p style="color: var(--text-muted); margin-top: 0.2rem;" id="modalNotesText"></p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="tool-btn" style="background: rgba(255,255,255,0.06);" onclick="closePhpModal()">Zamknij</button>
+        <a id="modalDirectLink" href="#" target="_blank" class="launch-btn" style="padding: 0.35rem 0.9rem;">
+          🚀 Otwórz na localhost:8000
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- README Modal -->
+  <div class="preview-modal-overlay" id="previewModal" onclick="closePreviewModal(event)">
+    <div class="preview-modal-card" onclick="event.stopPropagation()">
+      <div class="preview-header">
+        <div class="preview-title-wrap">
+          <span style="font-size: 1.3rem;">📝</span>
+          <div>
+            <div class="preview-title" id="previewFileName">README.md</div>
+            <div class="preview-path" id="previewFilePath">PHP/PHP_overview/README.md</div>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Kopiuj</button>
+          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Pobierz</a>
+          <button class="tool-btn" onclick="closePreviewModal()">❌ Zamknij</button>
+        </div>
+      </div>
+      <div class="preview-body" id="previewBody">
+        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="zip-toast">
+    <span id="zip-toast-icon">📦</span>
+    <span id="zip-toast-text">Przygotowywanie archiwum ZIP...</span>
+  </div>
+
+  <script>
+    const TREE_DATA = [
+  {
+    "name": "licznik_stron",
+    "type": "dir",
+    "path": "licznik_stron",
+    "phpCount": 3,
+    "htmlCount": 0,
+    "mainFile": "licznik_stron/index.php",
+    "totalFiles": 8,
+    "children": [
+      {
+        "name": "bazy_danych",
+        "type": "dir",
+        "path": "licznik_stron/bazy_danych",
+        "phpCount": 0,
+        "htmlCount": 0,
+        "mainFile": null,
+        "totalFiles": 2,
+        "children": [
+          {
+            "name": "init-db.sql",
+            "type": "file",
+            "path": "licznik_stron/bazy_danych/init-db.sql",
+            "size": 958,
+            "ext": ".sql",
+            "isPhp": false,
+            "isHtml": false,
+            "mtime": "2026-11-25T22:19:54.495Z"
+          },
+          {
+            "name": "README.md",
+            "type": "file",
+            "path": "licznik_stron/bazy_danych/README.md",
+            "size": 456,
+            "ext": ".md",
+            "isPhp": false,
+            "isHtml": false,
+            "mtime": "2026-12-06T11:37:13.260Z"
+          }
+        ]
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "licznik_stron/index.php",
+        "size": 1695,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:36:14.634Z"
+      },
+      {
+        "name": "licznik.php",
+        "type": "file",
+        "path": "licznik_stron/licznik.php",
+        "size": 1916,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-13T21:49:05.159Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "licznik_stron/README.md",
+        "size": 967,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:37:13.171Z"
+      },
+      {
+        "name": "rejestracja.php",
+        "type": "file",
+        "path": "licznik_stron/rejestracja.php",
+        "size": 10917,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:30:17.531Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "licznik_stron/run.bat",
+        "size": 746,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:44:41.332Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "licznik_stron/style.css",
+        "size": 8071,
+        "ext": ".css",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:25:10.583Z"
+      }
+    ]
+  },
+  {
+    "name": "logowanie",
+    "type": "dir",
+    "path": "logowanie",
+    "phpCount": 6,
+    "htmlCount": 0,
+    "mainFile": "logowanie/index.php",
+    "totalFiles": 10,
+    "children": [
+      {
+        "name": "dashboard.php",
+        "type": "file",
+        "path": "logowanie/dashboard.php",
+        "size": 5763,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:30:53.555Z"
+      },
+      {
+        "name": "db_connection.php",
+        "type": "file",
+        "path": "logowanie/db_connection.php",
+        "size": 3619,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:30:16.684Z"
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "logowanie/index.php",
+        "size": 171,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:07:26.570Z"
+      },
+      {
+        "name": "login.php",
+        "type": "file",
+        "path": "logowanie/login.php",
+        "size": 4540,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:30:16.839Z"
+      },
+      {
+        "name": "logout.php",
+        "type": "file",
+        "path": "logowanie/logout.php",
+        "size": 310,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:30:17.145Z"
+      },
+      {
+        "name": "pracownicy.sql",
+        "type": "file",
+        "path": "logowanie/pracownicy.sql",
+        "size": 902,
+        "ext": ".sql",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-11-25T22:19:54.713Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "logowanie/README.md",
+        "size": 1086,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:37:13.340Z"
+      },
+      {
+        "name": "rejestracja.php",
+        "type": "file",
+        "path": "logowanie/rejestracja.php",
+        "size": 5480,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:30:17.068Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "logowanie/run.bat",
+        "size": 600,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:08:05.934Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "logowanie/style.css",
+        "size": 7770,
+        "ext": ".css",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T11:08:01.329Z"
+      }
+    ]
+  },
+  {
+    "name": "notes_app",
+    "type": "dir",
+    "path": "notes_app",
+    "phpCount": 11,
+    "htmlCount": 0,
+    "mainFile": "notes_app/index.php",
+    "totalFiles": 15,
+    "children": [
+      {
+        "name": "assets",
+        "type": "dir",
+        "path": "notes_app/assets",
+        "phpCount": 0,
+        "htmlCount": 0,
+        "mainFile": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "css",
+            "type": "dir",
+            "path": "notes_app/assets/css",
+            "phpCount": 0,
+            "htmlCount": 0,
+            "mainFile": null,
+            "totalFiles": 1,
+            "children": [
+              {
+                "name": "style.css",
+                "type": "file",
+                "path": "notes_app/assets/css/style.css",
+                "size": 1091,
+                "ext": ".css",
+                "isPhp": false,
+                "isHtml": false,
+                "mtime": "2026-11-25T22:17:08.247Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "config",
+        "type": "dir",
+        "path": "notes_app/config",
+        "phpCount": 1,
+        "htmlCount": 0,
+        "mainFile": "notes_app/config/db_connection.php",
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "db_connection.php",
+            "type": "file",
+            "path": "notes_app/config/db_connection.php",
+            "size": 1171,
+            "ext": ".php",
+            "isPhp": true,
+            "isHtml": false,
+            "mtime": "2026-12-06T11:29:47.125Z"
+          }
+        ]
+      },
+      {
+        "name": "add_note.php",
+        "type": "file",
+        "path": "notes_app/add_note.php",
+        "size": 1556,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:29:47.420Z"
+      },
+      {
+        "name": "change_password.php",
+        "type": "file",
+        "path": "notes_app/change_password.php",
+        "size": 3160,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:29:47.651Z"
+      },
+      {
+        "name": "delete_note.php",
+        "type": "file",
+        "path": "notes_app/delete_note.php",
+        "size": 620,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:29:47.576Z"
+      },
+      {
+        "name": "edit_note.php",
+        "type": "file",
+        "path": "notes_app/edit_note.php",
+        "size": 2355,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:29:47.499Z"
+      },
+      {
+        "name": "home.php",
+        "type": "file",
+        "path": "notes_app/home.php",
+        "size": 2024,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:29:47.340Z"
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "notes_app/index.php",
+        "size": 165,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-11-25T22:19:54.899Z"
+      },
+      {
+        "name": "init.sql",
+        "type": "file",
+        "path": "notes_app/init.sql",
+        "size": 464,
+        "ext": ".sql",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-13T20:17:21.335Z"
+      },
+      {
+        "name": "login.php",
+        "type": "file",
+        "path": "notes_app/login.php",
+        "size": 2256,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:29:47.195Z"
+      },
+      {
+        "name": "logout.php",
+        "type": "file",
+        "path": "notes_app/logout.php",
+        "size": 310,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:29:47.731Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "notes_app/README.md",
+        "size": 1120,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:37:13.086Z"
+      },
+      {
+        "name": "register.php",
+        "type": "file",
+        "path": "notes_app/register.php",
+        "size": 3015,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:29:47.271Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "notes_app/run.bat",
+        "size": 732,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:44:45.800Z"
+      },
+      {
+        "name": "view_note.php",
+        "type": "file",
+        "path": "notes_app/view_note.php",
+        "size": 1164,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:30:53.480Z"
+      }
+    ]
+  },
+  {
+    "name": "PHP_overview",
+    "type": "dir",
+    "path": "PHP_overview",
+    "phpCount": 24,
+    "htmlCount": 2,
+    "mainFile": "PHP_overview/index.php",
+    "totalFiles": 34,
+    "children": [
+      {
+        "name": "advanced_functions.php",
+        "type": "file",
+        "path": "PHP_overview/advanced_functions.php",
+        "size": 3365,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:27:55.440Z"
+      },
+      {
+        "name": "animal_hotel.html",
+        "type": "file",
+        "path": "PHP_overview/animal_hotel.html",
+        "size": 5363,
+        "ext": ".html",
+        "isPhp": false,
+        "isHtml": true,
+        "mtime": "2026-07-08T17:17:34.334Z"
+      },
+      {
+        "name": "arrays_tutorial.php",
+        "type": "file",
+        "path": "PHP_overview/arrays_tutorial.php",
+        "size": 3299,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:29:57.110Z"
+      },
+      {
+        "name": "baza.json",
+        "type": "file",
+        "path": "PHP_overview/baza.json",
+        "size": 1432,
+        "ext": ".json",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2019-11-04T16:54:22.000Z"
+      },
+      {
+        "name": "binary_converter.php",
+        "type": "file",
+        "path": "PHP_overview/binary_converter.php",
+        "size": 2401,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:10:34.251Z"
+      },
+      {
+        "name": "car_parts.php",
+        "type": "file",
+        "path": "PHP_overview/car_parts.php",
+        "size": 6645,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:07:02.994Z"
+      },
+      {
+        "name": "construction_calc.php",
+        "type": "file",
+        "path": "PHP_overview/construction_calc.php",
+        "size": 5738,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:06:54.841Z"
+      },
+      {
+        "name": "custom_functions.php",
+        "type": "file",
+        "path": "PHP_overview/custom_functions.php",
+        "size": 3063,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:42.388Z"
+      },
+      {
+        "name": "exercises.php",
+        "type": "file",
+        "path": "PHP_overview/exercises.php",
+        "size": 2252,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:07:56.945Z"
+      },
+      {
+        "name": "form.php",
+        "type": "file",
+        "path": "PHP_overview/form.php",
+        "size": 1469,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:46.417Z"
+      },
+      {
+        "name": "functions.php",
+        "type": "file",
+        "path": "PHP_overview/functions.php",
+        "size": 6471,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:46:23.555Z"
+      },
+      {
+        "name": "guess_game.php",
+        "type": "file",
+        "path": "PHP_overview/guess_game.php",
+        "size": 2006,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:06:25.498Z"
+      },
+      {
+        "name": "img_car_parts.png",
+        "type": "file",
+        "path": "PHP_overview/img_car_parts.png",
+        "size": 566284,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:05:50.455Z"
+      },
+      {
+        "name": "img_pet_hotel.png",
+        "type": "file",
+        "path": "PHP_overview/img_pet_hotel.png",
+        "size": 709427,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:06:15.947Z"
+      },
+      {
+        "name": "img_registration.png",
+        "type": "file",
+        "path": "PHP_overview/img_registration.png",
+        "size": 579596,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:06:03.783Z"
+      },
+      {
+        "name": "img_renovation.png",
+        "type": "file",
+        "path": "PHP_overview/img_renovation.png",
+        "size": 741263,
+        "ext": ".png",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:05:38.298Z"
+      },
+      {
+        "name": "index.php",
+        "type": "file",
+        "path": "PHP_overview/index.php",
+        "size": 3633,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:15:38.486Z"
+      },
+      {
+        "name": "json_parsing.php",
+        "type": "file",
+        "path": "PHP_overview/json_parsing.php",
+        "size": 1432,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:31:45.839Z"
+      },
+      {
+        "name": "loops.php",
+        "type": "file",
+        "path": "PHP_overview/loops.php",
+        "size": 2070,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:35.763Z"
+      },
+      {
+        "name": "math_quiz.php",
+        "type": "file",
+        "path": "PHP_overview/math_quiz.php",
+        "size": 5351,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:24:13.214Z"
+      },
+      {
+        "name": "oop_tutorial.php",
+        "type": "file",
+        "path": "PHP_overview/oop_tutorial.php",
+        "size": 7174,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:29:33.940Z"
+      },
+      {
+        "name": "process.php",
+        "type": "file",
+        "path": "PHP_overview/process.php",
+        "size": 3294,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:44.401Z"
+      },
+      {
+        "name": "pyramid.php",
+        "type": "file",
+        "path": "PHP_overview/pyramid.php",
+        "size": 2084,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:53:39.501Z"
+      },
+      {
+        "name": "quadratic.php",
+        "type": "file",
+        "path": "PHP_overview/quadratic.php",
+        "size": 2405,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:27:57.464Z"
+      },
+      {
+        "name": "random_color.html",
+        "type": "file",
+        "path": "PHP_overview/random_color.html",
+        "size": 1434,
+        "ext": ".html",
+        "isPhp": false,
+        "isHtml": true,
+        "mtime": "2026-07-08T14:30:15.624Z"
+      },
+      {
+        "name": "random_loop.php",
+        "type": "file",
+        "path": "PHP_overview/random_loop.php",
+        "size": 1471,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:13:25.336Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "PHP_overview/README.md",
+        "size": 2506,
+        "ext": ".md",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-12-06T11:31:57.071Z"
+      },
+      {
+        "name": "rectangle.php",
+        "type": "file",
+        "path": "PHP_overview/rectangle.php",
+        "size": 1801,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:22:57.245Z"
+      },
+      {
+        "name": "registration_form.php",
+        "type": "file",
+        "path": "PHP_overview/registration_form.php",
+        "size": 4258,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:07:11.997Z"
+      },
+      {
+        "name": "run.bat",
+        "type": "file",
+        "path": "PHP_overview/run.bat",
+        "size": 182,
+        "ext": ".bat",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-08-22T10:44:35.850Z"
+      },
+      {
+        "name": "simple_loops.php",
+        "type": "file",
+        "path": "PHP_overview/simple_loops.php",
+        "size": 1568,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:16:00.823Z"
+      },
+      {
+        "name": "squares.php",
+        "type": "file",
+        "path": "PHP_overview/squares.php",
+        "size": 2022,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T13:48:36.519Z"
+      },
+      {
+        "name": "students_app.php",
+        "type": "file",
+        "path": "PHP_overview/students_app.php",
+        "size": 7908,
+        "ext": ".php",
+        "isPhp": true,
+        "isHtml": false,
+        "mtime": "2026-07-08T14:31:51.259Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "PHP_overview/style.css",
+        "size": 3873,
+        "ext": ".css",
+        "isPhp": false,
+        "isHtml": false,
+        "mtime": "2026-07-08T17:12:33.027Z"
+      }
+    ]
+  }
+];
+    const README_DATA = {
+  "README.md": "# Aplikacje PHP i Backend\n\nKolekcja projektów PHP, skryptów edukacyjnych oraz aplikacji webowych z bazą danych MySQL, uwierzytelnianiem użytkowników i ochroną sesji.\n\nPrzeglądaj strukturę plików i dokumentację w dedykowanym eksploratorze: `PHP/index.html`.\n\n## Projekty\n\n| Projekt | Opis | Baza danych | Jak uruchomić |\n|---|---|---|---|\n| **[PHP_overview](./PHP_overview)** | 30+ skryptów edukacyjnych i aplikacji (sklep, kalkulator remontu, quiz, gry, pętle, OOP, JSON) | Nie wymaga | `run.bat` lub `php -S localhost:8000` |\n| **[licznik_stron](./licznik_stron)** | Licznik unikalnych odwiedzin po IP oraz formularz rejestracji z listą rekordów | `bazy_danych/init-db.sql` | XAMPP MySQL + `run.bat` lub `htdocs` |\n| **[logowanie](./logowanie)** | System logowania i rejestracji pracowników (bcrypt, sesje, CSRF) | `pracownicy.sql` *(lub auto-inicjalizacja)* | XAMPP MySQL + `run.bat` lub `htdocs` |\n| **[notes_app](./notes_app)** | Pełna aplikacja CRUD do prywatnych notatek z logowaniem, zmianą hasła i ochroną CSRF | `init.sql` (baza `notes_db`) | XAMPP MySQL + `run.bat` lub `htdocs` |\n\n## Jak uruchomić projekty PHP\n\n### Metoda 1: Uruchomienie 1 kliknięciem (Windows — zalecana)\n1. W przypadku projektów bazodanowych uruchom **MySQL** w XAMPP i zaimportuj plik `.sql` w phpMyAdmin.\n2. Kliknij dwukrotnie **`run.bat`** w folderze wybranego projektu.\n\n### Metoda 2: Wbudowany serwer PHP CLI\n```powershell\ncd \"PHP/PHP_overview\"\nphp -S localhost:8000\n```\nNastępnie otwórz w przeglądarce `http://localhost:8000`.\n\n### Metoda 3: XAMPP (`htdocs`)\n1. Skopiuj folder projektu do `C:\\xampp\\htdocs\\`.\n2. Uruchom **Apache** i **MySQL** w panelu XAMPP.\n3. Zaimportuj odpowiedni plik `.sql` w **phpMyAdmin** (`http://localhost/phpmyadmin`).\n4. Otwórz `http://localhost/<nazwa_folderu>/`.\n",
+  "licznik_stron/bazy_danych/README.md": "# Schemat Bazy Danych — Licznik Odwiedzin i Rejestracja\n\nKatalog zawiera plik `init-db.sql`, który tworzy obie wymagane bazy danych w kodowaniu `utf8mb4`:\n- bazę **`licznik`** z tabelą `polaczenia` (unikalne adresy IP odwiedzających),\n- bazę **`test`** z tabelą `test` (zarejestrowani użytkownicy).\n\n## Import w phpMyAdmin\n1. Otwórz `http://localhost/phpmyadmin`.\n2. Przejdź do zakładki **Import**, wybierz `init-db.sql` i kliknij **Wykonaj**.\n",
+  "licznik_stron/README.md": "# Licznik Odwiedzin i Rejestracja Użytkowników (PHP + MySQL)\n\nAplikacja PHP złożona z dwóch modułów: licznika unikalnych odwiedzin na podstawie adresu IP (`index.php`) oraz formularza rejestracji użytkowników z podglądem zapisanych rekordów (`rejestracja.php`). Wykorzystuje zapytania parametryzowane `mysqli`, hashowanie haseł (`password_hash`) oraz ochronę CSRF.\n\n## Jak uruchomić\n\n### Krok 1: Baza danych\n1. Uruchom **MySQL** w XAMPP (lub Laragon).\n2. Otwórz **phpMyAdmin** (`http://localhost/phpmyadmin`) i zaimportuj plik `bazy_danych/init-db.sql` — automatycznie utworzy bazy `licznik` oraz `test` wraz z tabelami.\n\n### Krok 2: Uruchomienie aplikacji\n- **Windows (1 kliknięcie):** kliknij dwukrotnie `run.bat` w tym folderze.\n- **PHP CLI:** wykonaj `php -S localhost:8000` i otwórz `http://localhost:8000`.\n- **XAMPP (`htdocs`):** skopiuj folder do `C:\\xampp\\htdocs\\licznik_stron`, uruchom Apache i otwórz `http://localhost/licznik_stron/`.\n",
+  "logowanie/README.md": "# System Logowania Pracowników (PHP + MySQL)\n\nSystem logowania i rejestracji pracowników napisany w czystym PHP z bazą danych MySQL, hashowaniem haseł bcrypt (`password_hash`), ochroną sesji i tokenami CSRF.\n\n## Jak uruchomić\n\n1. Uruchom **MySQL** w XAMPP (lub Laragon).\n2. Uruchom aplikację jedną z metod:\n   - **Windows (1 kliknięcie):** kliknij dwukrotnie `run.bat` w tym folderze.\n   - **PHP CLI:** wykonaj `php -S localhost:8000` i otwórz `http://localhost:8000/login.php`.\n   - **XAMPP (`htdocs`):** skopiuj folder do `C:\\xampp\\htdocs\\logowanie`, uruchom Apache i otwórz `http://localhost/logowanie/`.\n\nBaza danych `pracownicy`, tabela `uzytkownicy` oraz konta testowe tworzą się automatycznie przy pierwszym uruchomieniu (możesz też ręcznie zaimportować `pracownicy.sql` w phpMyAdmin).\n\n## Domyślne konta testowe\n\n| Rola | Login | Hasło | E-mail |\n|---|---|---|---|\n| Administrator | `admin` | `admin123` | admin@firma.pl |\n| Pracownik | `jan.kowalski` | `pracownik1` | jan.kowalski@firma.pl |\n| Kierownik | `anna.nowak` | `pracownik2` | anna.nowak@firma.pl |\n",
+  "notes_app/README.md": "# Aplikacja Notatek (PHP + MySQL CRUD)\n\nAplikacja webowa do zarządzania prywatnymi notatkami napisana w **PHP 8** i **MySQL**, z uwierzytelnianiem użytkowników, ochroną CSRF i weryfikacją uprawnień.\n\n## Główne funkcje\n\n- **Konta użytkowników:** rejestracja (`register.php`), logowanie (`login.php`), zmiana hasła (`change_password.php`), wylogowanie (`logout.php`).\n- **Pełny CRUD:** dodawanie (`add_note.php`), przeglądanie (`home.php`, `view_note.php`), edycja (`edit_note.php`) i usuwanie metodą `POST` (`delete_note.php`) wyłącznie własnych notatek.\n\n## Jak uruchomić\n\n### Krok 1: Baza danych\n1. Uruchom **MySQL** w XAMPP (lub Laragon).\n2. Otwórz **phpMyAdmin** (`http://localhost/phpmyadmin`), utwórz bazę danych `notes_db` i zaimportuj plik `init.sql`.\n\n### Krok 2: Uruchomienie aplikacji\n- **Windows (1 kliknięcie):** kliknij dwukrotnie `run.bat` w tym folderze.\n- **PHP CLI:** wykonaj `php -S localhost:8000` i otwórz `http://localhost:8000/login.php`.\n- **XAMPP (`htdocs`):** skopiuj folder do `C:\\xampp\\htdocs\\notes_app`, uruchom Apache i otwórz `http://localhost/notes_app/login.php`.\n",
+  "PHP_overview/README.md": "# Przegląd PHP i Zestaw Edukacyjny\n\nWitaj w projekcie **PHP Overview**! To rozbudowana kolekcja skryptów i aplikacji webowych demonstrujących możliwości PHP 8, HTML5, CSS3 i JavaScript.\n\n---\n\n## Najważniejsze elementy\n\n- **Interaktywne formularze:** Obsługa metod GET/POST, walidacja, sanityzacja danych i obliczenia.\n- **Aplikacje biznesowe:** Symulator sklepu z częściami (`car_parts.php`), kalkulator kosztorysów remontowych (`construction_calc.php`), rejestracja pojazdu (`registration_form.php`), wyszukiwarka uczniów z bazą JSON (`students_app.php`).\n- **Gry i quizy:** Gra w zgadywanie liczby (`guess_game.php`), quiz matematyczny (`math_quiz.php`), kalkulator równania kwadratowego (`quadratic.php`), konwerter binarny (`binary_converter.php`).\n- **Algorytmy i pętle:** Rysowanie figur znakowych pętlami zagnieżdżonymi (`pyramid.php`, `squares.php`, `rectangle.php`, `loops.php`).\n- **Spójny interfejs:** Wspólny arkusz stylów `style.css`.\n\n---\n\n## Struktura Projektu\n\n### Aplikacje biznesowe i formularze\n* `construction_calc.php` — Kalkulator powierzchni i kosztów remontu.\n* `car_parts.php` — Sklep z częściami samochodowymi (koszyk, VAT, rabaty).\n* `registration_form.php` — Formularz rejestracji pojazdu.\n* `students_app.php` — Wyszukiwarka uczniów czytająca z `baza.json`.\n* `animal_hotel.html` — Cennik i kalkulator hotelu dla zwierząt.\n\n### Gry i kalkulatory\n* `guess_game.php` — Gra „Zgadnij liczbę” z podpowiedziami.\n* `math_quiz.php` — Test matematyczny z punktacją.\n* `quadratic.php` — Rozwiązywanie równania kwadratowego.\n* `binary_converter.php` — Konwerter z systemu dziesiętnego na binarny.\n\n### Podstawy i pętle\n* `simple_loops.php`, `squares.php`, `random_loop.php` — Podstawy iteracji.\n* `rectangle.php`, `loops.php`, `pyramid.php`, `exercises.php` — Pętle zagnieżdżone i wzory.\n\n### Zaawansowane PHP i OOP\n* `functions.php`, `custom_functions.php`, `advanced_functions.php` — Funkcje i zasięg zmiennych.\n* `arrays_tutorial.php` — Operacje na tablicach.\n* `oop_tutorial.php` — Programowanie obiektowe (klasy, dziedziczenie, gettery).\n* `json_parsing.php` — Odczyt i parsowanie plików JSON.\n\n---\n\n## Jak uruchomić\n\n### Metoda 1: Uruchomienie 1 kliknięciem (Windows)\nKliknij dwukrotnie plik **`run.bat`** w tym folderze.\n\n### Metoda 2: Wbudowany serwer PHP CLI\n```powershell\nphp -S localhost:8000\n```\nNastępnie otwórz **[http://localhost:8000/index.php](http://localhost:8000/index.php)** w przeglądarce.\n"
+};
+    const PROJECT_CONFIGS = {
+  "PHP_overview": {
+    "title": "Przegląd PHP i Zestaw Edukacyjny",
+    "sqlRequired": false,
+    "cmd": "cd PHP/PHP_overview && php -S localhost:8000",
+    "notes": "Nie wymaga bazy danych. Uruchom `run.bat` lub wykonaj `php -S localhost:8000` w terminalu."
+  },
+  "licznik_stron": {
+    "title": "Licznik Odwiedzin i Rejestracja",
+    "sqlRequired": true,
+    "dbName": "licznik oraz test",
+    "sqlFile": "bazy_danych/init-db.sql",
+    "cmd": "cd PHP/licznik_stron && php -S localhost:8000",
+    "notes": "Uruchom MySQL w XAMPP, zaimportuj `bazy_danych/init-db.sql` w phpMyAdmin, a następnie uruchom `run.bat` lub serwer PHP."
+  },
+  "logowanie": {
+    "title": "System Logowania Pracowników",
+    "sqlRequired": true,
+    "dbName": "pracownicy",
+    "sqlFile": "pracownicy.sql",
+    "cmd": "cd PHP/logowanie && php -S localhost:8000",
+    "notes": "Uruchom MySQL w XAMPP — baza `pracownicy` i konta testowe tworzą się automatycznie (admin/admin123, jan.kowalski/pracownik1, anna.nowak/pracownik2)."
+  },
+  "notes_app": {
+    "title": "Aplikacja Notatek (CRUD)",
+    "sqlRequired": true,
+    "dbName": "notes_db",
+    "sqlFile": "init.sql",
+    "cmd": "cd PHP/notes_app && php -S localhost:8000",
+    "notes": "Uruchom MySQL w XAMPP, utwórz bazę `notes_db` i zaimportuj `init.sql` w phpMyAdmin, a następnie uruchom `run.bat` lub serwer PHP."
+  }
+};
+    const expandedFolders = new Set();
+    let currentFilter = '';
+    let currentPreviewRawText = '';
+
+    function formatSize(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    function getFileIcon(ext, isPhp, isHtml) {
+      if (isPhp || isHtml) return '🌐';
+      if (['.css'].includes(ext)) return '🎨';
+      if (['.js'].includes(ext)) return '⚡';
+      if (['.sql'].includes(ext)) return '💾';
+      if (['.json'].includes(ext)) return '📦';
+      if (['.jpg', '.jpeg', '.png', '.gif', '.svg', '.ico', '.webp'].includes(ext)) return '🖼️';
+      if (['.md', '.txt'].includes(ext)) return '📝';
+      if (['.bat', '.sh', '.yml', '.yaml'].includes(ext)) return '⚙️';
+      return '📄';
+    }
+
+    function showToast(text, icon = '📦', duration = 3000) {
+      const toast = document.getElementById('zip-toast');
+      document.getElementById('zip-toast-icon').textContent = icon;
+      document.getElementById('zip-toast-text').textContent = text;
+      toast.style.display = 'flex';
+      if (duration > 0) {
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => {
+          toast.style.display = 'none';
+        }, duration);
+      }
+    }
+
+    async function openReadmeModal(filePath, fileName, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      const modal = document.getElementById('previewModal');
+      const nameEl = document.getElementById('previewFileName');
+      const pathEl = document.getElementById('previewFilePath');
+      const bodyEl = document.getElementById('previewBody');
+      const downloadBtn = document.getElementById('previewDownloadBtn');
+
+      nameEl.textContent = fileName;
+      pathEl.textContent = filePath;
+      downloadBtn.href = encodeURI(filePath);
+      downloadBtn.download = fileName;
+      modal.classList.add('open');
+
+      if (typeof README_DATA !== 'undefined' && README_DATA[filePath]) {
+        const text = README_DATA[filePath];
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+        return;
+      }
+
+      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>';
+
+      try {
+        const res = await fetch(encodeURI(filePath));
+        if (!res.ok) throw new Error('Nie udało się wczytać README');
+        const text = await res.text();
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+      } catch (err) {
+        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Nie udało się wczytać README. Możesz pobrać plik.</div>';
+      }
+    }
+
+    function closePreviewModal(e) {
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    function copyPreviewContent() {
+      if (currentPreviewRawText) {
+        navigator.clipboard.writeText(currentPreviewRawText);
+        showToast('Skopiowano treść README!', '📋', 2500);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePreviewModal();
+        closePhpModal();
+      }
+    });
+
+    function openPhpRunModal(folderPath, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      const projFolder = folderPath ? folderPath.split('/')[0] : '';
+      const cfg = PROJECT_CONFIGS[projFolder] || {
+        title: projFolder || 'Projekt PHP',
+        cmd: projFolder ? ('cd PHP/' + projFolder + ' && php -S localhost:8000') : 'php -S localhost:8000',
+        notes: 'Uruchom serwer PHP w katalogu projektu.'
+      };
+
+      document.getElementById('modalProjectTitle').innerText = cfg.title || projFolder;
+      document.getElementById('modalCmdText').innerText = cfg.cmd || ('cd PHP/' + projFolder + ' && php -S localhost:8000');
+      document.getElementById('modalNotesText').innerText = cfg.notes || 'Brak dodatkowych wymagań.';
+      
+      const directLink = document.getElementById('modalDirectLink');
+      directLink.href = 'http://localhost:8000';
+
+      document.getElementById('phpModal').classList.add('open');
+    }
+
+    function closePhpModal(e) {
+      document.getElementById('phpModal').classList.remove('open');
+    }
+
+    function copyCmdText() {
+      const text = document.getElementById('modalCmdText').innerText;
+      navigator.clipboard.writeText(text);
+      showToast('Skopiowano komendę do schowka!', '📋', 2500);
+    }
+
+    function getFolderFiles(folderPath, nodes = TREE_DATA) {
+      let targetNode = null;
+      function findDir(items) {
+        for (const item of items) {
+          if (item.type === 'dir') {
+            if (item.path === folderPath) {
+              targetNode = item;
+              return;
+            }
+            if (item.children) findDir(item.children);
+          }
+        }
+      }
+      findDir(nodes);
+
+      const files = [];
+      if (!targetNode) return files;
+
+      function collect(item) {
+        if (item.type === 'file') {
+          files.push(item.path);
+        } else if (item.type === 'dir' && item.children) {
+          for (const child of item.children) {
+            collect(child);
+          }
+        }
+      }
+      collect(targetNode);
+      return files;
+    }
+
+    async function downloadProjectZip(folderPath, folderName, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      if (typeof JSZip === 'undefined') {
+        alert('Biblioteka JSZip nie została jeszcze załadowana.');
+        return;
+      }
+
+      const files = getFolderFiles(folderPath);
+      if (files.length === 0) {
+        showToast('Brak plików do spakowania w tym folderze.', '⚠️', 3000);
+        return;
+      }
+
+      const btn = event ? event.currentTarget : null;
+      if (btn) btn.classList.add('loading');
+
+      showToast(`Pakowanie ${files.length} plików dla "${folderName}"...`, '⏳', 0);
+
+      try {
+        const zip = new JSZip();
+        const folderZip = zip.folder(folderName);
+        let addedCount = 0;
+
+        for (const filePath of files) {
+          const subPath = filePath.startsWith(folderPath + '/') ? filePath.substring(folderPath.length + 1) : filePath;
+          
+          try {
+            const response = await fetch(encodeURI(filePath));
+            if (!response.ok) throw new Error(`Nie udało się pobrać ${filePath}`);
+            const blob = await response.blob();
+            folderZip.file(subPath, blob);
+            addedCount++;
+          } catch (fetchErr) {
+            console.warn('Ostrzeżenie podczas pobierania pliku:', filePath, fetchErr);
+            folderZip.file(subPath, `/* ${subPath} */`);
+            addedCount++;
+          }
+        }
+
+        showToast(`Generowanie ${folderName}.zip...`, '⚙️', 0);
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+
+        const downloadUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = `${folderName}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 15000);
+
+        showToast(`Pobrano ${folderName}.zip (${addedCount} plików)!`, '✅', 3500);
+      } catch (err) {
+        console.error('Błąd podczas tworzenia ZIP:', err);
+        showToast('Nie udało się utworzyć archiwum ZIP.', '❌', 3000);
+      } finally {
+        if (btn) btn.classList.remove('loading');
+      }
+    }
+
+    function filterTreeNodes(nodes, query) {
+      if (!query) return nodes;
+      
+      function filterRecursive(items) {
+        const result = [];
+        for (const item of items) {
+          const nameMatches = item.name.toLowerCase().includes(query);
+          
+          if (item.type === 'dir') {
+            const filteredChildren = item.children ? filterRecursive(item.children) : [];
+            if (nameMatches || filteredChildren.length > 0) {
+              result.push({
+                ...item,
+                children: filteredChildren
+              });
+              expandedFolders.add(item.path);
+            }
+          } else if (item.type === 'file' && nameMatches) {
+            result.push(item);
+          }
+        }
+        return result;
+      }
+      
+      return filterRecursive(nodes);
+    }
+
+    function renderTree(nodes, level = 0) {
+      let html = '';
+      for (const node of nodes) {
+        const indentPadding = level * 28 + 12;
+        const indentStyle = `style="padding-left: ${indentPadding}px;"`;
+        
+        if (node.type === 'dir') {
+          const isExpanded = expandedFolders.has(node.path);
+          const safePath = node.path.replace(/'/g, "\\'");
+          const safeName = node.name.replace(/'/g, "\\'");
+          const hasConfig = level === 0 || PROJECT_CONFIGS[node.path];
+          const readmeChild = node.children ? node.children.find(c => c.type === 'file' && c.name.toLowerCase().endsWith('.md')) : null;
+          
+          html += `
+            <div class="tree-node">
+              <div class="tree-row is-dir" ${indentStyle} onclick="toggleFolder('${safePath}')">
+                <span class="folder-toggle ${isExpanded ? '' : 'collapsed'}">▼</span>
+                <span class="node-icon">📁</span>
+                <span class="node-name">${escapeHtml(node.name)}</span>
+                <div class="node-meta">
+                  <div class="action-group">
+                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Pobierz projekt jako ZIP">
+                      📦 ZIP
+                    </button>
+                    ${readmeChild ? `<button class="readme-badge" onclick="openReadmeModal('${readmeChild.path.replace(/'/g, "\\'")}', '${readmeChild.name.replace(/'/g, "\\'")}', event)" title="Zobacz dokumentację README">📝 README</button>` : ''}
+                    ${hasConfig ? `<button class="info-btn" onclick="openPhpRunModal('${safePath}', event)" title="Zobacz instrukcję uruchomienia projektu PHP">⚡ Jak uruchomić</button>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="tree-children ${isExpanded ? 'open' : ''}">
+                <div class="tree-children-wrapper">
+                  <div class="tree-guide-line" style="left: ${indentPadding + 6}px;"></div>
+                  ${node.children && node.children.length > 0 ? renderTree(node.children, level + 1) : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const isPhpFile = node.isPhp;
+          const isHtmlFile = node.isHtml;
+          const isReadme = node.name.toLowerCase().endsWith('.md');
+          const fileIcon = getFileIcon(node.ext, isPhpFile, isHtmlFile);
+          const safePath = node.path.replace(/'/g, "\\'");
+          const safeName = node.name.replace(/'/g, "\\'");
+
+          let rowClick = '';
+          if (isReadme) {
+            rowClick = `onclick="openReadmeModal('${safePath}', '${safeName}', event)"`;
+          }
+
+          html += `
+            <div class="tree-node">
+              <div class="tree-row is-file ${isReadme ? 'is-readme' : ''}" ${indentStyle} ${rowClick}>
+                <span class="node-spacer"></span>
+                <span class="node-icon">${fileIcon}</span>
+                <span class="node-name">${escapeHtml(node.name)}</span>
+                <div class="node-meta">
+                  <span class="file-size">${formatSize(node.size)}</span>
+                  ${isReadme ? `<button class="readme-badge" onclick="openReadmeModal('${safePath}', '${safeName}', event)" title="Zobacz dokumentację README">📝 README</button>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+      return html;
+    }
+
+    function updateView() {
+      const container = document.getElementById('content-container');
+      const filtered = filterTreeNodes(TREE_DATA, currentFilter);
+      
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-search">🔍 Brak plików lub folderów pasujących do "${escapeHtml(currentFilter)}"</div>`;
+      } else {
+        container.innerHTML = `<div class="tree-container">${renderTree(filtered)}</div>`;
+      }
+    }
+
+    window.toggleFolder = function(folderPath) {
+      if (expandedFolders.has(folderPath)) {
+        expandedFolders.delete(folderPath);
+      } else {
+        expandedFolders.add(folderPath);
+      }
+      updateView();
+    };
+
+    function expandAll() {
+      function walk(items) {
+        for (const item of items) {
+          if (item.type === 'dir') {
+            expandedFolders.add(item.path);
+            if (item.children) walk(item.children);
+          }
+        }
+      }
+      walk(TREE_DATA);
+      updateView();
+    }
+
+    function collapseAll() {
+      expandedFolders.clear();
+      updateView();
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    document.getElementById('expand-all-btn').addEventListener('click', expandAll);
+    document.getElementById('collapse-all-btn').addEventListener('click', collapseAll);
+
+    const filterInput = document.getElementById('filter-input');
+    filterInput.addEventListener('input', (e) => {
+      currentFilter = e.target.value.trim().toLowerCase();
+      updateView();
+    });
+
+    for (const item of TREE_DATA) {
+      if (item.type === 'dir') {
+        expandedFolders.add(item.path);
+      }
+    }
+
+    updateView();
+  </script>
+</body>
+</html>

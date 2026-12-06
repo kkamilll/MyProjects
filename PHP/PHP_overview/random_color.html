@@ -1,0 +1,45 @@
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" type="text/css" href="style.css"> 
+<title>Losowy Kolor JS</title>
+</head>
+<body>
+<div id="main">
+<a href="index.php">&laquo; Powrót do menu</a>
+<hr>
+
+<div id="tyt">Losowy Kolor w JavaScript</div>
+
+<div class="info-box">
+    <h3>Wstawka JS do wygenerowania koloru</h3>
+    <p>Na bazie pliku <code>kolor.html</code> stworzyłem tę stronę. Choć kurs skupia się na PHP, tutaj pokazujesz jak za pomocą wbudowanych w przeglądarkę skryptów JavaScript (JS) można generować dynamiczne zmiany – w tym przypadku losowy kolor (RGB) dla tekstu podczas każdego odświeżenia strony.</p>
+</div>
+
+<h3>Kod JavaScript (wykonywany w przeglądarce):</h3>
+<div class="code-block">
+&lt;script&gt;
+var R = Math.floor (Math.random()*255);
+var G = Math.floor (Math.random()*255);
+var B = Math.floor (Math.random()*255);
+
+document.write('&lt;h2 style="color:rgb('+R+','+G+','+B+');"&gt;Losowy Kolor Tekstu&lt;/h2&gt;');
+&lt;/script&gt;
+</div>
+
+<div class="result-box" style="display:block;">
+    <b>Efekt:</b>
+    <br>
+    <script>
+    var R = Math.floor (Math.random()*255);
+    var G = Math.floor (Math.random()*255);
+    var B = Math.floor (Math.random()*255);
+
+    document.write('<h2 style="color:rgb('+R+','+G+','+B+');">Wylosowany kolor na żywo! (Odśwież stronę)</h2>');
+    document.write('<i>RGB: ('+R+', '+G+', '+B+')</i>');
+    </script>
+</div>
+
+</div>
+</body>
+</html>

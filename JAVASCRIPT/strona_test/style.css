@@ -1,0 +1,178 @@
+:root {
+  --bg-base: #06090f;
+  --bg-surface: #0a0e17;
+  --bg-card: #0f1523;
+  --border-subtle: #17263c;
+  --border-hover: #00e5ff;
+  --accent-cyan: #00e5ff;
+  --accent-emerald: #00f59b;
+  --accent-rose: #f43f5e;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+body {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 40px 20px;
+  line-height: 1.6;
+}
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 36px 40px;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.6);
+}
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-family: 'Fira Code', monospace;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.back-btn:hover {
+  color: #fff;
+  border-color: var(--accent-cyan);
+  background: rgba(0, 229, 255, 0.1);
+}
+.badge {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.logo {
+  text-align: left;
+  font-family: 'Fira Code', monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+.question {
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.question:hover {
+  border-color: rgba(0, 229, 255, 0.4);
+}
+.question p {
+  font-family: 'Fira Code', monospace;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 14px;
+  color: #ffffff;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+  font-size: 0.93rem;
+}
+label:hover {
+  background-color: rgba(0, 229, 255, 0.06);
+  border-color: rgba(0, 229, 255, 0.2);
+  color: #ffffff;
+}
+input[type="radio"] {
+  accent-color: var(--accent-cyan);
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
+}
+input[type="submit"],
+input[type="reset"] {
+  flex: 1;
+  padding: 14px 25px;
+  font-size: 0.95rem;
+  font-family: 'Fira Code', monospace;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+input[type="submit"] {
+  background: var(--accent-cyan);
+  color: #06090f;
+  box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+}
+input[type="submit"]:hover {
+  background: #38bdf8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 229, 255, 0.5);
+}
+input[type="reset"] {
+  background: rgba(244, 63, 94, 0.15);
+  color: var(--accent-rose);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+}
+input[type="reset"]:hover {
+  background: rgba(244, 63, 94, 0.25);
+  color: #fff;
+}
+#result {
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  font-family: 'Fira Code', monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  background: rgba(0, 245, 155, 0.1);
+  border: 1px solid rgba(0, 245, 155, 0.3);
+}
+@media (max-width: 600px) {
+  .container {
+    padding: 20px;
+  }
+  .buttons {
+    flex-direction: column;
+  }
+}

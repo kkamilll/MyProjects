@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Kurs GIMP 2 – naucz się edycji grafiki rastrowej od podstaw." />
+    <title>GIMP 2 – Kurs</title>
+    <link rel="shortcut icon" href="assets/img/re.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css?v=3" type="text/css" />
+    <link rel="stylesheet" href="css/fontello.css" type="text/css" />
+    <script src="js/timer.js"></script>
+<style>
+
+/* Inlined style.css */
+/* ============================================================
+   GIMP 2 – Modern Glassmorphic Stylesheet (style.css)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Josefin+Sans:wght@400;600;700&display=swap');
+
+:root {
+    --bg-gradient: radial-gradient(circle at 10% 20%, rgba(13, 37, 26, 1) 0%, rgba(5, 12, 9, 1) 90%);
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: 1px solid rgba(255, 255, 255, 0.08);
+    --card-blur: blur(20px);
+    --glow-color: rgba(46, 196, 182, 0.3);
+    
+    --color-primary: #00f5d4;    /* Mint neon accent */
+    --color-secondary: #00bbf9;  /* Ice blue accent */
+    --color-text: #f8fafc;
+    --color-text-muted: #94a3b8;
+    
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 25px var(--glow-color);
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-gradient) !important;
+    color: var(--color-text) !important;
+    font-family: 'Inter', sans-serif !important;
+    line-height: 1.6 !important;
+    min-height: 100vh !important;
+    padding: 40px 20px !important;
+    overflow-x: hidden !important;
+    display: block !important; /* Force standard block layout, overriding any cached flex rules */
+}
+
+/* ---------- Layout Container (Glassmorphic Dashboard Card) ---------- */
+#container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.015);
+    border: var(--card-border);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* ---------- Header & Status Widgets ---------- */
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-accent {
+    font-size: 2.2rem;
+    color: var(--color-primary);
+    filter: drop-shadow(0 0 8px var(--glow-color));
+    animation: pulse-glow 2s infinite alternate;
+}
+
+#logo {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 40%, var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+    filter: drop-shadow(0 2px 10px rgba(0, 245, 212, 0.2));
+}
+
+.status-widgets {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#greeting {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    background: rgba(255, 255, 255, 0.02);
+    padding: 8px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#clock {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    opacity: 0.9;
+    text-shadow: 0 0 15px rgba(0, 245, 212, 0.35);
+    background: rgba(255, 255, 255, 0.02);
+    padding: 8px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Hero Section ---------- */
+.hero-section {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: var(--card-border);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 245, 212, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 65%;
+    z-index: 2;
+    text-align: left;
+}
+
+.hero-content h2 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #ffffff, var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+}
+
+.hero-content p {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.hero-badge {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(0, 245, 212, 0.2);
+    padding: 16px 20px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 150px;
+    z-index: 2;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.badge-tag {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+    text-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
+}
+
+.badge-desc {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ---------- Dashboard Grid & Panels ---------- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    width: 100%;
+}
+
+.panel-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.panel-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ---------- Progress Card (LMS style) ---------- */
+.progress-card {
+    background: var(--card-bg);
+    border: var(--card-border);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.progress-header h3 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+}
+
+#progress-percent {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-shadow: 0 0 10px rgba(0, 245, 212, 0.2);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
+    border-radius: 4px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-bar.finished {
+    background: linear-gradient(90deg, var(--color-primary), #10b981);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.progress-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    user-select: none;
+    transition: color 0.2s;
+}
+
+.check-item:hover {
+    color: #ffffff;
+}
+
+.check-item input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    height: 18px;
+    width: 18px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.check-item:hover input ~ .checkmark {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.check-item input:checked ~ .checkmark {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 8px rgba(0, 245, 212, 0.4);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.check-item input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.check-item .checkmark:after {
+    left: 6px;
+    top: 2px;
+    width: 4px;
+    height: 9px;
+    border: solid #050c09;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.check-item input:checked ~ .check-label {
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- Quick Lesson Map Card ---------- */
+.lesson-map-card {
+    background: var(--card-bg);
+    border: var(--card-border);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.lesson-map-card h3 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+}
+
+.lesson-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lesson-item {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--color-text-muted);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.lesson-num {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+    width: 32px;
+}
+
+.lesson-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    flex-grow: 1;
+    transition: color 0.3s;
+}
+
+.lesson-arrow {
+    font-size: 1.1rem;
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all 0.3s;
+    color: var(--color-primary);
+}
+
+.lesson-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(0, 187, 249, 0.25);
+    transform: translateX(4px);
+    color: #ffffff;
+}
+
+.lesson-item:hover .lesson-title {
+    color: #ffffff;
+}
+
+.lesson-item:hover .lesson-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.lesson-item.video-highlight {
+    border-color: rgba(231, 76, 60, 0.15);
+    background: rgba(231, 76, 60, 0.02);
+}
+
+.lesson-item.video-highlight:hover {
+    border-color: rgba(231, 76, 60, 0.4);
+    background: rgba(231, 76, 60, 0.06);
+    box-shadow: 0 8px 24px rgba(231, 76, 60, 0.15);
+}
+
+.lesson-item.video-highlight .lesson-num {
+    color: #ff7675;
+}
+
+/* ---------- Keyframe Animations ---------- */
+@keyframes pulse-glow {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 4px var(--glow-color));
+    }
+    100% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 12px var(--color-primary));
+    }
+}
+
+/* ---------- Navigation Tiles ---------- */
+.tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.tile-card {
+    background: var(--card-bg);
+    border: var(--card-border);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border-radius: 16px;
+    height: 160px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: var(--shadow-sm);
+}
+
+.tile-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.tile-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 245, 212, 0.3);
+    box-shadow: 0 12px 30px rgba(0, 245, 212, 0.15);
+}
+
+.tile-card:hover::before {
+    opacity: 1;
+}
+
+/* Color Accent Coding (Soft glowing borders on cards) */
+.tile-about:hover { border-color: var(--color-secondary); box-shadow: 0 12px 30px rgba(0, 187, 249, 0.15); }
+.tile-projects:hover { border-color: #a855f7; box-shadow: 0 12px 30px rgba(168, 85, 247, 0.15); }
+.tile-html:hover { border-color: #f97316; box-shadow: 0 12px 30px rgba(249, 115, 22, 0.15); }
+.tile-contact:hover { border-color: #10b981; box-shadow: 0 12px 30px rgba(16, 185, 129, 0.15); }
+
+.tile-link {
+    color: var(--color-text);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    gap: 10px;
+    z-index: 2;
+    position: relative;
+    padding: 15px;
+}
+
+/* Override Fontello specificity on pseudo-elements directly */
+.tile-card [class^="icon-"]::before, 
+.tile-card [class*=" icon-"]::before {
+    font-size: 3.2rem !important;
+    margin-top: 0 !important;
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tile-card:hover [class^="icon-"]::before,
+.tile-card:hover [class*=" icon-"]::before {
+    transform: scale(1.15) translateY(-5px);
+}
+
+.tile-link span {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--color-text-muted);
+    transition: color 0.3s;
+}
+
+.tile-card:hover .tile-link span {
+    color: #ffffff;
+}
+
+/* ---------- Ticker ---------- */
+.ticker-card {
+    background: rgba(231, 76, 60, 0.1);
+    border: 1px solid rgba(231, 76, 60, 0.2);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border-radius: 12px;
+    padding: 15px 20px;
+    overflow: hidden;
+    position: relative;
+    height: 56px;
+    display: flex;
+    align-items: center;
+}
+
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ticker-text {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ff7675;
+    animation: scroll-left 25s linear infinite;
+    text-transform: uppercase;
+}
+
+.ticker-card:hover .ticker-text {
+    animation-play-state: paused;
+}
+
+@keyframes scroll-left {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* ---------- Start Button Card ---------- */
+.start-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: var(--card-border);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border-radius: 20px;
+    flex: 1;
+    min-height: 240px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.start-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: #ffffff;
+    padding: 40px;
+    text-align: center;
+    z-index: 2;
+    position: relative;
+}
+
+.start-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 140px;
+    height: 140px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.2;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.4s, filter 0.4s;
+    pointer-events: none;
+}
+
+.start-text {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ffffff, var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: transform 0.4s;
+}
+
+.start-sub {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    max-width: 280px;
+    transition: color 0.3s;
+}
+
+.start-card:hover {
+    transform: scale(1.02);
+    border-color: rgba(0, 245, 212, 0.4);
+    box-shadow: 0 15px 40px rgba(0, 245, 212, 0.2);
+}
+
+.start-card:hover .start-glow {
+    opacity: 0.35;
+    filter: blur(60px);
+}
+
+.start-card:hover .start-text {
+    transform: scale(1.05);
+}
+
+.start-card:hover .start-sub {
+    color: #ffffff;
+}
+
+/* ---------- Social Icons Row ---------- */
+.socials-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.social-card {
+    background: var(--card-bg);
+    border: var(--card-border);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border-radius: 12px;
+    height: 76px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Override Fontello specificity on pseudo-elements directly */
+.social-card [class^="icon-"]::before, 
+.social-card [class*=" icon-"]::before {
+    font-size: 2rem !important;
+    margin-top: 0 !important;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.social-card:hover {
+    transform: translateY(-4px);
+    color: #ffffff;
+}
+
+.social-card:hover [class^="icon-"]::before,
+.social-card:hover [class*=" icon-"]::before {
+    transform: scale(1.15);
+}
+
+/* Social media glow states */
+.social-card.yt:hover {
+    background: rgba(192, 57, 43, 0.25);
+    border-color: rgba(192, 57, 43, 0.5);
+    box-shadow: 0 8px 24px rgba(192, 57, 43, 0.3);
+}
+
+.social-card.fb:hover {
+    background: rgba(44, 62, 140, 0.25);
+    border-color: rgba(44, 62, 140, 0.5);
+    box-shadow: 0 8px 24px rgba(44, 62, 140, 0.3);
+}
+
+.social-card.gplus:hover {
+    background: rgba(221, 75, 57, 0.25);
+    border-color: rgba(221, 75, 57, 0.5);
+    box-shadow: 0 8px 24px rgba(221, 75, 57, 0.3);
+}
+
+.social-card.tw:hover {
+    background: rgba(41, 128, 185, 0.25);
+    border-color: rgba(41, 128, 185, 0.5);
+    box-shadow: 0 8px 24px rgba(41, 128, 185, 0.3);
+}
+
+/* ---------- Footer ---------- */
+#footer {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ============================================================
+   Contact Form Styles (`kontakt.html`)
+   ============================================================ */
+
+#form-wrapper {
+    width: 100%;
+    max-width: 680px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.02);
+    border: var(--card-border);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+#form-banner {
+    background: linear-gradient(90deg, #1e8449, #27ae60);
+    padding: 18px 24px;
+    text-align: center;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#form-box {
+    padding: 30px 40px;
+    color: var(--color-text);
+}
+
+#form-box p {
+    margin-bottom: 20px;
+}
+
+#form-box p b {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+/* Form input spacing and styles */
+.radio-group, .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.form-label-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    transition: color 0.2s;
+}
+
+.form-label-inline:hover {
+    color: #ffffff;
+}
+
+#form-box input[type="radio"],
+#form-box input[type="checkbox"] {
+    accent-color: var(--color-primary);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+#form-box textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    resize: vertical;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#form-box textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 10px rgba(0, 245, 212, 0.15);
+}
+
+/* Form Action Buttons */
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+#form-box input[type="submit"],
+#form-box input[type="reset"] {
+    flex: 1;
+    height: 50px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+#form-box input[type="submit"] {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #00bbf9 100%);
+    color: #0d2015;
+    box-shadow: 0 4px 15px rgba(0, 245, 212, 0.2);
+}
+
+#form-box input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 245, 212, 0.35);
+    filter: brightness(1.1);
+}
+
+#form-box input[type="reset"] {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-text);
+}
+
+#form-box input[type="reset"]:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.back-btn-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 24px;
+    border-radius: 30px;
+    transition: all 0.3s;
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateX(-4px);
+}
+
+/* ---------- Responsiveness ---------- */
+@media (max-width: 960px) {
+    body {
+        padding: 20px 10px !important;
+    }
+
+    #container {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .hero-section {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-badge {
+        min-width: 100%;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 580px) {
+    .header-row {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    #logo {
+        font-size: 2.8rem;
+    }
+    
+    #clock {
+        font-size: 1.8rem;
+        width: 100%;
+        text-align: center;
+    }
+
+    .tiles-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .tile-card {
+        height: 140px;
+    }
+    
+    .start-card {
+        min-height: 200px;
+        padding: 30px;
+    }
+
+    .socials-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    #form-box {
+        padding: 20px 25px;
+    }
+    
+    .radio-group, .checkbox-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+</style>
+</head>
+
+<body onload="odliczanie(); initProgress();">
+
+    <div id="container">
+
+        <!-- Header -->
+        <header class="header-row">
+            <div class="logo-area">
+                <span class="logo-accent">⚡</span>
+                <h1 id="logo">GIMP 2</h1>
+            </div>
+            <div class="status-widgets">
+                <div id="greeting">Witaj!</div>
+                <div id="clock">12:00:00</div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2>Interaktywny Kurs GIMP 2</h2>
+                <p>Opanuj edycję grafiki rastrowej, warstwy, maski, retusz i zaawansowany fotomontaż. Ucz się we własnym
+                    tempie dzięki prostym lekcjom i materiałom wideo przygotowanym specjalnie dla Ciebie.</p>
+            </div>
+            <div class="hero-badge">
+                <span class="badge-tag">GIMP 2</span>
+                <span class="badge-desc">Podstawy &amp; Praktyka</span>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+
+            <!-- Left Panel: Course Progress & Navigation Tiles -->
+            <div class="panel-left">
+
+                <!-- Progress Tracker -->
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Twój postęp w kursie</h3>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div class="progress-checklist">
+                        <label class="check-item">
+                            <input type="checkbox" id="chk-l1" onclick="updateProgress()" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">Lekcja 1: Praca z warstwami</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" id="chk-l2" onclick="updateProgress()" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">Lekcja 2: Podstawowe zaznaczenia</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" id="chk-l3" onclick="updateProgress()" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">Lekcja 3: Zaawansowane zaznaczenia</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" id="chk-fraktale" onclick="updateProgress()" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">Projekt 1: Fraktale</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" id="chk-fotomontaz" onclick="updateProgress()" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">Projekt 2: Fotomontaż</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Navigation Tiles Grid -->
+                <div class="tiles-grid">
+                    <div class="tile-card tile-about">
+                        <a href="https://www.gimp.org" target="_blank" class="tile-link">
+                            <i class="icon-user"></i>
+                            <span>O programie</span>
+                        </a>
+                    </div>
+                    <div class="tile-card tile-projects">
+                        <a href="zdjecia.html" class="tile-link">
+                            <i class="icon-picture"></i>
+                            <span>Gotowe projekty</span>
+                        </a>
+                    </div>
+                    <div class="tile-card tile-html">
+                        <a href="glowna.html" class="tile-link">
+                            <i class="icon-html5"></i>
+                            <span>Spis treści</span>
+                        </a>
+                    </div>
+                    <div class="tile-card tile-contact">
+                        <a href="kontakt.html" class="tile-link">
+                            <i class="icon-mail"></i>
+                            <span>Kontakt ze mną</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: CTA, Quick Maps & Socials -->
+            <div class="panel-right">
+
+                <!-- CTA Start Button -->
+                <div class="start-card">
+                    <a href="glowna.html" class="start-link">
+                        <div class="start-glow"></div>
+                        <span class="start-text">ROZPOCZNIJ KURS</span>
+                        <span class="start-sub">Przejdź do pierwszej lekcji i ucz się teorii</span>
+                    </a>
+                </div>
+
+                <!-- Quick Lesson Map -->
+                <div class="lesson-map-card">
+                    <h3>Szybki wybór lekcji</h3>
+                    <div class="lesson-links-list">
+                        <a href="pierwsza.html" class="lesson-item">
+                            <span class="lesson-num">01</span>
+                            <span class="lesson-title">Lekcja 1 – Warstwy</span>
+                            <span class="lesson-arrow">→</span>
+                        </a>
+                        <a href="druga.html" class="lesson-item">
+                            <span class="lesson-num">02</span>
+                            <span class="lesson-title">Lekcja 2 – Zaznaczenia</span>
+                            <span class="lesson-arrow">→</span>
+                        </a>
+                        <a href="trzecia.html" class="lesson-item">
+                            <span class="lesson-num">03</span>
+                            <span class="lesson-title">Lekcja 3 – Maskowanie</span>
+                            <span class="lesson-arrow">→</span>
+                        </a>
+                        <a href="film.html" class="lesson-item video-highlight">
+                            <span class="lesson-num">🎥</span>
+                            <span class="lesson-title">Filmy instruktażowe</span>
+                            <span class="lesson-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Socials Grid -->
+                <div class="socials-grid">
+                    <a href="https://youtube.com" target="_blank" class="social-card yt" aria-label="YouTube">
+                        <i class="icon-youtube"></i>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" class="social-card fb" aria-label="Facebook">
+                        <i class="icon-facebook"></i>
+                    </a>
+                    <a href="https://plus.google.com" target="_blank" class="social-card gplus"
+                        aria-label="Google Plus">
+                        <i class="icon-gplus-1"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" class="social-card tw" aria-label="Twitter">
+                        <i class="icon-twitter"></i>
+                    </a>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Ticker Card -->
+        <div class="ticker-card">
+            <div class="ticker-wrap">
+                <span class="ticker-text">WIĘCEJ KURSÓW WKRÓTCE! • ROZWIJAJ SWOJE UMIEJĘTNOŚCI GRAFICZNE • POZNAJ
+                    TAJNIKI GIMPA! • KLIKNIJ "ROZPOCZNIJ KURS", ABY ZACZĄĆ NAUKĘ! • </span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer id="footer">
+            <p> Zaprojektowano na nowo z nowoczesnymi efektami 🚀</p>
+        </footer>
+
+    </div>
+
+    <!-- Interactive Progress Logic -->
+    <script>
+        const checkIds = ['chk-l1', 'chk-l2', 'chk-l3', 'chk-fraktale', 'chk-fotomontaz'];
+
+        function initProgress() {
+            checkIds.forEach(id => {
+                const checked = localStorage.getItem(id) === 'true';
+                const el = document.getElementById(id);
+                if (el) el.checked = checked;
+            });
+            updateProgress(false);
+        }
+
+        function updateProgress(save = true) {
+            let checkedCount = 0;
+            checkIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (!element) return;
+                if (element.checked) {
+                    checkedCount++;
+                }
+                if (save) {
+                    localStorage.setItem(id, element.checked);
+                }
+            });
+            const percent = Math.round((checkedCount / checkIds.length) * 100);
+
+            const percentEl = document.getElementById('progress-percent');
+            const barEl = document.getElementById('progress-bar');
+
+            if (percentEl) percentEl.innerText = percent + '%';
+            if (barEl) {
+                barEl.style.width = percent + '%';
+                if (percent === 100) {
+                    barEl.classList.add('finished');
+                } else {
+                    barEl.classList.remove('finished');
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

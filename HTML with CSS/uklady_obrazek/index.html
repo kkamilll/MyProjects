@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pozycjonowanie obrazka – tutorial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Pozycjonowanie obrazka w HTML + CSS</h1>
+
+<section class="box left">
+    <img src="obrazek.png" alt="lewo">
+    <div class="desc">
+        <p class="title">Obrazek po lewej</p>
+        <p class="code">flex-direction: row;</p>
+    </div>
+</section>
+
+<section class="box right">
+    <img src="obrazek.png" alt="prawo">
+    <div class="desc">
+        <p class="title">Obrazek po prawej</p>
+        <p class="code">flex-direction: row-reverse;</p>
+    </div>
+</section>
+
+<section class="box top">
+    <img src="obrazek.png" alt="góra">
+    <div class="desc">
+        <p class="title">Obrazek na górze</p>
+        <p class="code">flex-direction: column;</p>
+    </div>
+</section>
+
+<section class="box bottom">
+    <img src="obrazek.png" alt="dół">
+    <div class="desc">
+        <p class="title">Obrazek na dole</p>
+        <p class="code">flex-direction: column-reverse;</p>
+    </div>
+</section>
+
+<section class="background-repeat">
+    <div class="desc bg-desc">
+        <p class="title">Tło powtarzające się</p>
+        <p class="code">background-repeat: repeat;</p>
+    </div>
+</section>
+
+<section class="background-center">
+    <div class="desc bg-desc">
+        <p class="title">Tło wycentrowane, bez powtarzania</p>
+        <p class="code">background-position: center;<br>background-repeat: no-repeat;</p>
+    </div>
+</section>
+
+<section class="background-cover">
+    <div class="desc bg-desc">
+        <p class="title">Tło cover (pełny ekran, bez scrolla)</p>
+        <p class="code">background-size: cover;</p>
+    </div>
+</section>
+
+<section class="background-fixed">
+    <div class="desc bg-desc">
+        <p class="title">Tło fixed (nie scrolluje się)</p>
+        <p class="code">background-attachment: fixed;</p>
+    </div>
+</section>
+
+</body>
+</html>

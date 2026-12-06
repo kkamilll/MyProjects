@@ -1,0 +1,132 @@
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" type="text/css" href="style.css"> 
+<title>Hotel dla Zwierząt (JS)</title>
+<style>
+    .js-btn { background-color: #e67e22; color: white; border: none; padding: 15px 30px; font-size: 18px; cursor: pointer; border-radius: 5px; font-weight: bold; margin-top: 20px;}
+    .js-btn:hover { background-color: #d35400; }
+</style>
+</head>
+<body>
+<div id="main" style="text-align:center;">
+<a href="index.php" style="display:block; text-align:left;">&laquo; Powrót do menu</a>
+<hr>
+
+<div id="tyt">Hotel dla Zwierząt (Aplikacja JavaScript)</div>
+<div style="text-align: center; margin: 15px 0;">
+    <img src="img_pet_hotel.png" alt="Hotel dla Zwierząt" style="width: 100%; max-width: 400px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+</div>
+
+<div class="info-box" style="text-align:left;">
+    <h3>Interaktywne okienka w przeglądarce</h3>
+    <p>Przekształciłem Twój plik <code>xxx.html</code>. Skrypt ten jest w całości napisany w JavaScript (działa po stronie klienta, a nie serwera PHP). Używa funkcji <code>prompt()</code> do zadawania pytań i <code>alert()</code> do wyświetlenia wyniku kalkulacji. Aby okienka nie atakowały Cię od razu przy wejściu na stronę, podpiąłem skrypt pod poniższy przycisk.</p>
+</div>
+
+<button class="js-btn" onclick="uruchomKalkulator()">Uruchom Kalkulator Hotelowy 🐾</button>
+
+<script>
+function uruchomKalkulator() {
+    var x = prompt("O jakie zwierzę chodzi? (pies/kot)");
+    if (!x) return;
+    x = x.trim().toLowerCase();
+    
+    if(x === "pies") {
+        var rozmiar = prompt("Jest to duży/średni/mały pies?");
+        if (!rozmiar) rozmiar = "";
+        rozmiar = rozmiar.trim().toLowerCase();
+        
+        var agresja = prompt("Czy jest on agresywny? (tak/nie)");
+        if (!agresja) agresja = "";
+        agresja = agresja.trim().toLowerCase();
+        
+        var wiekk = prompt("Czy pies skończył już rok? (tak/nie)");
+        if (!wiekk) wiekk = "";
+        wiekk = wiekk.trim().toLowerCase();
+        
+        var wiek = 0;
+        
+        if(wiekk === "nie") {
+            wiek = parseInt(prompt("Proszę podać wiek w miesiącach:") || 0);
+        } else {
+            wiek = parseInt(prompt("Proszę podać wiek (tylko pełne lata):") || 0);
+        }
+        
+        var zywienie = prompt("Czy pobyt z wyżywieniem? (tak/nie)");
+        if (!zywienie) zywienie = "";
+        zywienie = zywienie.trim().toLowerCase();
+        
+        var leczenie = prompt("Czy pies wymaga leczenia? (tak/nie)");
+        if (!leczenie) leczenie = "";
+        leczenie = leczenie.trim().toLowerCase();
+        
+        var cena = 0;
+        if(rozmiar === "mały" || rozmiar === "maly") cena = 40;	
+        else if(rozmiar === "średni" || rozmiar === "sredni") cena = 50;
+        else if(rozmiar === "duży" || rozmiar === "duzy") cena = 60;
+        else cena = 50; // Domyślnie średni
+        
+        if(agresja === "tak") cena += 10;
+        if(wiekk === "nie" || wiek >= 8) cena += 10;
+        if(zywienie === "tak") cena += 10;
+        
+        if(leczenie === "tak") {
+            alert("Koszty utrzymania wyniosą " + cena + " zł plus koszty leczenia. W celu ustalenia szczegółów prosimy o kontakt pod numerem telefonu.");
+        } else {
+            alert("Koszty utrzymania wyniosą " + cena + " zł.");
+        }
+    }
+    else if(x === "kot") {
+        var rozmiar = prompt("Jest to duży/średni/mały kot?");
+        if (!rozmiar) rozmiar = "";
+        rozmiar = rozmiar.trim().toLowerCase();
+        
+        var wiekk = prompt("Czy skończył już rok? (tak/nie)");
+        if (!wiekk) wiekk = "";
+        wiekk = wiekk.trim().toLowerCase();
+        
+        var wiek = 0;
+        
+        if(wiekk === "nie") {
+            wiek = parseInt(prompt("Proszę podać wiek w miesiącach:") || 0);
+        } else {
+            wiek = parseInt(prompt("Proszę podać wiek (tylko pełne lata):") || 0);
+        }
+        
+        var zwir = prompt("Czy dostarczają państwo żwirek? (tak/nie)");
+        if (!zwir) zwir = "";
+        zwir = zwir.trim().toLowerCase();
+        
+        var zywienie = prompt("Czy pobyt z wyżywieniem? (tak/nie)");
+        if (!zywienie) zywienie = "";
+        zywienie = zywienie.trim().toLowerCase();
+        
+        var leczenie = prompt("Czy kot wymaga leczenia? (tak/nie)");
+        if (!leczenie) leczenie = "";
+        leczenie = leczenie.trim().toLowerCase();
+        
+        var cena = 0;
+        if(rozmiar === "mały" || rozmiar === "maly") cena = 40;	
+        else if(rozmiar === "średni" || rozmiar === "sredni") cena = 50;
+        else if(rozmiar === "duży" || rozmiar === "duzy") cena = 60;
+        else cena = 50; // Domyślnie
+        
+        if(zwir === "nie") cena += 10;
+        if(wiekk === "nie" || wiek >= 8) cena += 10;
+        if(zywienie === "tak") cena += 10;
+        
+        if(leczenie === "tak") {
+            alert("Koszty utrzymania wyniosą " + cena + " zł plus koszty leczenia. W celu ustalenia szczegółów prosimy o kontakt.");
+        } else {
+            alert("Koszty utrzymania wyniosą " + cena + " zł.");
+        }
+    }
+    else {
+        alert("Niestety nie obsługujemy takich zwierząt ("+x+"), albo wpisałeś błędną nazwę. Prosimy o kontakt pod numerem 987654321.");
+    }
+}
+</script>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "web-development-projects-workspace",
+  "version": "1.1.0",
+  "description": "Comprehensive workspace of HTML5, CSS3, JavaScript, and PHP web projects with interactive explorers, live code inspection, and documentation.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y serve .",
+    "start": "npx -y serve .",
+    "scan:html": "node \"HTML with CSS/generate_portal.js\"",
+    "scan:js": "node JAVASCRIPT/generate_tree.js",
+    "scan:php": "node PHP/generate_portal.js",
+    "scan": "npm run scan:html && npm run scan:js && npm run scan:php",
+    "build": "npm run scan"
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "javascript",
+    "php",
+    "mysql",
+    "backend",
+    "frontend",
+    "portfolio",
+    "web-development"
+  ],
+  "author": "Kamil",
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+ZADANIE 1:
+Napisz skrypt, który sprawdza, czy podana przez użytkownika wartość jest większa od 100 i równocześnie podzielna przez 3.
+
+ZADANIE 2:
+Napisz skrypt, który wypisze 5 liczb wprowadzonych przez użytkownika w kolejności malejącej.
+
+ZADANIE 3:
+Napisz skrypt, którego zadaniem jest pobranie od użytkownika informacji na temat jego wzrostu. Na podstawie wporadzonych danych wyświetl odpowiedni komunikat. NISKI, ŚREDNI, WYSOKI
