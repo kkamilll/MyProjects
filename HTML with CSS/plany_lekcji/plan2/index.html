@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan lekcji</title>
+    <style>
+      :root {
+        --bg: #f4f6fb;
+        --card: #ffffff;
+        --primary: #4f46e5;
+        --secondary: #06b6d4;
+        --accent: #f59e0b;
+        --text: #1f2937;
+        --muted: #6b7280;
+      }
+
+      * {
+        box-sizing: border-box;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        padding: 1rem;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: var(--primary);
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        min-width: 900px;
+        border-collapse: collapse;
+        background: var(--card);
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      thead {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      th,
+      td {
+        padding: 0.75rem;
+        text-align: center;
+        border: 1px solid #e5e7eb;
+        vertical-align: middle;
+      }
+
+      th {
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      td.time {
+        font-weight: 600;
+        color: var(--muted);
+        background: #f9fafb;
+        min-width: 140px;
+      }
+
+      .lesson {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .lesson strong {
+        font-size: 0.95rem;
+      }
+
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .empty {
+        color: #cbd5f5;
+      }
+
+      @media (max-width: 768px) {
+        table {
+          min-width: 700px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📚 Plan lekcji</h1>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Lekcja</th>
+            <th>Poniedziałek</th>
+            <th>Wtorek</th>
+            <th>Środa</th>
+            <th>Czwartek</th>
+            <th>Piątek</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time">7:45–8:30</td>
+            <td rowspan="3">
+              <div class="lesson">
+                <strong>TSI</strong>
+                <div class="meta"><span>s.312</span><span>TJ</span></div>
+              </div>
+            </td>
+            <td class="empty">—</td>
+            <td rowspan="2">
+              <div class="lesson">
+                <strong>PADiM</strong>
+                <div class="meta"><span>s.17</span><span>JL</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>Historia</strong>
+                <div class="meta"><span>s.403</span><span>MP</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>Religia</strong>
+                <div class="meta"><span>s.314</span><span>JŁ</span></div>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="time">8:40–9:25</td>
+            <td>
+              <div class="lesson">
+                <strong>WF</strong>
+                <div class="meta"><span>s.110</span><span>TR</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>Biologia</strong>
+                <div class="meta"><span>s.315</span><span>BJ</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>WOS</strong>
+                <div class="meta"><span>s.403</span><span>MP</span></div>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="time">9:35–10:20</td>
+            <td>
+              <div class="lesson">
+                <strong>Historia</strong>
+                <div class="meta"><span>s.403</span><span>MP</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>j. niemiecki</strong>
+                <div class="meta"><span>s.423</span><span>TU</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>Matematyka</strong>
+                <div class="meta"><span>s.213</span><span>KK</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>Informatyka</strong>
+                <div class="meta"><span>s.113</span><span>ŁK</span></div>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="time">10:40–11:25</td>
+            <td>
+              <div class="lesson">
+                <strong>Wychowawcza</strong>
+                <div class="meta"><span>s.205</span><span>WA</span></div>
+              </div>
+            </td>
+            <td colspan="2">
+              <div class="lesson">
+                <strong>j. angielski</strong>
+                <div class="meta"><span>s.418</span><span>JJ</span></div>
+              </div>
+            </td>
+            <td rowspan="2">
+              <div class="lesson">
+                <strong>j. polski</strong>
+                <div class="meta"><span>s.214</span><span>DM</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>WoK</strong>
+                <div class="meta"><span>s.214</span><span>DM</span></div>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="time">11:35–12:20</td>
+            <td>
+              <div class="lesson">
+                <strong>j. polski</strong>
+                <div class="meta"><span>s.214</span><span>DM</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>Geografia</strong>
+                <div class="meta"><span>s.426</span><span>JB</span></div>
+              </div>
+            </td>
+            <td rowspan="2">
+              <div class="lesson">
+                <strong>WF</strong>
+                <div class="meta"><span>s.110</span><span>TR</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>Fizyka</strong>
+                <div class="meta"><span>s.205</span><span>WA</span></div>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="time">12:30–13:15</td>
+            <td>
+              <div class="lesson">
+                <strong>PP</strong>
+                <div class="meta"><span>s.304</span><span>JH</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>EDB</strong>
+                <div class="meta"><span>s.304</span><span>ZU</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>Religia</strong>
+                <div class="meta"><span>s.314</span><span>JŁ</span></div>
+              </div>
+            </td>
+            <td>
+              <div class="lesson">
+                <strong>Matematyka</strong>
+                <div class="meta"><span>s.213</span><span>KK</span></div>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="time">13:30–14:15</td>
+            <td class="empty">—</td>
+            <td>
+              <div class="lesson">
+                <strong>Chemia</strong>
+                <div class="meta"><span>s.216</span><span>BP</span></div>
+              </div>
+            </td>
+            <td rowspan="2">
+              <div class="lesson">
+                <strong>EUP</strong>
+                <div class="meta"><span>s.103</span><span>SW</span></div>
+              </div>
+            </td>
+            <td class="empty">—</td>
+            <td rowspan="2">
+              <div class="lesson">
+                <strong>PSK</strong>
+                <div class="meta"><span>s.103</span><span>UK</span></div>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="time">14:25–15:10</td>
+            <td class="empty">—</td>
+            <td>
+              <div class="lesson">
+                <strong>Matematyka</strong>
+                <div class="meta"><span>s.213</span><span>KK</span></div>
+              </div>
+            </td>
+            <td class="empty">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

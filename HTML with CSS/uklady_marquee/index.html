@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pl-PL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja Strona</title>
+    <style>
+        /* Resetowanie marginesów i paddingu */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: #eef2f7;
+            color: #333;
+        }
+
+        /* Kontener główny */
+        #container {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* Nagłówek */
+        #logo {
+            background: linear-gradient(90deg, #4e54c8, #8f94fb);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        #logo h1 {
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        #logo p {
+            font-size: 1.2em;
+        }
+
+        /* Nawigacja */
+        #nav {
+            background: white;
+            flex: 1 1 200px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        #nav ul {
+            list-style: none;
+        }
+
+        #nav ul li {
+            margin: 15px 0;
+        }
+
+        #nav ul li a {
+            text-decoration: none;
+            color: #4e54c8;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        #nav ul li a:hover {
+            background: #4e54c8;
+            color: white;
+        }
+
+        /* Treść */
+        #content {
+            flex: 2 1 600px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        #content img {
+            border-radius: 10px;
+            margin-top: 15px;
+            max-width: 100%;
+        }
+
+        /* Scroll marquee replacement */
+        .marquee-container {
+            overflow: hidden;
+            margin: 20px 0;
+            border-radius: 10px;
+            background: #f4f4f4;
+            padding: 10px;
+        }
+
+        .marquee-content {
+            display: flex;
+            gap: 20px;
+            animation: scroll-left 10s linear infinite;
+        }
+
+        .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Reklama */
+        #ad {
+            flex: 1 1 250px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        /* Stopka */
+        #footer {
+            background: #4e54c8;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px;
+        }
+
+        /* Responsywność */
+        @media (max-width: 768px) {
+            #container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            #nav, #ad, #content {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="logo">
+    <h1>Moja Strona</h1>
+    <p>Witamy na mojej stronie internetowej!</p>
+</div>
+
+<div id="container">
+    <nav id="nav">
+        <ul>
+            <li><a href="#home">Strona główna</a></li>
+            <li><a href="#about">O mnie</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+            <li><a href="#services">Usługi</a></li>
+        </ul>
+    </nav>
+
+    <div id="content">
+        <h2>Witaj na mojej stronie!</h2>
+        <p>To jest przykładowa strona z nowoczesnym wyglądem, responsywna i przyjemna dla oka.</p>
+
+        <p>Spójrz na ten obrazek: <a href="http://onet.pl" target="_blank">Kliknij tutaj</a> aby przejść do strony Onet.</p>
+        <a href="http://onet.pl">
+            <img src="panda.jpg" alt="Obrazek Pandy">
+        </a>
+
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <img src="panda.jpg" alt="Panda" style="width:100px;">
+                <img src="panda.jpg" alt="Panda" style="width:100px;">
+                <img src="panda.jpg" alt="Panda" style="width:100px;">
+            </div>
+        </div>
+    </div>
+
+    <div id="ad">
+        <h3>Reklama</h3>
+        <p>Tu będzie miejsce na reklamę lub dodatkowe informacje.</p>
+    </div>
+</div>
+
+<div id="footer">
+    <p>© 2023 Moja Strona | Wszelkie prawa zastrzeżone</p>
+</div>
+
+</body>
+</html>

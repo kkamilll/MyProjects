@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>40 pytań dla kumatych informatyków</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      :root {
+        --bg-base: #06090f;
+        --bg-surface: #0a0e17;
+        --bg-card: #0f1523;
+        --border-subtle: #17263c;
+        --border-hover: #00e5ff;
+        --accent-cyan: #00e5ff;
+        --accent-emerald: #00f59b;
+        --accent-rose: #f43f5e;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+      }
+      body {
+        background-color: var(--bg-base);
+        color: var(--text-main);
+        min-height: 100vh;
+        padding: 40px 20px;
+        line-height: 1.6;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: 
+          radial-gradient(circle at 20% 15%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+          linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+        background-size: 100% 100%, 32px 32px, 32px 32px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 860px;
+        margin: 0 auto;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 36px 40px;
+        box-shadow: 0 15px 45px rgba(0,0,0,0.6);
+      }
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-family: 'Fira Code', monospace;
+        padding: 6px 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        transition: all 0.2s;
+      }
+      .back-btn:hover {
+        color: #fff;
+        border-color: var(--accent-cyan);
+        background: rgba(0, 229, 255, 0.1);
+      }
+      .badge {
+        font-family: 'Fira Code', monospace;
+        font-size: 0.8rem;
+        color: var(--accent-cyan);
+        background: rgba(0, 229, 255, 0.1);
+        border: 1px solid rgba(0, 229, 255, 0.3);
+        padding: 4px 10px;
+        border-radius: 20px;
+      }
+      .logo {
+        text-align: left;
+        font-family: 'Fira Code', monospace;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #fff;
+        letter-spacing: -0.5px;
+      }
+      .question {
+        margin-bottom: 20px;
+        padding: 20px 24px;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+      .question:hover {
+        border-color: rgba(0, 229, 255, 0.4);
+      }
+      .question p {
+        font-family: 'Fira Code', monospace;
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 14px;
+        color: #ffffff;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        margin-bottom: 6px;
+        cursor: pointer;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid transparent;
+        color: var(--text-muted);
+        transition: all 0.15s ease;
+        font-size: 0.93rem;
+      }
+      label:hover {
+        background-color: rgba(0, 229, 255, 0.06);
+        border-color: rgba(0, 229, 255, 0.2);
+        color: #ffffff;
+      }
+      input[type="radio"] {
+        accent-color: var(--accent-cyan);
+        width: 17px;
+        height: 17px;
+        cursor: pointer;
+      }
+      .buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 35px;
+      }
+      input[type="submit"],
+      input[type="reset"] {
+        flex: 1;
+        padding: 14px 25px;
+        font-size: 0.95rem;
+        font-family: 'Fira Code', monospace;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      input[type="submit"] {
+        background: var(--accent-cyan);
+        color: #06090f;
+        box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+      }
+      input[type="submit"]:hover {
+        background: #38bdf8;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 229, 255, 0.5);
+      }
+      input[type="reset"] {
+        background: rgba(244, 63, 94, 0.15);
+        color: var(--accent-rose);
+        border: 1px solid rgba(244, 63, 94, 0.4);
+      }
+      input[type="reset"]:hover {
+        background: rgba(244, 63, 94, 0.25);
+        color: #fff;
+      }
+      #result {
+        margin-top: 30px;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        font-family: 'Fira Code', monospace;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--accent-emerald);
+        background: rgba(0, 245, 155, 0.1);
+        border: 1px solid rgba(0, 245, 155, 0.3);
+        display: none;
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 20px;
+        }
+        .buttons {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top-bar">
+        <a href="../" class="back-btn">← JavaScript Hub</a>
+        <span class="badge">40 Pytań • CMD & Linux</span>
+      </div>
+
+      <header class="logo">💻 Test z CMD i Linuxa dla Informatyków</header>
+
+      <form id="quizForm">
+        <div class="question">
+          <p>1. Jaka jest komenda w cmd na dodanie użytkownika?</p>
+          <label><input type="radio" name="q1" value="a" /> „nazwa” user net /add</label>
+          <label><input type="radio" name="q1" value="b" /> net user „nazwa” /add</label>
+          <label><input type="radio" name="q1" value="c" /> „nazwa” net user /add</label>
+          <label><input type="radio" name="q1" value="d" /> user net „nazwa” /add</label>
+        </div>
+
+        <div class="question">
+          <p>2. Jaką komendę użyjesz do sprawdzenia wersji Windowsa?</p>
+          <label><input type="radio" name="q2" value="a" /> Winwer</label>
+          <label><input type="radio" name="q2" value="b" /> Winver</label>
+          <label><input type="radio" name="q2" value="c" /> Winnet</label>
+          <label><input type="radio" name="q2" value="d" /> Win ver</label>
+        </div>
+
+        <div class="question">
+          <p>3. Dodawanie użytkownika w terminalu Linux</p>
+          <label><input type="radio" name="q3" value="a" /> adduser</label>
+          <label><input type="radio" name="q3" value="b" /> useradd</label>
+          <label><input type="radio" name="q3" value="c" /> net user</label>
+          <label><input type="radio" name="q3" value="d" /> user net</label>
+        </div>
+
+        <div class="question">
+          <p>4. Sprawdzanie wersji Linuxa w terminalu</p>
+          <label><input type="radio" name="q4" value="a" /> uname -a</label>
+          <label><input type="radio" name="q4" value="b" /> user -a</label>
+          <label><input type="radio" name="q4" value="c" /> name -a</label>
+          <label><input type="radio" name="q4" value="d" /> uname -ls</label>
+        </div>
+
+        <div class="question">
+          <p>5. Sprawdzenie nazwy użytkownika w terminalu</p>
+          <label><input type="radio" name="q5" value="a" /> whoyouare</label>
+          <label><input type="radio" name="q5" value="b" /> whoami</label>
+          <label><input type="radio" name="q5" value="c" /> whoaim</label>
+          <label><input type="radio" name="q5" value="d" /> whonext</label>
+        </div>
+
+        <div class="question">
+          <p>6. Tworzenie katalogu w terminalu</p>
+          <label><input type="radio" name="q6" value="a" /> mkmir</label>
+          <label><input type="radio" name="q6" value="b" /> mkdir</label>
+          <label><input type="radio" name="q6" value="c" /> mkrid</label>
+          <label><input type="radio" name="q6" value="d" /> dirmk</label>
+        </div>
+
+        <div class="question">
+          <p>7. Sprawdzenie adresu MAC w cmd</p>
+          <label><input type="radio" name="q7" value="a" /> ipconfig</label>
+          <label><input type="radio" name="q7" value="b" /> ifconfig</label>
+          <label><input type="radio" name="q7" value="c" /> getmac</label>
+          <label><input type="radio" name="q7" value="d" /> macget</label>
+        </div>
+
+        <div class="question">
+          <p>8. Sprawdzenie adresu MAC w terminalu Linux</p>
+          <label><input type="radio" name="q8" value="a" /> ifconfik</label>
+          <label><input type="radio" name="q8" value="b" /> configif</label>
+          <label><input type="radio" name="q8" value="c" /> ifconfig</label>
+          <label><input type="radio" name="q8" value="d" /> getmac</label>
+        </div>
+
+        <div class="question">
+          <p>9. Komenda zmieniająca prawa dostępu do pliku w Linux</p>
+          <label><input type="radio" name="q9" value="a" /> chsk</label>
+          <label><input type="radio" name="q9" value="b" /> chmode</label>
+          <label><input type="radio" name="q9" value="c" /> chmod</label>
+          <label><input type="radio" name="q9" value="d" /> modch</label>
+        </div>
+
+        <div class="question">
+          <p>10. Która komenda służy do zakończenia procesu?</p>
+          <label><input type="radio" name="q10" value="a" /> kill</label>
+          <label><input type="radio" name="q10" value="b" /> shutdown</label>
+          <label><input type="radio" name="q10" value="c" /> kys</label>
+          <label><input type="radio" name="q10" value="d" /> null</label>
+        </div>
+
+        <div class="question">
+          <p>11. Komenda do diagnozowania DNS</p>
+          <label><input type="radio" name="q11" value="a" /> nslookdown</label>
+          <label><input type="radio" name="q11" value="b" /> nslookup</label>
+          <label><input type="radio" name="q11" value="c" /> uplookns</label>
+          <label><input type="radio" name="q11" value="d" /> getmac</label>
+        </div>
+
+        <div class="question">
+          <p>12. Komenda sprawdzająca dysk</p>
+          <label><input type="radio" name="q12" value="a" /> chkntfs</label>
+          <label><input type="radio" name="q12" value="b" /> chktfs</label>
+          <label><input type="radio" name="q12" value="c" /> chkey</label>
+          <label><input type="radio" name="q12" value="d" /> chwdp</label>
+        </div>
+
+        <div class="question">
+          <p>13. Defragmentacja dysku</p>
+          <label><input type="radio" name="q13" value="a" /> defragmentacja</label>
+          <label><input type="radio" name="q13" value="b" /> fragdisk</label>
+          <label><input type="radio" name="q13" value="c" /> defragdisk</label>
+          <label><input type="radio" name="q13" value="d" /> defrag</label>
+        </div>
+
+        <div class="question">
+          <p>14. Zmiana nazwy pliku</p>
+          <label><input type="radio" name="q14" value="a" /> chname</label>
+          <label><input type="radio" name="q14" value="b" /> reuser</label>
+          <label><input type="radio" name="q14" value="c" /> rename</label>
+          <label><input type="radio" name="q14" value="d" /> renames</label>
+        </div>
+
+        <div class="question">
+          <p>15. Komenda wyłączająca komputer</p>
+          <label><input type="radio" name="q15" value="a" /> shutup</label>
+          <label><input type="radio" name="q15" value="b" /> shutpc</label>
+          <label><input type="radio" name="q15" value="c" /> shutdown</label>
+          <label><input type="radio" name="q15" value="d" /> shutdownpc</label>
+        </div>
+
+        <div class="question">
+          <p>16. Czyszczenie ekranu cmd</p>
+          <label><input type="radio" name="q16" value="a" /> cls</label>
+          <label><input type="radio" name="q16" value="b" /> csl</label>
+          <label><input type="radio" name="q16" value="c" /> ccs</label>
+          <label><input type="radio" name="q16" value="d" /> cll</label>
+        </div>
+
+        <div class="question">
+          <p>17. Wyjście z cmd</p>
+          <label><input type="radio" name="q17" value="a" /> wyjscie</label>
+          <label><input type="radio" name="q17" value="b" /> leave</label>
+          <label><input type="radio" name="q17" value="c" /> kill</label>
+          <label><input type="radio" name="q17" value="d" /> exit</label>
+        </div>
+
+        <div class="question">
+          <p>18. Uruchomienie w nowym oknie</p>
+          <label><input type="radio" name="q18" value="a" /> lets go</label>
+          <label><input type="radio" name="q18" value="b" /> go</label>
+          <label><input type="radio" name="q18" value="c" /> pause</label>
+          <label><input type="radio" name="q18" value="d" /> start</label>
+        </div>
+
+        <div class="question">
+          <p>19. Uruchomienie gpedit</p>
+          <label><input type="radio" name="q19" value="a" /> gpedit</label>
+          <label><input type="radio" name="q19" value="b" /> gpedit.msc</label>
+          <label><input type="radio" name="q19" value="c" /> www.gpedit</label>
+          <label><input type="radio" name="q19" value="d" /> gpedited</label>
+        </div>
+
+        <div class="question">
+          <p>20. Usuwanie pliku w Linux</p>
+          <label><input type="radio" name="q20" value="a" /> remove</label>
+          <label><input type="radio" name="q20" value="b" /> rm</label>
+          <label><input type="radio" name="q20" value="c" /> rmdir</label>
+          <label><input type="radio" name="q20" value="d" /> mr</label>
+        </div>
+
+        <div class="question">
+          <p>21. Tworzenie pustego pliku w Linux</p>
+          <label><input type="radio" name="q21" value="a" /> tacz</label>
+          <label><input type="radio" name="q21" value="b" /> touch</label>
+          <label><input type="radio" name="q21" value="c" /> pause</label>
+          <label><input type="radio" name="q21" value="d" /> start</label>
+        </div>
+
+        <div class="question">
+          <p>22. Kopia zapasowa w Linux</p>
+          <label><input type="radio" name="q22" value="a" /> set</label>
+          <label><input type="radio" name="q22" value="b" /> tar</label>
+          <label><input type="radio" name="q22" value="c" /> cal</label>
+          <label><input type="radio" name="q22" value="d" /> gdb</label>
+        </div>
+
+        <div class="question">
+          <p>23. Minimalny RAM Windows 7 32-bit</p>
+          <label><input type="radio" name="q23" value="a" /> 256 MB</label>
+          <label><input type="radio" name="q23" value="b" /> 512 MB</label>
+          <label><input type="radio" name="q23" value="c" /> 1 GB</label>
+          <label><input type="radio" name="q23" value="d" /> 2 GB</label>
+        </div>
+
+        <div class="question">
+          <p>24. Odzyskiwanie plików z kosza</p>
+          <label><input type="radio" name="q24" value="a" /> Wróć</label>
+          <label><input type="radio" name="q24" value="b" /> Cofnij</label>
+          <label><input type="radio" name="q24" value="c" /> Ponów</label>
+          <label><input type="radio" name="q24" value="d" /> Przywróć</label>
+        </div>
+
+        <div class="question">
+          <p>25. HDMI przesyła</p>
+          <label><input type="radio" name="q25" value="a" /> audio</label>
+          <label><input type="radio" name="q25" value="b" /> video</label>
+          <label><input type="radio" name="q25" value="c" /> audio i video</label>
+          <label><input type="radio" name="q25" value="d" /> analog</label>
+        </div>
+
+        <div class="question">
+          <p>26. Materiał eksploatacyjny drukarki laserowej</p>
+          <label><input type="radio" name="q26" value="a" /> tusz</label>
+          <label><input type="radio" name="q26" value="b" /> toner</label>
+          <label><input type="radio" name="q26" value="c" /> taśma</label>
+          <label><input type="radio" name="q26" value="d" /> laser</label>
+        </div>
+
+        <div class="question">
+          <p>27. Przyspieszenie dostępu do plików</p>
+          <label><input type="radio" name="q27" value="a" /> szyfrowanie</label>
+          <label><input type="radio" name="q27" value="b" /> fragmentacja</label>
+          <label><input type="radio" name="q27" value="c" /> defragmentacja</label>
+          <label><input type="radio" name="q27" value="d" /> partycjonowanie</label>
+        </div>
+
+        <div class="question">
+          <p>28. Monitorowanie procesów Linux</p>
+          <label><input type="radio" name="q28" value="a" /> df</label>
+          <label><input type="radio" name="q28" value="b" /> ps</label>
+          <label><input type="radio" name="q28" value="c" /> free</label>
+          <label><input type="radio" name="q28" value="d" /> watch</label>
+        </div>
+
+        <div class="question">
+          <p>29. SLI służy do łączenia</p>
+          <label><input type="radio" name="q29" value="a" /> TV</label>
+          <label><input type="radio" name="q29" value="b" /> czytnika</label>
+          <label><input type="radio" name="q29" value="c" /> napędu</label>
+          <label><input type="radio" name="q29" value="d" /> kart graficznych</label>
+        </div>
+
+        <div class="question">
+          <p>30. Liczba 500 binarnie</p>
+          <label><input type="radio" name="q30" value="a" /> 110110000</label>
+          <label><input type="radio" name="q30" value="b" /> 111110100</label>
+          <label><input type="radio" name="q30" value="c" /> 111011000</label>
+          <label><input type="radio" name="q30" value="d" /> 111111101</label>
+        </div>
+
+        <div class="question">
+          <p>31. Najniższa częstotliwość DDR2</p>
+          <label><input type="radio" name="q31" value="a" /> 800 MHz</label>
+          <label><input type="radio" name="q31" value="b" /> 533 MHz</label>
+          <label><input type="radio" name="q31" value="c" /> 333 MHz</label>
+          <label><input type="radio" name="q31" value="d" /> 233 MHz</label>
+        </div>
+
+        <div class="question">
+          <p>32. Odzyskiwanie danych</p>
+          <label><input type="radio" name="q32" value="a" /> release</label>
+          <label><input type="radio" name="q32" value="b" /> renew</label>
+          <label><input type="radio" name="q32" value="c" /> reboot</label>
+          <label><input type="radio" name="q32" value="d" /> recover</label>
+        </div>
+
+        <div class="question">
+          <p>33. Wyłączenie automatycznych aktualizacji</p>
+          <label><input type="radio" name="q33" value="a" /> pobieranie bez instalacji</label>
+          <label><input type="radio" name="q33" value="b" /> blokada wszystkiego</label>
+          <label><input type="radio" name="q33" value="c" /> blokada pobierania</label>
+          <label><input type="radio" name="q33" value="d" /> tylko powiadomienie</label>
+        </div>
+
+        <div class="question">
+          <p>34. Bezpieczeństwo przy rejestrze</p>
+          <label><input type="radio" name="q34" value="a" /> kopia dokumentów</label>
+          <label><input type="radio" name="q34" value="b" /> eksport rejestru</label>
+          <label><input type="radio" name="q34" value="c" /> skan dysku</label>
+          <label><input type="radio" name="q34" value="d" /> skan wirusów</label>
+        </div>
+
+        <div class="question">
+          <p>35. Element jednostki centralnej</p>
+          <label><input type="radio" name="q35" value="a" /> klawiatura</label>
+          <label><input type="radio" name="q35" value="b" /> monitor</label>
+          <label><input type="radio" name="q35" value="c" /> płyta główna</label>
+          <label><input type="radio" name="q35" value="d" /> głośnik</label>
+        </div>
+
+        <div class="question">
+          <p>36. BIOS to</p>
+          <label><input type="radio" name="q36" value="a" /> system</label>
+          <label><input type="radio" name="q36" value="b" /> program GPU</label>
+          <label><input type="radio" name="q36" value="c" /> firmware płyty</label>
+          <label><input type="radio" name="q36" value="d" /> sterownik</label>
+        </div>
+
+        <div class="question">
+          <p>37. Najszybsza pamięć RAM</p>
+          <label><input type="radio" name="q37" value="a" /> DDR3</label>
+          <label><input type="radio" name="q37" value="b" /> DDR4</label>
+          <label><input type="radio" name="q37" value="c" /> DDR5</label>
+          <label><input type="radio" name="q37" value="d" /> SDRAM</label>
+        </div>
+
+        <div class="question">
+          <p>38. Obraz dysku VirtualBox</p>
+          <label><input type="radio" name="q38" value="a" /> .vhd</label>
+          <label><input type="radio" name="q38" value="b" /> .vdi</label>
+          <label><input type="radio" name="q38" value="c" /> .iso</label>
+          <label><input type="radio" name="q38" value="d" /> .img</label>
+        </div>
+
+        <div class="question">
+          <p>39. 1 TB to</p>
+          <label><input type="radio" name="q39" value="a" /> 10¹² bajtów</label>
+          <label><input type="radio" name="q39" value="b" /> 10¹⁰ bajtów</label>
+          <label><input type="radio" name="q39" value="c" /> 10⁸ bajtów</label>
+          <label><input type="radio" name="q39" value="d" /> 10¹⁴ bajtów</label>
+        </div>
+
+        <div class="question">
+          <p>40. Kolor wyjścia audio</p>
+          <label><input type="radio" name="q40" value="a" /> różowy</label>
+          <label><input type="radio" name="q40" value="b" /> zielony</label>
+          <label><input type="radio" name="q40" value="c" /> niebieski</label>
+          <label><input type="radio" name="q40" value="d" /> żółty</label>
+        </div>
+
+        <div class="buttons">
+          <input type="submit" value="⚡ Sprawdź wynik" />
+          <input type="reset" value="🔄 Wyczyść formularz" />
+        </div>
+      </form>
+
+      <div id="result"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      const formEl = document.getElementById("quizForm");
+      const resEl = document.getElementById("result");
+      formEl.addEventListener("submit", function() {
+        resEl.style.display = "block";
+        resEl.scrollIntoView({ behavior: 'smooth' });
+      });
+      formEl.addEventListener("reset", function() {
+        resEl.style.display = "none";
+      });
+    </script>
+  </body>
+</html>

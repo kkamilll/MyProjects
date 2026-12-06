@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eksplorator Projektów JavaScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #06090f;
+      --bg-surface: #0a0e17;
+      --bg-elevated: #0f1523;
+      --bg-hover: rgba(0, 229, 255, 0.05);
+      --bg-active: rgba(0, 229, 255, 0.1);
+      
+      --border-subtle: #151d2d;
+      --border-line: #17263c;
+      
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #475569;
+      --text-size: #52637a;
+      
+      --accent-cyan: #00e5ff;
+      --accent-cyan-hover: #38bdf8;
+      --accent-emerald: #00f59b;
+      --accent-amber: #f59e0b;
+      
+      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      
+      --radius-sm: 5px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 15%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 3rem;
+    }
+
+    header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .header-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(0, 245, 155, 0.8);
+      animation: pulse-dot 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.15); }
+    }
+
+    .header-title {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    /* Search box */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      background: #060910;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem 0.35rem 1.75rem;
+      width: 180px;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-cyan);
+      width: 230px;
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 7px;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      pointer-events: none;
+    }
+
+    .btn-group {
+      display: flex;
+      background: #05070c;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      gap: 3px;
+    }
+
+    .tool-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .tool-btn:hover {
+      color: #fff;
+      background: var(--bg-elevated);
+    }
+
+    .tool-btn .icon-sym {
+      color: #a78bfa;
+      font-weight: 700;
+    }
+
+    .explorer-window {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+      overflow: hidden;
+    }
+
+    .explorer-content {
+      padding: 0.6rem 0.5rem;
+    }
+
+    /* TREE VIEW */
+    .tree-container {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .tree-node {
+      user-select: none;
+      position: relative;
+    }
+
+    .tree-row {
+      display: flex;
+      align-items: center;
+      padding: 0.38rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease;
+      gap: 0.6rem;
+      color: inherit;
+      min-height: 38px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+
+    .tree-row:hover {
+      background: var(--bg-hover);
+    }
+
+    /* Toggle arrow */
+    .folder-toggle {
+      width: 14px;
+      height: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-cyan);
+      font-size: 0.7rem;
+      line-height: 1;
+      transition: transform 0.15s ease;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .folder-toggle.collapsed {
+      transform: rotate(-90deg);
+      color: #4a5c78;
+    }
+
+    .node-spacer {
+      width: 14px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .node-icon {
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 20px;
+    }
+
+    .node-name {
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.3px;
+    }
+
+    .tree-row.is-file .node-name {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .tree-row.is-file.is-executable .node-name {
+      color: #38bdf8;
+      font-weight: 500;
+    }
+
+    .tree-row.is-file.is-executable:hover .node-name {
+      color: #67e8f9;
+      text-decoration: underline;
+    }
+
+    .tree-row.is-file.is-readme .node-name {
+      color: #f1f5f9;
+      font-weight: 500;
+    }
+
+    .tree-row.is-file.is-readme:hover .node-name {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+    }
+
+    .node-meta {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .file-size {
+      font-size: 0.78rem;
+      color: var(--text-size);
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .action-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ZIP button (amber) */
+    .zip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .zip-btn:hover {
+      background: #f59e0b;
+      color: #000;
+      border-color: #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+    }
+
+    .zip-btn.loading {
+      opacity: 0.7;
+      pointer-events: none;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    /* Launch / Open button (cyan) */
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(0, 229, 255, 0.09);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--accent-cyan);
+      padding: 0.22rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .launch-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+    }
+
+    /* README preview badge button */
+    .readme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .readme-badge:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+
+    /* Tree children and Guide Line */
+    .tree-children {
+      display: none;
+      position: relative;
+    }
+
+    .tree-children.open {
+      display: block;
+    }
+
+    .tree-children-wrapper {
+      position: relative;
+    }
+
+    .tree-guide-line {
+      position: absolute;
+      top: 0;
+      bottom: 6px;
+      width: 1px;
+      background: var(--border-line);
+      pointer-events: none;
+    }
+
+    .empty-search {
+      padding: 2.5rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Toast Notification for ZIP */
+    #zip-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f1624;
+      border: 1px solid var(--accent-cyan);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 9999;
+    }
+
+    /* README Modal */
+    .preview-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .preview-modal-overlay.open {
+      display: flex;
+    }
+
+    .preview-modal-card {
+      background: #0d121f;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 900px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+      overflow: hidden;
+      animation: modal-appear 0.2s ease-out;
+    }
+
+    @keyframes modal-appear {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .preview-header {
+      padding: 0.9rem 1.25rem;
+      background: #111728;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .preview-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow: hidden;
+    }
+
+    .preview-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-path {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .preview-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex-grow: 1;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    .markdown-body {
+      font-family: var(--font-sans);
+      color: #cbd5e1;
+    }
+
+    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+      color: #ffffff;
+      margin-top: 1.2rem;
+      margin-bottom: 0.6rem;
+      font-family: var(--font-mono);
+    }
+
+    .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.4rem; }
+    .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.3rem; }
+    .markdown-body h3 { font-size: 1.1rem; }
+
+    .markdown-body p, .markdown-body ul, .markdown-body ol {
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body ul, .markdown-body ol {
+      padding-left: 1.5rem;
+    }
+
+    .markdown-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .markdown-body code {
+      font-family: var(--font-mono);
+      background: #060910;
+      border: 1px solid var(--border-line);
+      color: var(--accent-cyan);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    .markdown-body pre {
+      background: #060910;
+      border: 1px solid var(--border-line);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #e2e8f0;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .markdown-body th, .markdown-body td {
+      border: 1px solid var(--border-line);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+
+    .markdown-body th {
+      background: #0f1628;
+      color: #fff;
+    }
+
+    .markdown-body blockquote {
+      border-left: 3px solid var(--accent-cyan);
+      padding-left: 1rem;
+      margin: 1rem 0;
+      color: #94a3b8;
+    }
+
+    .markdown-body hr {
+      border: none;
+      height: 1px;
+      background: var(--border-line);
+      margin: 1.5rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .app-container {
+        padding: 0.5rem;
+      }
+      .header-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .toolbar {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .search-box input {
+        width: 140px;
+      }
+      .search-box input:focus {
+        width: 160px;
+      }
+      .tree-row {
+        padding: 0.35rem 0.5rem;
+      }
+      .file-size {
+        display: none;
+      }
+      .preview-modal-overlay {
+        padding: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <div class="header-banner">
+        <div class="logo-group">
+          <a href="../index.html" class="back-btn" title="Powrót do głównego menu">← Menu</a>
+          <div class="header-title">PROJEKTY JAVASCRIPT</div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="filter-input" placeholder="Szukaj plików..." autocomplete="off">
+          </div>
+          <div class="btn-group">
+            <button class="tool-btn" id="readme-main-btn" onclick="openReadmeModal('README.md', 'README.md', event)" title="Dokumentacja sekcji">
+              <span class="icon-sym">📝</span> README
+            </button>
+            <button class="tool-btn" id="expand-all-btn" title="Rozwiń wszystkie foldery">
+              <span class="icon-sym">+</span> Rozwiń
+            </button>
+            <button class="tool-btn" id="collapse-all-btn" title="Zwiń wszystkie foldery">
+              <span class="icon-sym">−</span> Zwiń
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="explorer-window">
+      <div class="explorer-content" id="content-container"></div>
+    </main>
+  </div>
+
+  <!-- README Modal -->
+  <div class="preview-modal-overlay" id="previewModal" onclick="closePreviewModal(event)">
+    <div class="preview-modal-card" onclick="event.stopPropagation()">
+      <div class="preview-header">
+        <div class="preview-title-wrap">
+          <span style="font-size: 1.3rem;">📝</span>
+          <div>
+            <div class="preview-title" id="previewFileName">README.md</div>
+            <div class="preview-path" id="previewFilePath">JAVASCRIPT/README.md</div>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <button class="tool-btn" id="previewCopyBtn" onclick="copyPreviewContent()">📋 Kopiuj</button>
+          <a id="previewDownloadBtn" href="#" download class="tool-btn">⬇️ Pobierz</a>
+          <button class="tool-btn" onclick="closePreviewModal()">❌ Zamknij</button>
+        </div>
+      </div>
+      <div class="preview-body" id="previewBody">
+        <div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="zip-toast">
+    <span id="zip-toast-icon">📦</span>
+    <span id="zip-toast-text">Przygotowywanie archiwum ZIP...</span>
+  </div>
+
+  <script>
+    const TREE_DATA = [
+  {
+    "name": "kalkulator",
+    "type": "dir",
+    "path": "kalkulator",
+    "htmlCount": 1,
+    "mainHtml": "kalkulator/index.html",
+    "totalFiles": 4,
+    "children": [
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "kalkulator/index.html",
+        "size": 1443,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-11-25T22:19:54.239Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "kalkulator/README.md",
+        "size": 1314,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-12-06T11:31:57.067Z"
+      },
+      {
+        "name": "script.js",
+        "type": "file",
+        "path": "kalkulator/script.js",
+        "size": 7432,
+        "ext": ".js",
+        "isHtml": false,
+        "mtime": "2026-11-25T22:19:54.372Z"
+      },
+      {
+        "name": "styles.css",
+        "type": "file",
+        "path": "kalkulator/styles.css",
+        "size": 3007,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-06-29T20:32:51.265Z"
+      }
+    ]
+  },
+  {
+    "name": "proste_zadania",
+    "type": "dir",
+    "path": "proste_zadania",
+    "htmlCount": 4,
+    "mainHtml": "proste_zadania/index.html",
+    "totalFiles": 6,
+    "children": [
+      {
+        "name": "1.html",
+        "type": "file",
+        "path": "proste_zadania/1.html",
+        "size": 3545,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:23:00.891Z"
+      },
+      {
+        "name": "2.html",
+        "type": "file",
+        "path": "proste_zadania/2.html",
+        "size": 4172,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:23:06.970Z"
+      },
+      {
+        "name": "3.html",
+        "type": "file",
+        "path": "proste_zadania/3.html",
+        "size": 5070,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:23:15.811Z"
+      },
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "proste_zadania/index.html",
+        "size": 6116,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:22:52.441Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "proste_zadania/README.md",
+        "size": 736,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-12-06T11:31:57.068Z"
+      },
+      {
+        "name": "Zadania.txt",
+        "type": "file",
+        "path": "proste_zadania/Zadania.txt",
+        "size": 452,
+        "ext": ".txt",
+        "isHtml": false,
+        "mtime": "2026-01-28T14:33:49.115Z"
+      }
+    ]
+  },
+  {
+    "name": "strona_kurs",
+    "type": "dir",
+    "path": "strona_kurs",
+    "htmlCount": 12,
+    "mainHtml": "strona_kurs/index.html",
+    "totalFiles": 57,
+    "children": [
+      {
+        "name": "assets",
+        "type": "dir",
+        "path": "strona_kurs/assets",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 26,
+        "children": [
+          {
+            "name": "img",
+            "type": "dir",
+            "path": "strona_kurs/assets/img",
+            "htmlCount": 0,
+            "mainHtml": null,
+            "totalFiles": 25,
+            "children": [
+              {
+                "name": "6.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/6.jpg",
+                "size": 100046,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-16T11:13:22.000Z"
+              },
+              {
+                "name": "71.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/71.jpg",
+                "size": 68608,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-16T11:16:40.000Z"
+              },
+              {
+                "name": "a.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/a.jpg",
+                "size": 105979,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-11T15:27:58.000Z"
+              },
+              {
+                "name": "b.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/b.jpg",
+                "size": 106162,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-11T15:27:58.000Z"
+              },
+              {
+                "name": "c.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/c.jpg",
+                "size": 103150,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-11T15:30:34.000Z"
+              },
+              {
+                "name": "dub1.jpeg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/dub1.jpeg",
+                "size": 36805,
+                "ext": ".jpeg",
+                "isHtml": false,
+                "mtime": "2019-01-09T19:23:08.000Z"
+              },
+              {
+                "name": "dub2.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/dub2.jpg",
+                "size": 67697,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-16T11:39:26.000Z"
+              },
+              {
+                "name": "dub3.jpeg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/dub3.jpeg",
+                "size": 72063,
+                "ext": ".jpeg",
+                "isHtml": false,
+                "mtime": "2019-01-09T19:26:18.000Z"
+              },
+              {
+                "name": "frak1.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/frak1.png",
+                "size": 16184,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-01-29T13:06:26.000Z"
+              },
+              {
+                "name": "frak2.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/frak2.png",
+                "size": 153178,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-01-29T12:52:16.000Z"
+              },
+              {
+                "name": "frak3.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/frak3.png",
+                "size": 76585,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-01-29T15:32:22.000Z"
+              },
+              {
+                "name": "frak4.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/frak4.png",
+                "size": 187381,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-01-29T15:24:04.000Z"
+              },
+              {
+                "name": "inne.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/inne.png",
+                "size": 347819,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2018-04-18T16:44:12.000Z"
+              },
+              {
+                "name": "oo.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/oo.jpg",
+                "size": 17912,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-11T10:33:56.000Z"
+              },
+              {
+                "name": "re.ico",
+                "type": "file",
+                "path": "strona_kurs/assets/img/re.ico",
+                "size": 159362,
+                "ext": ".ico",
+                "isHtml": false,
+                "mtime": "2019-02-01T08:51:56.000Z"
+              },
+              {
+                "name": "rrrr.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/rrrr.png",
+                "size": 3504,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-24T16:53:28.000Z"
+              },
+              {
+                "name": "sam1.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/sam1.jpg",
+                "size": 35063,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-01-09T17:40:24.000Z"
+              },
+              {
+                "name": "sam2.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/sam2.jpg",
+                "size": 49916,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-16T11:42:08.000Z"
+              },
+              {
+                "name": "sam3.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/sam3.png",
+                "size": 643468,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-01-09T18:38:44.000Z"
+              },
+              {
+                "name": "siat1.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/siat1.png",
+                "size": 1170117,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2018-04-18T20:27:48.000Z"
+              },
+              {
+                "name": "siat2.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/siat2.png",
+                "size": 2096617,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-16T11:48:12.000Z"
+              },
+              {
+                "name": "t.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/t.png",
+                "size": 193562,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-01T08:54:26.000Z"
+              },
+              {
+                "name": "w.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/w.png",
+                "size": 176470,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-01T14:16:36.000Z"
+              },
+              {
+                "name": "wq.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/wq.png",
+                "size": 12641,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-09T12:14:54.000Z"
+              },
+              {
+                "name": "www.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/www.png",
+                "size": 156978,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-24T17:13:58.000Z"
+              }
+            ]
+          },
+          {
+            "name": "video",
+            "type": "dir",
+            "path": "strona_kurs/assets/video",
+            "htmlCount": 0,
+            "mainHtml": null,
+            "totalFiles": 1,
+            "children": [
+              {
+                "name": "gimp.mp4",
+                "type": "file",
+                "path": "strona_kurs/assets/video/gimp.mp4",
+                "size": 60525084,
+                "ext": ".mp4",
+                "isHtml": false,
+                "mtime": "2019-02-11T10:54:02.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "css",
+        "type": "dir",
+        "path": "strona_kurs/css",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 6,
+        "children": [
+          {
+            "name": "animation.css",
+            "type": "file",
+            "path": "strona_kurs/css/animation.css",
+            "size": 1857,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello-codes.css",
+            "type": "file",
+            "path": "strona_kurs/css/fontello-codes.css",
+            "size": 546,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello-embedded.css",
+            "type": "file",
+            "path": "strona_kurs/css/fontello-embedded.css",
+            "size": 21040,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello-ie7-codes.css",
+            "type": "file",
+            "path": "strona_kurs/css/fontello-ie7-codes.css",
+            "size": 1056,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello-ie7.css",
+            "type": "file",
+            "path": "strona_kurs/css/fontello-ie7.css",
+            "size": 1307,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello.css",
+            "type": "file",
+            "path": "strona_kurs/css/fontello.css",
+            "size": 2636,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-28T09:44:26.000Z"
+          }
+        ]
+      },
+      {
+        "name": "font",
+        "type": "dir",
+        "path": "strona_kurs/font",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 6,
+        "children": [
+          {
+            "name": "config.json",
+            "type": "file",
+            "path": "strona_kurs/font/config.json",
+            "size": 283,
+            "ext": ".json",
+            "isHtml": false,
+            "mtime": "2019-02-11T08:50:58.000Z"
+          },
+          {
+            "name": "fontello.eot",
+            "type": "file",
+            "path": "strona_kurs/font/fontello.eot",
+            "size": 8996,
+            "ext": ".eot",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello.svg",
+            "type": "file",
+            "path": "strona_kurs/font/fontello.svg",
+            "size": 5226,
+            "ext": ".svg",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello.ttf",
+            "type": "file",
+            "path": "strona_kurs/font/fontello.ttf",
+            "size": 8828,
+            "ext": ".ttf",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello.woff",
+            "type": "file",
+            "path": "strona_kurs/font/fontello.woff",
+            "size": 5336,
+            "ext": ".woff",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello.woff2",
+            "type": "file",
+            "path": "strona_kurs/font/fontello.woff2",
+            "size": 4480,
+            "ext": ".woff2",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          }
+        ]
+      },
+      {
+        "name": "js",
+        "type": "dir",
+        "path": "strona_kurs/js",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "timer.js",
+            "type": "file",
+            "path": "strona_kurs/js/timer.js",
+            "size": 955,
+            "ext": ".js",
+            "isHtml": false,
+            "mtime": "2026-06-30T21:57:22.953Z"
+          }
+        ]
+      },
+      {
+        "name": "config.json",
+        "type": "file",
+        "path": "strona_kurs/config.json",
+        "size": 1472,
+        "ext": ".json",
+        "isHtml": false,
+        "mtime": "2019-02-11T14:01:08.000Z"
+      },
+      {
+        "name": "demo.html",
+        "type": "file",
+        "path": "strona_kurs/demo.html",
+        "size": 7466,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2019-02-04T16:12:04.000Z"
+      },
+      {
+        "name": "druga.html",
+        "type": "file",
+        "path": "strona_kurs/druga.html",
+        "size": 14803,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.217Z"
+      },
+      {
+        "name": "film.html",
+        "type": "file",
+        "path": "strona_kurs/film.html",
+        "size": 15007,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.222Z"
+      },
+      {
+        "name": "fotomontaz.html",
+        "type": "file",
+        "path": "strona_kurs/fotomontaz.html",
+        "size": 14627,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.223Z"
+      },
+      {
+        "name": "fraktale.html",
+        "type": "file",
+        "path": "strona_kurs/fraktale.html",
+        "size": 14295,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.223Z"
+      },
+      {
+        "name": "glowna.html",
+        "type": "file",
+        "path": "strona_kurs/glowna.html",
+        "size": 15898,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.224Z"
+      },
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "strona_kurs/index.html",
+        "size": 33269,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.225Z"
+      },
+      {
+        "name": "kontakt.html",
+        "type": "file",
+        "path": "strona_kurs/kontakt.html",
+        "size": 26251,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.226Z"
+      },
+      {
+        "name": "main.css",
+        "type": "file",
+        "path": "strona_kurs/main.css",
+        "size": 5235,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-06-30T21:38:53.262Z"
+      },
+      {
+        "name": "pierwsza.html",
+        "type": "file",
+        "path": "strona_kurs/pierwsza.html",
+        "size": 15717,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.227Z"
+      },
+      {
+        "name": "przygot_mapy1.pdf",
+        "type": "file",
+        "path": "strona_kurs/przygot_mapy1.pdf",
+        "size": 2089667,
+        "ext": ".pdf",
+        "isHtml": false,
+        "mtime": "2019-01-30T07:26:06.000Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "strona_kurs/README.md",
+        "size": 870,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-12-06T11:31:57.069Z"
+      },
+      {
+        "name": "s.css",
+        "type": "file",
+        "path": "strona_kurs/s.css",
+        "size": 11674,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-06-30T21:39:07.351Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "strona_kurs/style.css",
+        "size": 22903,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-06-30T21:58:03.091Z"
+      },
+      {
+        "name": "tabela.html",
+        "type": "file",
+        "path": "strona_kurs/tabela.html",
+        "size": 13951,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.227Z"
+      },
+      {
+        "name": "trzecia.html",
+        "type": "file",
+        "path": "strona_kurs/trzecia.html",
+        "size": 15062,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.228Z"
+      },
+      {
+        "name": "zdjecia.html",
+        "type": "file",
+        "path": "strona_kurs/zdjecia.html",
+        "size": 10875,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.228Z"
+      }
+    ]
+  },
+  {
+    "name": "strona_test",
+    "type": "dir",
+    "path": "strona_test",
+    "htmlCount": 1,
+    "mainHtml": "strona_test/index.html",
+    "totalFiles": 4,
+    "children": [
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "strona_test/index.html",
+        "size": 23358,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:48.387Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "strona_test/README.md",
+        "size": 433,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-12-06T11:31:57.069Z"
+      },
+      {
+        "name": "script.js",
+        "type": "file",
+        "path": "strona_test/script.js",
+        "size": 1182,
+        "ext": ".js",
+        "isHtml": false,
+        "mtime": "2026-01-29T21:01:58.639Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "strona_test/style.css",
+        "size": 3882,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-08-22T11:25:54.852Z"
+      }
+    ]
+  }
+];
+    const README_DATA = {
+  "README.md": "# Eksplorator Projektów JavaScript\n\n> **Moja kolekcja projektów JavaScript zaprezentowana w interaktywnym eksploratorze drzewa katalogów z podglądem na żywo.**\n\n---\n\n## Przegląd\n\nWitaj w mojej kolekcji **projektów JavaScript**, aplikacji webowych i interaktywnych ćwiczeń programistycznych! Repozytorium gromadzi różnorodne realizacje — od praktycznych zadań z DOM i algorytmów po kompletne aplikacje — uporządkowane w **interaktywnym eksploratorze drzewa katalogów**.\n\n---\n\n## Najważniejsze funkcje eksploratora\n\n- **Interaktywne drzewo katalogów:** Szybkie przeglądanie wszystkich folderów i plików projektów JavaScript.\n- **Natychmiastowe uruchamianie:** Otwieranie każdej aplikacji i zadania bezpośrednio w przeglądarce.\n- **Podgląd dokumentacji README:** Wbudowany czytnik plików Markdown dla każdego projektu.\n- **Wyszukiwanie na żywo:** Błyskawiczne filtrowanie plików i folderów.\n- **Pobieranie paczek ZIP:** Pakowanie wybranych folderów po stronie klienta.\n- **Zero konfiguracji:** Działa od razu w każdej nowoczesnej przeglądarce.\n\n---\n\n## Struktura i Projekty\n\n```text\nJAVASCRIPT/\n├──  kalkulator/          # Nowoczesny kalkulator webowy (OOP JavaScript)\n├──  proste_zadania/      # Praktyczne ćwiczenia z JS i DOM (1.html, 2.html, 3.html)\n├──  strona_kurs/         # Wielostronicowy portal multimedialny kursu webowego\n├──  strona_test/         # Interaktywny quiz i strona testowa\n├──  index.html           # Główny eksplorator drzewa katalogów\n├──  generate_tree.js     # Skrypt Node.js indeksujący projekty i generujący portal\n├──  tree_data.json       # Wygenerowane metadane i struktura plików\n└──  package.json         # Metadane i skrypty npm\n```\n\n---\n\n## Wyróżnione Projekty JavaScript\n\n### 1.  [Nowoczesny Kalkulator Pro](./kalkulator/index.html) (`/kalkulator`)\n- **Opis:** Elegancki kalkulator w stylu Glassmorphism napisany w obiektowym JavaScript.\n- **Najważniejsze cechy:**\n  - Architektura oparta na klasie ES6 `Calculator`.\n  - Pełna obsługa klawiatury i zarządzanie stanem.\n  - Dynamiczne skalowanie rozmiaru czcionki i precyzyjne obliczenia.\n  - Obsługa dzielenia przez zero i limitów zakresu liczb.\n\n### 2.  [Zadania z JavaScript i DOM](./proste_zadania/index.html) (`/proste_zadania`)\n- **Opis:** Zestaw ćwiczeń skupiających się na podstawach JS i interakcji z DOM.\n- **Najważniejsze cechy:**\n  - Obsługa zdarzeń i dynamiczne modyfikowanie strony.\n  - Walidacja danych wejściowych i proste algorytmy.\n\n### 3.  [Portal Kursu Webowego](./strona_kurs/index.html) (`/strona_kurs`)\n- **Opis:** Wielostronicowy portal edukacyjny z multimediami i komponentami JavaScript.\n- **Najważniejsze cechy:** Zegar z dynamicznym powitaniem, galerie, fraktale, wideo i formularze.\n\n### 4.  [Interaktywny Quiz / Strona Testowa](./strona_test/index.html) (`/strona_test`)\n- **Opis:** Interaktywny test wiedzy z automatycznym zliczaniem punktów i wyniku procentowego.\n\n---\n\n## Szybki Start\n\n### 1. Otwórz bezpośrednio w przeglądarce\n```powershell\nstart index.html\n```\nMożesz też otworzyć dowolny projekt osobno (np. `start kalkulator/index.html`).\n\n### 2. Opcjonalnie: uruchom przez lokalny serwer\n```bash\nnpx serve .\n```\n\n### 3. Aktualizacja drzewa projektów\nPo dodaniu nowych plików lub zadań odśwież indeks:\n```bash\nnpm run scan\n```\n\n---\n\n## Licencja\n\nUdostępniane na licencji [ISC](./package.json).\n",
+  "kalkulator/README.md": "# Nowoczesny Kalkulator Pro\n\nElegancki kalkulator webowy w stylu Glassmorphism z pełną obsługą klawiatury i dynamicznym skalowaniem czcionki.\n\n---\n\n## Podgląd na żywo\nOtwórz `index.html` bezpośrednio w przeglądarce — nie wymaga żadnej instalacji ani konfiguracji.\n\n---\n\n## Funkcje\n\n- **Podstawowe działania:** Dodawanie, odejmowanie, mnożenie i dzielenie.\n- **Obsługa klawiatury:** Pełna nawigacja bez użycia myszy.\n- **Dynamiczne skalowanie czcionki:** Rozmiar cyfr automatycznie zmniejsza się wraz z długością liczby.\n- **Precyzja i zabezpieczenia:**\n  - Ochrona przed dzieleniem przez zero (`Błąd: / 0`).\n  - Blokada wielu kropek dziesiętnych i poprawne wyświetlanie zer po przecinku.\n  - Limit 12 znaków oraz zabezpieczenie przed przepełnieniem zakresu (`Zbyt duża`).\n- **Inteligentna zmiana operatora:** Zmiana znaku działania przed wpisaniem drugiej liczby podmienia operator bez przedwczesnego liczenia.\n\n---\n\n## Skróty klawiszowe\n\n| Klawisz | Działanie |\n|---|---|\n| `0`–`9`, `.` | Wpisanie cyfry / kropki dziesiętnej |\n| `+`, `-`, `*`, `/` | Wybór operacji |\n| `Enter` lub `=` | Obliczenie wyniku |\n| `Backspace` | Usunięcie ostatniego znaku |\n| `Escape` | Wyzerowanie wszystkiego (AC) |\n\n---\n\n## Jak uruchomić\nOtwórz plik `index.html` bezpośrednio w przeglądarce.\n",
+  "proste_zadania/README.md": "# Zadania z JavaScript i Manipulacji DOM\n\nZbiór ćwiczeń algorytmicznych, obsługi zdarzeń i interaktywnej manipulacji drzewem DOM w czystym JavaScript.\n\n---\n\n## Zawarte ćwiczenia\n\n- **`index.html`:** Panel startowy z linkami do wszystkich zadań i ich opisami.\n- **`1.html` (Zadanie 1):** Obsługa zdarzeń DOM, instrukcje warunkowe i zmiana stylów przez JavaScript.\n- **`2.html` (Zadanie 2):** Przetwarzanie tablic, operacje na napisach, pętle i dynamiczne generowanie list.\n- **`3.html` (Zadanie 3):** Walidacja danych wejściowych użytkownika i obliczenia na żywo.\n- **`Zadania.txt`:** Oryginalne treści zadań.\n\n---\n\n## Jak uruchomić\nOtwórz `index.html` (lub `1.html`, `2.html`, `3.html`) bezpośrednio w przeglądarce.\n",
+  "strona_kurs/README.md": "# Portal Kursu Webowego i Multimediów\n\nWielostronicowy portal edukacyjny łączący komponenty JavaScript, galerie multimedialne, zegar czasu rzeczywistego, wizualizacje fraktali i modularny CSS.\n\n---\n\n## Podstrony portalu\n\n- **`index.html`:** Główny hub portalu z nawigacją.\n- **`glowna.html`:** Strona główna z wprowadzeniem, zegarem i dynamicznym powitaniem.\n- **`demo.html`:** Interaktywne demonstracje komponentów.\n- **`pierwsza.html` / `druga.html` / `trzecia.html`:** Materiały i zadania kursowe.\n- **`fraktale.html`:** Galeria i wizualizacje fraktali.\n- **`fotomontaz.html` i `zdjecia.html`:** Galerie zdjęć z efektami przejść.\n- **`film.html`:** Osadzony odtwarzacz wideo.\n- **`tabela.html`:** Tabele danych.\n- **`kontakt.html`:** Formularz kontaktowy.\n\n---\n\n## Jak uruchomić\nOtwórz `index.html` (lub `glowna.html`) bezpośrednio w przeglądarce.\n",
+  "strona_test/README.md": "# Interaktywny Quiz i Strona Testowa\n\nInteraktywny test wiedzy w JavaScript z automatycznym sprawdzaniem odpowiedzi oraz wyliczaniem wyniku punktowego i procentowego.\n\n---\n\n## Pliki\n- **`index.html`:** Formularz quizu z pytaniami wielokrotnego wyboru.\n- **`script.js`:** Klucz odpowiedzi i logika obliczania wyniku.\n- **`style.css`:** Arkusz stylów quizu.\n\n---\n\n## Jak uruchomić\nOtwórz `index.html` bezpośrednio w przeglądarce.\n"
+};
+    const expandedFolders = new Set();
+    let currentFilter = '';
+    let currentPreviewRawText = '';
+
+    function formatSize(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    function getFileIcon(ext, isHtml) {
+      if (isHtml) return '🌐';
+      if (['.css'].includes(ext)) return '🎨';
+      if (['.js'].includes(ext)) return '⚡';
+      if (['.json'].includes(ext)) return '📦';
+      if (['.jpg', '.jpeg', '.png', '.gif', '.svg', '.ico', '.webp'].includes(ext)) return '🖼️';
+      if (['.mp4', '.webm', '.ogg'].includes(ext)) return '🎬';
+      if (['.pdf'].includes(ext)) return '📕';
+      if (['.md', '.txt'].includes(ext)) return '📝';
+      return '📄';
+    }
+
+    function showToast(text, icon = '📦', duration = 3000) {
+      const toast = document.getElementById('zip-toast');
+      document.getElementById('zip-toast-icon').textContent = icon;
+      document.getElementById('zip-toast-text').textContent = text;
+      toast.style.display = 'flex';
+      if (duration > 0) {
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => {
+          toast.style.display = 'none';
+        }, duration);
+      }
+    }
+
+    function openProjectUrl(relPath, event) {
+      if (event) {
+        event.stopPropagation();
+      }
+      const clean = relPath.startsWith('./') ? relPath.substring(2) : relPath;
+      const pathname = window.location.pathname;
+      if (!pathname.endsWith('/') && !pathname.endsWith('.html')) {
+        window.location.href = pathname + '/' + encodeURI(clean);
+      } else {
+        window.location.href = encodeURI(clean);
+      }
+    }
+
+    async function openReadmeModal(filePath, fileName, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      const modal = document.getElementById('previewModal');
+      const nameEl = document.getElementById('previewFileName');
+      const pathEl = document.getElementById('previewFilePath');
+      const bodyEl = document.getElementById('previewBody');
+      const downloadBtn = document.getElementById('previewDownloadBtn');
+
+      nameEl.textContent = fileName;
+      pathEl.textContent = filePath;
+      downloadBtn.href = encodeURI(filePath);
+      downloadBtn.download = fileName;
+      modal.classList.add('open');
+
+      if (typeof README_DATA !== 'undefined' && README_DATA[filePath]) {
+        const text = README_DATA[filePath];
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+        return;
+      }
+
+      bodyEl.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 2rem;">Ładowanie dokumentacji...</div>';
+
+      try {
+        const res = await fetch(encodeURI(filePath));
+        if (!res.ok) throw new Error('Nie udało się wczytać README');
+        const text = await res.text();
+        currentPreviewRawText = text;
+        bodyEl.innerHTML = '<div class="markdown-body">' + marked.parse(text) + '</div>';
+      } catch (err) {
+        bodyEl.innerHTML = '<div style="color: #ef4444; padding: 1rem;">Nie udało się wczytać README. Możesz pobrać plik.</div>';
+      }
+    }
+
+    function closePreviewModal(e) {
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    function copyPreviewContent() {
+      if (currentPreviewRawText) {
+        navigator.clipboard.writeText(currentPreviewRawText);
+        showToast('Skopiowano treść README!', '📋', 2500);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePreviewModal();
+    });
+
+    function getFolderFiles(folderPath, nodes = TREE_DATA) {
+      let targetNode = null;
+      function findDir(items) {
+        for (const item of items) {
+          if (item.type === 'dir') {
+            if (item.path === folderPath) {
+              targetNode = item;
+              return;
+            }
+            if (item.children) findDir(item.children);
+          }
+        }
+      }
+      findDir(nodes);
+
+      const files = [];
+      if (!targetNode) return files;
+
+      function collect(item) {
+        if (item.type === 'file') {
+          files.push(item.path);
+        } else if (item.type === 'dir' && item.children) {
+          for (const child of item.children) {
+            collect(child);
+          }
+        }
+      }
+      collect(targetNode);
+      return files;
+    }
+
+    async function downloadProjectZip(folderPath, folderName, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+
+      if (typeof JSZip === 'undefined') {
+        alert('Biblioteka JSZip nie została jeszcze załadowana.');
+        return;
+      }
+
+      const files = getFolderFiles(folderPath);
+      if (files.length === 0) {
+        showToast('Brak plików do spakowania w tym folderze.', '⚠️', 3000);
+        return;
+      }
+
+      const btn = event ? event.currentTarget : null;
+      if (btn) btn.classList.add('loading');
+
+      showToast(`Pakowanie ${files.length} plików dla "${folderName}"...`, '⏳', 0);
+
+      try {
+        const zip = new JSZip();
+        const folderZip = zip.folder(folderName);
+        let addedCount = 0;
+
+        for (const filePath of files) {
+          const subPath = filePath.startsWith(folderPath + '/') ? filePath.substring(folderPath.length + 1) : filePath;
+          
+          try {
+            const response = await fetch(encodeURI(filePath));
+            if (!response.ok) throw new Error(`Nie udało się pobrać ${filePath}`);
+            const blob = await response.blob();
+            folderZip.file(subPath, blob);
+            addedCount++;
+          } catch (fetchErr) {
+            console.warn('Ostrzeżenie podczas pobierania pliku:', filePath, fetchErr);
+            folderZip.file(subPath, `/* ${subPath} */`);
+            addedCount++;
+          }
+        }
+
+        showToast(`Generowanie ${folderName}.zip...`, '⚙️', 0);
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+
+        const downloadUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = `${folderName}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 15000);
+
+        showToast(`Pobrano ${folderName}.zip (${addedCount} plików)!`, '✅', 3500);
+      } catch (err) {
+        console.error('Błąd podczas tworzenia ZIP:', err);
+        showToast('Nie udało się utworzyć archiwum ZIP.', '❌', 3000);
+      } finally {
+        if (btn) btn.classList.remove('loading');
+      }
+    }
+
+    function filterTreeNodes(nodes, query) {
+      if (!query) return nodes;
+      
+      function filterRecursive(items) {
+        const result = [];
+        for (const item of items) {
+          const nameMatches = item.name.toLowerCase().includes(query);
+          
+          if (item.type === 'dir') {
+            const filteredChildren = item.children ? filterRecursive(item.children) : [];
+            if (nameMatches || filteredChildren.length > 0) {
+              result.push({
+                ...item,
+                children: filteredChildren
+              });
+              expandedFolders.add(item.path);
+            }
+          } else if (item.type === 'file' && nameMatches) {
+            result.push(item);
+          }
+        }
+        return result;
+      }
+      
+      return filterRecursive(nodes);
+    }
+
+    function renderTree(nodes, level = 0) {
+      let html = '';
+      for (const node of nodes) {
+        const indentPadding = level * 28 + 12;
+        const indentStyle = `style="padding-left: ${indentPadding}px;"`;
+        
+        if (node.type === 'dir') {
+          const isExpanded = expandedFolders.has(node.path);
+          const safePath = node.path.replace(/'/g, "\\'");
+          const safeName = node.name.replace(/'/g, "\\'");
+          const safeMain = node.mainHtml ? node.mainHtml.replace(/'/g, "\\'") : '';
+          const readmeChild = node.children ? node.children.find(c => c.type === 'file' && c.name.toLowerCase().endsWith('.md')) : null;
+          
+          html += `
+            <div class="tree-node">
+              <div class="tree-row is-dir" ${indentStyle} onclick="toggleFolder('${safePath}')">
+                <span class="folder-toggle ${isExpanded ? '' : 'collapsed'}">▼</span>
+                <span class="node-icon">📁</span>
+                <span class="node-name">${escapeHtml(node.name)}</span>
+                <div class="node-meta">
+                  <div class="action-group">
+                    <button class="zip-btn" onclick="downloadProjectZip('${safePath}', '${safeName}', event)" title="Pobierz jako ZIP">
+                      📦 ZIP
+                    </button>
+                    ${readmeChild ? `<button class="readme-badge" onclick="openReadmeModal('${readmeChild.path.replace(/'/g, "\\'")}', '${readmeChild.name.replace(/'/g, "\\'")}', event)" title="Zobacz dokumentację README">📝 README</button>` : ''}
+                    ${node.mainHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safeMain}', event)">▶ Otwórz</button>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="tree-children ${isExpanded ? 'open' : ''}">
+                <div class="tree-children-wrapper">
+                  <div class="tree-guide-line" style="left: ${indentPadding + 6}px;"></div>
+                  ${node.children && node.children.length > 0 ? renderTree(node.children, level + 1) : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const isHtml = node.isHtml;
+          const isReadme = node.name.toLowerCase().endsWith('.md');
+          const fileIcon = getFileIcon(node.ext, isHtml);
+          const safePath = node.path.replace(/'/g, "\\'");
+          const safeName = node.name.replace(/'/g, "\\'");
+
+          let rowClick = '';
+          if (isHtml) {
+            rowClick = `onclick="openProjectUrl('${safePath}', event)"`;
+          } else if (isReadme) {
+            rowClick = `onclick="openReadmeModal('${safePath}', '${safeName}', event)"`;
+          }
+
+          html += `
+            <div class="tree-node">
+              <div class="tree-row is-file ${isHtml ? 'is-executable' : ''} ${isReadme ? 'is-readme' : ''}" ${indentStyle} ${rowClick}>
+                <span class="node-spacer"></span>
+                <span class="node-icon">${fileIcon}</span>
+                <span class="node-name">${escapeHtml(node.name)}</span>
+                <div class="node-meta">
+                  <span class="file-size">${formatSize(node.size)}</span>
+                  ${isReadme ? `<button class="readme-badge" onclick="openReadmeModal('${safePath}', '${safeName}', event)" title="Zobacz dokumentację README">📝 README</button>` : ''}
+                  ${isHtml ? `<button class="launch-btn" onclick="openProjectUrl('${safePath}', event)">🚀 Uruchom</button>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+      return html;
+    }
+
+    function updateView() {
+      const container = document.getElementById('content-container');
+      const filtered = filterTreeNodes(TREE_DATA, currentFilter);
+      
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-search">🔍 Brak plików lub folderów pasujących do "${escapeHtml(currentFilter)}"</div>`;
+      } else {
+        container.innerHTML = `<div class="tree-container">${renderTree(filtered)}</div>`;
+      }
+    }
+
+    window.toggleFolder = function(folderPath) {
+      if (expandedFolders.has(folderPath)) {
+        expandedFolders.delete(folderPath);
+      } else {
+        expandedFolders.add(folderPath);
+      }
+      updateView();
+    };
+
+    function expandAll() {
+      function walk(items) {
+        for (const item of items) {
+          if (item.type === 'dir') {
+            expandedFolders.add(item.path);
+            if (item.children) walk(item.children);
+          }
+        }
+      }
+      walk(TREE_DATA);
+      updateView();
+    }
+
+    function collapseAll() {
+      expandedFolders.clear();
+      updateView();
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    document.getElementById('expand-all-btn').addEventListener('click', expandAll);
+    document.getElementById('collapse-all-btn').addEventListener('click', collapseAll);
+
+    const filterInput = document.getElementById('filter-input');
+    filterInput.addEventListener('input', (e) => {
+      currentFilter = e.target.value.trim().toLowerCase();
+      updateView();
+    });
+
+    for (const item of TREE_DATA) {
+      if (item.type === 'dir') {
+        expandedFolders.add(item.path);
+      }
+    }
+
+    updateView();
+  </script>
+</body>
+</html>

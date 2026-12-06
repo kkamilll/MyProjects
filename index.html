@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML | JavaScript | PHP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #06090f;
+      --card-bg: rgba(10, 14, 23, 0.85);
+      --card-border: #151d2d;
+      --html-color: #ff5722;
+      --html-glow: rgba(255, 87, 34, 0.35);
+      --js-color: #f7df1e;
+      --js-glow: rgba(247, 223, 30, 0.35);
+      --php-color: #8892bf;
+      --php-glow: rgba(136, 146, 191, 0.4);
+      --accent-cyan: #00e5ff;
+      --border-line: #17263c;
+      --text-color: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 2rem 1.5rem;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .top-actions {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      z-index: 10;
+    }
+
+    .readme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .readme-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.4);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      width: 100%;
+    }
+
+    .menu-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 4rem 2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      text-decoration: none;
+      color: var(--text-color);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .menu-card .icon-wrap {
+      width: 90px;
+      height: 90px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .menu-card .title {
+      font-family: 'Fira Code', monospace;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    /* HTML card style */
+    .menu-card.html {
+      border-color: rgba(255, 87, 34, 0.2);
+    }
+    .menu-card.html .icon-wrap {
+      background: rgba(255, 87, 34, 0.12);
+      color: var(--html-color);
+      border: 1px solid rgba(255, 87, 34, 0.3);
+    }
+    .menu-card.html:hover {
+      transform: translateY(-6px);
+      border-color: var(--html-color);
+      box-shadow: 0 15px 40px -10px var(--html-glow);
+    }
+    .menu-card.html:hover .icon-wrap {
+      transform: scale(1.08);
+    }
+
+    /* JavaScript card style */
+    .menu-card.js {
+      border-color: rgba(247, 223, 30, 0.2);
+    }
+    .menu-card.js .icon-wrap {
+      background: rgba(247, 223, 30, 0.12);
+      color: var(--js-color);
+      border: 1px solid rgba(247, 223, 30, 0.3);
+    }
+    .menu-card.js:hover {
+      transform: translateY(-6px);
+      border-color: var(--js-color);
+      box-shadow: 0 15px 40px -10px var(--js-glow);
+    }
+    .menu-card.js:hover .icon-wrap {
+      transform: scale(1.08);
+    }
+
+    /* PHP card style */
+    .menu-card.php {
+      border-color: rgba(136, 146, 191, 0.25);
+    }
+    .menu-card.php .icon-wrap {
+      background: rgba(136, 146, 191, 0.12);
+      color: var(--php-color);
+      border: 1px solid rgba(136, 146, 191, 0.35);
+    }
+    .menu-card.php:hover {
+      transform: translateY(-6px);
+      border-color: var(--php-color);
+      box-shadow: 0 15px 40px -10px var(--php-glow);
+    }
+    .menu-card.php:hover .icon-wrap {
+      transform: scale(1.08);
+    }
+
+    /* README Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #0d121f;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 0.9rem 1.25rem;
+      background: #111728;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-title {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .modal-controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .tool-btn {
+      background: transparent;
+      border: 1px solid var(--border-line);
+      color: #94a3b8;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      color: #fff;
+      border-color: var(--accent-cyan);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+      color: #fff;
+      font-family: 'Fira Code', monospace;
+      margin: 1.2rem 0 0.6rem;
+    }
+    .markdown-body h1 { font-size: 1.5rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.4rem; }
+    .markdown-body h2 { font-size: 1.2rem; border-bottom: 1px solid var(--border-line); padding-bottom: 0.3rem; }
+    .markdown-body p, .markdown-body ul, .markdown-body ol { margin-bottom: 0.9rem; }
+    .markdown-body ul, .markdown-body ol { padding-left: 1.5rem; }
+    .markdown-body code {
+      font-family: 'Fira Code', monospace;
+      background: #060910;
+      border: 1px solid var(--border-line);
+      color: var(--accent-cyan);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+    .markdown-body pre {
+      background: #060910;
+      border: 1px solid var(--border-line);
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+    .markdown-body pre code { border: none; padding: 0; color: #e2e8f0; }
+    .markdown-body table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.88rem; }
+    .markdown-body th, .markdown-body td { border: 1px solid var(--border-line); padding: 0.5rem 0.75rem; text-align: left; }
+    .markdown-body th { background: #0f1628; color: #fff; }
+    .markdown-body a { color: var(--accent-cyan); }
+    .markdown-body hr { border: none; height: 1px; background: var(--border-line); margin: 1.25rem 0; }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        gap: 1.25rem;
+      }
+      .menu-card {
+        padding: 2.5rem 1.5rem;
+      }
+      .menu-card .title {
+        font-size: 1.5rem;
+      }
+      .menu-card .icon-wrap {
+        width: 75px;
+        height: 75px;
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-actions">
+    <button class="readme-btn" onclick="openReadme()" title="Otwórz dokumentację projektu">
+      📝 README
+    </button>
+  </div>
+
+  <main class="container">
+    <div class="grid">
+      <!-- HTML -->
+      <a href="./HTML%20with%20CSS/index.html" class="menu-card html" id="menu-html">
+        <div class="icon-wrap">
+          <i class="fa-brands fa-html5"></i>
+        </div>
+        <span class="title">HTML</span>
+      </a>
+
+      <!-- JavaScript -->
+      <a href="./JAVASCRIPT/index.html" class="menu-card js" id="menu-javascript">
+        <div class="icon-wrap">
+          <i class="fa-brands fa-js"></i>
+        </div>
+        <span class="title">JavaScript</span>
+      </a>
+
+      <!-- PHP -->
+      <a href="./PHP/index.html" class="menu-card php" id="menu-php">
+        <div class="icon-wrap">
+          <i class="fa-brands fa-php"></i>
+        </div>
+        <span class="title">PHP</span>
+      </a>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="readmeModal" onclick="closeReadme()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">📝 README.md</div>
+        <div class="modal-controls">
+          <a href="./README.md" download="README.md" class="tool-btn">⬇️ Pobierz</a>
+          <button class="tool-btn" onclick="closeReadme()">❌ Zamknij</button>
+        </div>
+      </div>
+      <div class="modal-body" id="readmeBody">
+        Ładowanie dokumentacji...
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let readmeLoaded = false;
+
+    async function openReadme() {
+      const modal = document.getElementById('readmeModal');
+      const body = document.getElementById('readmeBody');
+      modal.classList.add('open');
+
+      if (readmeLoaded) return;
+
+      try {
+        const res = await fetch('./README.md');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        body.innerHTML = '<div class="markdown-body">' + (typeof marked !== 'undefined' ? marked.parse(text) : text) + '</div>';
+        readmeLoaded = true;
+      } catch (err) {
+        body.innerHTML = '<p style="color:#f87171;">Nie udało się wczytać pliku <code>README.md</code> w trybie lokalnym (<code>file://</code>). Uruchom projekt przez <code>npm run dev</code> lub pobierz plik przyciskiem powyżej.</p>';
+      }
+    }
+
+    function closeReadme() {
+      document.getElementById('readmeModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeReadme();
+    });
+  </script>
+
+</body>
+</html>

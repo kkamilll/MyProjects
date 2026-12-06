@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadanie 1 - JavaScript</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        h2 { color: #58a6ff; margin: 0; }
+        .back-btn {
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            background: #21262d;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .back-btn:hover { color: #fff; background: #30363d; }
+        p.task-desc { color: #8b949e; margin-bottom: 20px; font-size: 0.95rem; }
+        .result-box {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 6px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            font-size: 1.05rem;
+        }
+        .success { color: #3fb950; border-color: #238636; }
+        .fail { color: #f85149; border-color: #da3633; }
+        .btn-retry {
+            margin-top: 15px;
+            background-color: #238636;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-retry:hover { background-color: #2ea043; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="top-row">
+        <h2>ZADANIE 1</h2>
+        <a href="./index.html" class="back-btn">← Zadania</a>
+    </div>
+    <p class="task-desc">Sprawdzenie, czy podana liczba jest <strong>większa od 100</strong> oraz <strong>podzielna przez 3</strong>.</p>
+
+    <div id="wynik"></div>
+    <button class="btn-retry" onclick="uruchomZadanie()">Wprowadź liczbę ponownie</button>
+</div>
+
+<script type="text/javascript">
+function uruchomZadanie() {
+    const rawInput = prompt("Podaj liczbę:");
+    const wynikEl = document.getElementById("wynik");
+
+    if (rawInput === null) {
+        wynikEl.innerHTML = "<div class='result-box'>Anulowano wprowadzanie liczby.</div>";
+        return;
+    }
+
+    const trimmed = rawInput.trim();
+    if (trimmed === "" || isNaN(Number(trimmed))) {
+        wynikEl.innerHTML = "<div class='result-box fail'>⚠️ Wprowadzono niepoprawną wartość (to nie jest liczba).</div>";
+        return;
+    }
+
+    const liczba = Number(trimmed);
+
+    if (liczba > 100 && liczba % 3 === 0) {
+        wynikEl.innerHTML = `<div class='result-box success'>✅ Liczba <strong>${liczba}</strong> jest większa od 100 i podzielna przez 3.</div>`;
+    } else {
+        let powod = [];
+        if (liczba <= 100) powod.push("nie jest większa od 100");
+        if (liczba % 3 !== 0) powod.push("nie jest podzielna przez 3");
+
+        wynikEl.innerHTML = `<div class='result-box fail'>❌ Liczba <strong>${liczba}</strong> nie spełnia warunków (${powod.join(", ")}).</div>`;
+    }
+}
+
+uruchomZadanie();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Plan lekcji – klasa 2i</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    /* ===== DESKTOP (tabela) ===== */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    th, td {
+        border: 1px solid #bbb;
+        padding: 8px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    th {
+        background: #e0e0e0;
+    }
+
+    .day {
+        font-weight: bold;
+        background: #f0f0f0;
+    }
+
+    .teacher {
+        display: block;
+        font-size: 11px;
+        margin-top: 5px;
+        font-style: italic;
+        text-align: right;
+    }
+
+    /* kolory */
+    .red { background: #ffcccc; }
+    .orange { background: #ffe0b2; }
+    .aqua { background: #ccefff; }
+    .green { background: #ccffcc; }
+    .yellow { background: #fff9c4; }
+    .purple { background: #e1bee7; }
+    .brown { background: #d7ccc8; }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 900px) {
+        table, thead, tbody, th, td, tr {
+            display: block;
+        }
+
+        thead {
+            display: none;
+        }
+
+        tr {
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 10px;
+        }
+
+        td {
+            border: none;
+            text-align: left;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .day {
+            font-size: 16px;
+            text-align: center;
+            background: #ddd;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Plan lekcji – klasa 2i</h1>
+
+<table>
+<thead>
+<tr>
+    <th></th>
+    <th>1<br>7:45–8:30</th>
+    <th>2<br>8:40–9:25</th>
+    <th>3<br>9:35–10:20</th>
+    <th>4<br>10:30–11:15</th>
+    <th>5<br>11:25–12:10</th>
+    <th>6<br>12:20–13:05</th>
+    <th>7<br>13:25–14:10</th>
+    <th>8<br>14:30–15:15</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+    <td class="day">Poniedziałek</td>
+    <td class="red">Witryny i aplikacje internetowe<span class="teacher">D. Adamska</span></td>
+    <td class="red">Systemy operacyjne<span class="teacher">D. Adamska</span></td>
+    <td class="orange">Matematyka<span class="teacher">A. Rzepa</span></td>
+    <td class="red">Diagnostyka i naprawa UTK<span class="teacher">R. Raś</span></td>
+    <td class="red">Informatyka rozszerzona<span class="teacher">D. Adamska</span></td>
+    <td class="red">Programowanie aplikacji internetowych<span class="teacher">R. Raś</span></td>
+    <td class="aqua">J. angielski<span class="teacher">D. Lament</span></td>
+</tr>
+
+<tr>
+    <td class="day">Wtorek</td>
+    <td></td>
+    <td class="red">Witryny i aplikacje internetowe<span class="teacher">D. Adamska</span></td>
+    <td class="orange">Matematyka<span class="teacher">A. Rzepa</span></td>
+    <td class="aqua">Godzina wychowawcza</td>
+    <td class="red">Systemy operacyjne<span class="teacher">D. Adamska</span></td>
+    <td class="brown">WF<span class="teacher">M. Kinowska</span></td>
+    <td class="red">Administracja BD<span class="teacher">R. Raś</span></td>
+</tr>
+
+<tr>
+    <td class="day">Środa</td>
+    <td class="red">Administracja sieciowymi BD<span class="teacher">R. Raś</span></td>
+    <td class="red">Informatyka rozszerzona<span class="teacher">D. Adamska</span></td>
+    <td class="aqua">Matematyka<span class="teacher">A. Rzepa</span></td>
+    <td class="red">Sieci komputerowe<span class="teacher">R. Raś</span></td>
+    <td class="red">Projektowanie sieci<span class="teacher">R. Raś</span></td>
+    <td class="green">J. polski<span class="teacher">E. Podgórska</span></td>
+</tr>
+
+<tr>
+    <td class="day">Czwartek</td>
+    <td class="green">J. polski<span class="teacher">E. Podgórska</span></td>
+    <td class="aqua">J. angielski<span class="teacher">D. Lament</span></td>
+    <td class="red">Witryny i aplikacje internetowe<span class="teacher">D. Adamska</span></td>
+    <td class="red">Urządzenia techniki komputerowej<span class="teacher">D. Adamska</span></td>
+    <td class="purple">J. niemiecki<span class="teacher">M. Wachowiak</span></td>
+    <td class="yellow">Religia<span class="teacher">P. Boński</span></td>
+</tr>
+
+<tr>
+    <td class="day">Piątek</td>
+    <td class="aqua">J. angielski<span class="teacher">D. Lament</span></td>
+    <td class="red">Urządzenia techniki komputerowej<span class="teacher">D. Adamska</span></td>
+    <td class="purple">Historia<span class="teacher">M. Śliwa</span></td>
+    <td class="aqua">WF<span class="teacher">M. Kinowska</span></td>
+    <td class="green">J. polski<span class="teacher">E. Podgórska</span></td>
+    <td class="yellow">Religia<span class="teacher">P. Boński</span></td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

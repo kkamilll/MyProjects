@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pl-PL">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schludny Tutorial HTML</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Schludny Tutorial HTML</h1>
+    <p>Ten tutorial pokaże Ci krok po kroku, jak tworzyć różne elementy HTML i CSS. Każdy element ma opis, przykład i
+      wyjaśnienie.</p>
+  </header>
+
+  <div class="navbar">
+    <a href="#tekst">Tekst</a>
+    <a href="#kolory">Kolory</a>
+    <a href="#listy">Listy</a>
+    <a href="#tabela">Tabele</a>
+    <a href="#formularz">Formularze</a>
+    <a href="#obrazy">Obrazy</a>
+    <a href="#iframe">Iframe</a>
+  </div>
+
+  <section id="tekst">
+    <h2>1. Tekst podstawowy</h2>
+    <p><i>Kursywa</i>, <b>Pogrubienie</b>, <u>Podkreślenie</u>, <s>Przekreślenie</s></p>
+    <p><strong>Wyjaśnienie:</strong> Tagi <code>&lt;i&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;u&gt;</code>,
+      <code>&lt;s&gt;</code> pozwalają zmieniać wygląd tekstu – kursywa, pogrubienie, podkreślenie i przekreślenie.
+    </p>
+  </section>
+
+  <section id="kolory">
+    <h2>2. Kolory i rozmiary tekstu</h2>
+    <p>
+      <span class="colored-black">Czarny</span>,
+      <span class="colored-white">Biały na czarnym tle</span>,
+      <span class="colored-green">Zielony</span>,
+      <span class="colored-yellow">Żółty</span>
+    </p>
+    <p>
+      <span class="small-text">Mały tekst</span><br>
+      <span class="big-text">Duży tekst</span>
+    </p>
+    <p><strong>Wyjaśnienie:</strong> Kolory ustawiamy poprzez klasy CSS, a rozmiar tekstu można zmienić poprzez klasy
+      <code>.small-text</code> lub <code>.big-text</code>.
+    </p>
+  </section>
+
+  <section id="listy">
+    <h2>3. Listy</h2>
+    <ul>
+      <li>Punkt 1</li>
+      <li>Punkt 2</li>
+      <li>Punkt 3</li>
+    </ul>
+    <ol>
+      <li>Numer 1</li>
+      <li>Numer 2</li>
+      <li>Numer 3</li>
+    </ol>
+    <p><strong>Wyjaśnienie:</strong> Listy punktowane tworzymy tagiem <code>&lt;ul&gt;</code> i <code>&lt;li&gt;</code>,
+      numerowane <code>&lt;ol&gt;</code> i <code>&lt;li&gt;</code>. Każdy <code>&lt;li&gt;</code> to jeden punkt listy.
+    </p>
+  </section>
+
+  <section id="tabela">
+    <h2>4. Tabele</h2>
+    <table>
+      <tr>
+        <th>Imię</th>
+        <th>Wiek</th>
+        <th>Miasto</th>
+      </tr>
+      <tr>
+        <td>Kamil</td>
+        <td>25</td>
+        <td>Warszawa</td>
+      </tr>
+      <tr>
+        <td>Mariusz</td>
+        <td>30</td>
+        <td>Kraków</td>
+      </tr>
+    </table>
+    <p><strong>Wyjaśnienie:</strong> Tabela tworzy się tagiem <code>&lt;table&gt;</code>. Wiersze dodajemy tagiem
+      <code>&lt;tr&gt;</code>, nagłówki kolumn <code>&lt;th&gt;</code>, a zwykłe komórki <code>&lt;td&gt;</code>.
+    </p>
+  </section>
+
+  <section id="formularz">
+    <h2>5. Formularze</h2>
+    <form>
+      <label>Imię:</label>
+      <input type="text" placeholder="Wpisz imię">
+      <label>Email:</label>
+      <input type="email" placeholder="Wpisz email">
+      <label>Wybierz kolor:</label>
+      <select>
+        <option>Czerwony</option>
+        <option>Zielony</option>
+        <option>Niebieski</option>
+      </select>
+      <label>Wiadomość:</label>
+      <textarea placeholder="Twoja wiadomość"></textarea>
+      <button type="submit">Wyślij</button>
+    </form>
+    <p><strong>Wyjaśnienie:</strong> Formularze umożliwiają wprowadzanie danych przez użytkownika.
+      <code>&lt;input&gt;</code> to pole tekstowe, <code>&lt;select&gt;</code> lista rozwijana,
+      <code>&lt;textarea&gt;</code> większe pole tekstowe, a <code>&lt;button&gt;</code> przycisk wysyłający dane.
+    </p>
+  </section>
+
+  <section id="obrazy">
+    <h2>6. Obrazy</h2>
+    <img src="panda.jpg" alt="Panda">
+    <p><strong>Wyjaśnienie:</strong> Tag <code>&lt;img src="" alt=""&gt;</code> wstawia obrazek. <code>src</code> to
+      ścieżka do pliku, a <code>alt</code> opis alternatywny wyświetlany, gdy obraz nie załaduje się.</p>
+  </section>
+
+  <section id="iframe">
+    <h2>7. Iframe / osadzenie wideo</h2>
+    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Przykładowe wideo"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      style="width: 100%; max-width: 640px; aspect-ratio: 16/9; border: none; border-radius: 8px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); display: block; margin: 10px 0;"></iframe>
+    <p><strong>Wyjaśnienie:</strong> <code>&lt;iframe&gt;</code> pozwala osadzić inną stronę lub wideo w naszej stronie
+      HTML.</p>
+  </section>
+
+  <section id="sup-sub">
+    <h2>8. Indeks górny i dolny</h2>
+    <p>Indeks górny: Napis<sup>sup</sup></p>
+    <p>Indeks dolny: Napis<sub>sub</sub></p>
+    <p><strong>Wyjaśnienie:</strong> <code>&lt;sup&gt;</code> tworzy indeks górny (np. x²), a <code>&lt;sub&gt;</code>
+      indeks dolny (np. H₂O).</p>
+  </section>
+
+  <section id="cytat">
+    <h2>9. Cytaty</h2>
+    <blockquote>To jest cytat blokowy</blockquote>
+    <p><strong>Wyjaśnienie:</strong> Tag <code>&lt;blockquote&gt;</code> tworzy cytat blokowy, zwykle wcięty z lewej
+      strony.</p>
+  </section>
+
+  <section id="linie">
+    <h2>10. Linie poziome</h2>
+    <hr>
+    <p><strong>Wyjaśnienie:</strong> <code>&lt;hr&gt;</code> dodaje poziomą linię oddzielającą sekcje.</p>
+  </section>
+
+  <section id="przyciski">
+    <h2>11. Przyciski</h2>
+    <button>Kliknij mnie</button>
+    <p><strong>Wyjaśnienie:</strong> <code>&lt;button&gt;</code> tworzy przycisk. Można na niego dodać różne style CSS
+      lub zdarzenia w JavaScript.</p>
+  </section>
+
+  <section id="kolor-tlo">
+    <h2>12. Kolory tła i ramki</h2>
+    <div class="box bg-blue">Niebieski blok</div>
+    <div class="box bg-green">Zielony blok</div>
+    <div class="box bg-yellow">Żółty blok</div>
+    <div class="box bg-red">Czerwony blok</div>
+    <p><strong>Wyjaśnienie:</strong> Klasy CSS <code>.bg-blue</code>, <code>.bg-green</code> itd. zmieniają kolor tła i
+      ramki bloku <code>&lt;div&gt;</code>.</p>
+  </section>
+
+  <section id="pre">
+    <h2>13. Preformatowany tekst</h2>
+    <pre>
+  Tekst
+      z zachowaniem
+          spacji i linii
+  </pre>
+    <p><strong>Wyjaśnienie:</strong> <code>&lt;pre&gt;</code> zachowuje wszystkie spacje, wcięcia i łamanie linii –
+      idealne do kodu lub ASCII art.</p>
+  </section>
+
+  <section id="linki">
+    <h2>14. Linki</h2>
+    <a href="https://www.google.com" target="_blank">Google</a>
+    <p><strong>Wyjaśnienie:</strong> Tag <code>&lt;a href=""&gt;</code> tworzy link. Atrybut
+      <code>target="_blank"</code> sprawia, że otwiera się w nowej karcie.
+    </p>
+  </section>
+
+  <section id="audio-video">
+    <h2>15. Audio i wideo</h2>
+    <pre><code>&lt;audio controls&gt;
+  &lt;source src="twoj-plik.mp3" type="audio/mpeg"&gt;
+  Twoja przeglądarka nie obsługuje audio.
+&lt;/audio&gt;
+
+&lt;video controls width="300"&gt;
+  &lt;source src="twoj-plik.mp4" type="video/mp4"&gt;
+  Twoja przeglądarka nie obsługuje wideo.
+&lt;/video&gt;</code></pre>
+    <p><strong>Wyjaśnienie:</strong> Tag <code>&lt;audio&gt;</code> odtwarza pliki dźwiękowe, <code>&lt;video&gt;</code>
+      – wideo. Atrybut <code>controls</code> dodaje przyciski odtwarzania, pauzy i głośności.</p>
+  </section>
+
+</body>
+
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadanie 3 - Klasyfikacja Wzrostu</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        h2 { color: #58a6ff; margin: 0; }
+        .back-btn {
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            background: #21262d;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .back-btn:hover { color: #fff; background: #30363d; }
+        p.task-desc { color: #8b949e; margin-bottom: 20px; font-size: 0.95rem; }
+        .table-info {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        .table-info th, .table-info td {
+            border: 1px solid #30363d;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        .table-info th { background: #21262d; color: #fff; }
+        .result-box {
+            margin-top: 15px;
+            padding: 16px;
+            border-radius: 6px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            font-size: 1.1rem;
+        }
+        .kategoria {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+        .niski { background: #1f3a5f; color: #58a6ff; }
+        .sredni { background: #1b4b39; color: #3fb950; }
+        .wysoki { background: #5a3818; color: #f0883e; }
+        .btn-retry {
+            margin-top: 15px;
+            background-color: #238636;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-retry:hover { background-color: #2ea043; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="top-row">
+        <h2>ZADANIE 3</h2>
+        <a href="./index.html" class="back-btn">← Zadania</a>
+    </div>
+    <p class="task-desc">Pobranie wzrostu użytkownika (w cm) i wyświetlenie odpowiedniego komunikatu: <strong>NISKI</strong>, <strong>ŚREDNI</strong>, <strong>WYSOKI</strong>.</p>
+
+    <table class="table-info">
+        <thead>
+            <tr>
+                <th>Przedział wzrostu</th>
+                <th>Kategoria</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Poniżej 170 cm</td>
+                <td><span class="kategoria niski">NISKI</span></td>
+            </tr>
+            <tr>
+                <td>Od 170 cm do 184 cm</td>
+                <td><span class="kategoria sredni">ŚREDNI</span></td>
+            </tr>
+            <tr>
+                <td>185 cm i więcej</td>
+                <td><span class="kategoria wysoki">WYSOKI</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div id="wynik"></div>
+    <button class="btn-retry" onclick="sprawdzWzrost()">Sprawdź wzrost ponownie</button>
+</div>
+
+<script type="text/javascript">
+function sprawdzWzrost() {
+    const rawInput = prompt("Podaj wzrost w cm (np. 178):");
+    const wynikEl = document.getElementById("wynik");
+
+    if (rawInput === null) {
+        wynikEl.innerHTML = "<div class='result-box'>Anulowano wprowadzanie danych.</div>";
+        return;
+    }
+
+    const trimmed = rawInput.trim();
+    const wzrost = Number(trimmed);
+
+    if (trimmed === "" || isNaN(wzrost) || wzrost <= 0 || wzrost > 300) {
+        alert("⚠️ Błąd: Wprowadzono nieprawidłową wartość wzrostu!");
+        wynikEl.innerHTML = `<div class='result-box' style='color:#f85149;'>⚠️ Wartość "${rawInput}" nie jest prawidłowym wzrostem w cm (podaj liczbę np. 175).</div>`;
+        return;
+    }
+
+    let kategoria = "";
+    let klasa = "";
+
+    if (wzrost < 170) {
+        kategoria = "NISKI";
+        klasa = "niski";
+    } else if (wzrost < 185) {
+        kategoria = "ŚREDNI";
+        klasa = "sredni";
+    } else {
+        kategoria = "WYSOKI";
+        klasa = "wysoki";
+    }
+
+    alert(`Twój wynik dla ${wzrost} cm: ${kategoria}`);
+
+    wynikEl.innerHTML = `
+        <div class="result-box">
+            Podany wzrost: <strong>${wzrost} cm</strong><br>
+            Kwalifikacja: <span class="kategoria ${klasa}">${kategoria}</span>
+        </div>
+    `;
+}
+
+sprawdzWzrost();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,741 @@
+[
+  {
+    "name": "kalkulator",
+    "type": "dir",
+    "path": "kalkulator",
+    "htmlCount": 1,
+    "mainHtml": "kalkulator/index.html",
+    "totalFiles": 4,
+    "children": [
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "kalkulator/index.html",
+        "size": 1443,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-11-25T22:19:54.239Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "kalkulator/README.md",
+        "size": 1314,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-12-06T11:31:57.067Z"
+      },
+      {
+        "name": "script.js",
+        "type": "file",
+        "path": "kalkulator/script.js",
+        "size": 7432,
+        "ext": ".js",
+        "isHtml": false,
+        "mtime": "2026-11-25T22:19:54.372Z"
+      },
+      {
+        "name": "styles.css",
+        "type": "file",
+        "path": "kalkulator/styles.css",
+        "size": 3007,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-06-29T20:32:51.265Z"
+      }
+    ]
+  },
+  {
+    "name": "proste_zadania",
+    "type": "dir",
+    "path": "proste_zadania",
+    "htmlCount": 4,
+    "mainHtml": "proste_zadania/index.html",
+    "totalFiles": 6,
+    "children": [
+      {
+        "name": "1.html",
+        "type": "file",
+        "path": "proste_zadania/1.html",
+        "size": 3545,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:23:00.891Z"
+      },
+      {
+        "name": "2.html",
+        "type": "file",
+        "path": "proste_zadania/2.html",
+        "size": 4172,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:23:06.970Z"
+      },
+      {
+        "name": "3.html",
+        "type": "file",
+        "path": "proste_zadania/3.html",
+        "size": 5070,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:23:15.811Z"
+      },
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "proste_zadania/index.html",
+        "size": 6116,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:22:52.441Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "proste_zadania/README.md",
+        "size": 736,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-12-06T11:31:57.068Z"
+      },
+      {
+        "name": "Zadania.txt",
+        "type": "file",
+        "path": "proste_zadania/Zadania.txt",
+        "size": 452,
+        "ext": ".txt",
+        "isHtml": false,
+        "mtime": "2026-01-28T14:33:49.115Z"
+      }
+    ]
+  },
+  {
+    "name": "strona_kurs",
+    "type": "dir",
+    "path": "strona_kurs",
+    "htmlCount": 12,
+    "mainHtml": "strona_kurs/index.html",
+    "totalFiles": 57,
+    "children": [
+      {
+        "name": "assets",
+        "type": "dir",
+        "path": "strona_kurs/assets",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 26,
+        "children": [
+          {
+            "name": "img",
+            "type": "dir",
+            "path": "strona_kurs/assets/img",
+            "htmlCount": 0,
+            "mainHtml": null,
+            "totalFiles": 25,
+            "children": [
+              {
+                "name": "6.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/6.jpg",
+                "size": 100046,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-16T11:13:22.000Z"
+              },
+              {
+                "name": "71.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/71.jpg",
+                "size": 68608,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-16T11:16:40.000Z"
+              },
+              {
+                "name": "a.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/a.jpg",
+                "size": 105979,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-11T15:27:58.000Z"
+              },
+              {
+                "name": "b.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/b.jpg",
+                "size": 106162,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-11T15:27:58.000Z"
+              },
+              {
+                "name": "c.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/c.jpg",
+                "size": 103150,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-11T15:30:34.000Z"
+              },
+              {
+                "name": "dub1.jpeg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/dub1.jpeg",
+                "size": 36805,
+                "ext": ".jpeg",
+                "isHtml": false,
+                "mtime": "2019-01-09T19:23:08.000Z"
+              },
+              {
+                "name": "dub2.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/dub2.jpg",
+                "size": 67697,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-16T11:39:26.000Z"
+              },
+              {
+                "name": "dub3.jpeg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/dub3.jpeg",
+                "size": 72063,
+                "ext": ".jpeg",
+                "isHtml": false,
+                "mtime": "2019-01-09T19:26:18.000Z"
+              },
+              {
+                "name": "frak1.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/frak1.png",
+                "size": 16184,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-01-29T13:06:26.000Z"
+              },
+              {
+                "name": "frak2.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/frak2.png",
+                "size": 153178,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-01-29T12:52:16.000Z"
+              },
+              {
+                "name": "frak3.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/frak3.png",
+                "size": 76585,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-01-29T15:32:22.000Z"
+              },
+              {
+                "name": "frak4.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/frak4.png",
+                "size": 187381,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-01-29T15:24:04.000Z"
+              },
+              {
+                "name": "inne.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/inne.png",
+                "size": 347819,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2018-04-18T16:44:12.000Z"
+              },
+              {
+                "name": "oo.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/oo.jpg",
+                "size": 17912,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-11T10:33:56.000Z"
+              },
+              {
+                "name": "re.ico",
+                "type": "file",
+                "path": "strona_kurs/assets/img/re.ico",
+                "size": 159362,
+                "ext": ".ico",
+                "isHtml": false,
+                "mtime": "2019-02-01T08:51:56.000Z"
+              },
+              {
+                "name": "rrrr.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/rrrr.png",
+                "size": 3504,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-24T16:53:28.000Z"
+              },
+              {
+                "name": "sam1.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/sam1.jpg",
+                "size": 35063,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-01-09T17:40:24.000Z"
+              },
+              {
+                "name": "sam2.jpg",
+                "type": "file",
+                "path": "strona_kurs/assets/img/sam2.jpg",
+                "size": 49916,
+                "ext": ".jpg",
+                "isHtml": false,
+                "mtime": "2019-02-16T11:42:08.000Z"
+              },
+              {
+                "name": "sam3.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/sam3.png",
+                "size": 643468,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-01-09T18:38:44.000Z"
+              },
+              {
+                "name": "siat1.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/siat1.png",
+                "size": 1170117,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2018-04-18T20:27:48.000Z"
+              },
+              {
+                "name": "siat2.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/siat2.png",
+                "size": 2096617,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-16T11:48:12.000Z"
+              },
+              {
+                "name": "t.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/t.png",
+                "size": 193562,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-01T08:54:26.000Z"
+              },
+              {
+                "name": "w.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/w.png",
+                "size": 176470,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-01T14:16:36.000Z"
+              },
+              {
+                "name": "wq.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/wq.png",
+                "size": 12641,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-09T12:14:54.000Z"
+              },
+              {
+                "name": "www.png",
+                "type": "file",
+                "path": "strona_kurs/assets/img/www.png",
+                "size": 156978,
+                "ext": ".png",
+                "isHtml": false,
+                "mtime": "2019-02-24T17:13:58.000Z"
+              }
+            ]
+          },
+          {
+            "name": "video",
+            "type": "dir",
+            "path": "strona_kurs/assets/video",
+            "htmlCount": 0,
+            "mainHtml": null,
+            "totalFiles": 1,
+            "children": [
+              {
+                "name": "gimp.mp4",
+                "type": "file",
+                "path": "strona_kurs/assets/video/gimp.mp4",
+                "size": 60525084,
+                "ext": ".mp4",
+                "isHtml": false,
+                "mtime": "2019-02-11T10:54:02.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "css",
+        "type": "dir",
+        "path": "strona_kurs/css",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 6,
+        "children": [
+          {
+            "name": "animation.css",
+            "type": "file",
+            "path": "strona_kurs/css/animation.css",
+            "size": 1857,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello-codes.css",
+            "type": "file",
+            "path": "strona_kurs/css/fontello-codes.css",
+            "size": 546,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello-embedded.css",
+            "type": "file",
+            "path": "strona_kurs/css/fontello-embedded.css",
+            "size": 21040,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello-ie7-codes.css",
+            "type": "file",
+            "path": "strona_kurs/css/fontello-ie7-codes.css",
+            "size": 1056,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello-ie7.css",
+            "type": "file",
+            "path": "strona_kurs/css/fontello-ie7.css",
+            "size": 1307,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello.css",
+            "type": "file",
+            "path": "strona_kurs/css/fontello.css",
+            "size": 2636,
+            "ext": ".css",
+            "isHtml": false,
+            "mtime": "2019-02-28T09:44:26.000Z"
+          }
+        ]
+      },
+      {
+        "name": "font",
+        "type": "dir",
+        "path": "strona_kurs/font",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 6,
+        "children": [
+          {
+            "name": "config.json",
+            "type": "file",
+            "path": "strona_kurs/font/config.json",
+            "size": 283,
+            "ext": ".json",
+            "isHtml": false,
+            "mtime": "2019-02-11T08:50:58.000Z"
+          },
+          {
+            "name": "fontello.eot",
+            "type": "file",
+            "path": "strona_kurs/font/fontello.eot",
+            "size": 8996,
+            "ext": ".eot",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello.svg",
+            "type": "file",
+            "path": "strona_kurs/font/fontello.svg",
+            "size": 5226,
+            "ext": ".svg",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello.ttf",
+            "type": "file",
+            "path": "strona_kurs/font/fontello.ttf",
+            "size": 8828,
+            "ext": ".ttf",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello.woff",
+            "type": "file",
+            "path": "strona_kurs/font/fontello.woff",
+            "size": 5336,
+            "ext": ".woff",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          },
+          {
+            "name": "fontello.woff2",
+            "type": "file",
+            "path": "strona_kurs/font/fontello.woff2",
+            "size": 4480,
+            "ext": ".woff2",
+            "isHtml": false,
+            "mtime": "2019-02-11T14:01:08.000Z"
+          }
+        ]
+      },
+      {
+        "name": "js",
+        "type": "dir",
+        "path": "strona_kurs/js",
+        "htmlCount": 0,
+        "mainHtml": null,
+        "totalFiles": 1,
+        "children": [
+          {
+            "name": "timer.js",
+            "type": "file",
+            "path": "strona_kurs/js/timer.js",
+            "size": 955,
+            "ext": ".js",
+            "isHtml": false,
+            "mtime": "2026-06-30T21:57:22.953Z"
+          }
+        ]
+      },
+      {
+        "name": "config.json",
+        "type": "file",
+        "path": "strona_kurs/config.json",
+        "size": 1472,
+        "ext": ".json",
+        "isHtml": false,
+        "mtime": "2019-02-11T14:01:08.000Z"
+      },
+      {
+        "name": "demo.html",
+        "type": "file",
+        "path": "strona_kurs/demo.html",
+        "size": 7466,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2019-02-04T16:12:04.000Z"
+      },
+      {
+        "name": "druga.html",
+        "type": "file",
+        "path": "strona_kurs/druga.html",
+        "size": 14803,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.217Z"
+      },
+      {
+        "name": "film.html",
+        "type": "file",
+        "path": "strona_kurs/film.html",
+        "size": 15007,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.222Z"
+      },
+      {
+        "name": "fotomontaz.html",
+        "type": "file",
+        "path": "strona_kurs/fotomontaz.html",
+        "size": 14627,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.223Z"
+      },
+      {
+        "name": "fraktale.html",
+        "type": "file",
+        "path": "strona_kurs/fraktale.html",
+        "size": 14295,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.223Z"
+      },
+      {
+        "name": "glowna.html",
+        "type": "file",
+        "path": "strona_kurs/glowna.html",
+        "size": 15898,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.224Z"
+      },
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "strona_kurs/index.html",
+        "size": 33269,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.225Z"
+      },
+      {
+        "name": "kontakt.html",
+        "type": "file",
+        "path": "strona_kurs/kontakt.html",
+        "size": 26251,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.226Z"
+      },
+      {
+        "name": "main.css",
+        "type": "file",
+        "path": "strona_kurs/main.css",
+        "size": 5235,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-06-30T21:38:53.262Z"
+      },
+      {
+        "name": "pierwsza.html",
+        "type": "file",
+        "path": "strona_kurs/pierwsza.html",
+        "size": 15717,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.227Z"
+      },
+      {
+        "name": "przygot_mapy1.pdf",
+        "type": "file",
+        "path": "strona_kurs/przygot_mapy1.pdf",
+        "size": 2089667,
+        "ext": ".pdf",
+        "isHtml": false,
+        "mtime": "2019-01-30T07:26:06.000Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "strona_kurs/README.md",
+        "size": 870,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-12-06T11:31:57.069Z"
+      },
+      {
+        "name": "s.css",
+        "type": "file",
+        "path": "strona_kurs/s.css",
+        "size": 11674,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-06-30T21:39:07.351Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "strona_kurs/style.css",
+        "size": 22903,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-06-30T21:58:03.091Z"
+      },
+      {
+        "name": "tabela.html",
+        "type": "file",
+        "path": "strona_kurs/tabela.html",
+        "size": 13951,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.227Z"
+      },
+      {
+        "name": "trzecia.html",
+        "type": "file",
+        "path": "strona_kurs/trzecia.html",
+        "size": 15062,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.228Z"
+      },
+      {
+        "name": "zdjecia.html",
+        "type": "file",
+        "path": "strona_kurs/zdjecia.html",
+        "size": 10875,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:17.228Z"
+      }
+    ]
+  },
+  {
+    "name": "strona_test",
+    "type": "dir",
+    "path": "strona_test",
+    "htmlCount": 1,
+    "mainHtml": "strona_test/index.html",
+    "totalFiles": 4,
+    "children": [
+      {
+        "name": "index.html",
+        "type": "file",
+        "path": "strona_test/index.html",
+        "size": 23358,
+        "ext": ".html",
+        "isHtml": true,
+        "mtime": "2026-08-22T11:25:48.387Z"
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "path": "strona_test/README.md",
+        "size": 433,
+        "ext": ".md",
+        "isHtml": false,
+        "mtime": "2026-12-06T11:31:57.069Z"
+      },
+      {
+        "name": "script.js",
+        "type": "file",
+        "path": "strona_test/script.js",
+        "size": 1182,
+        "ext": ".js",
+        "isHtml": false,
+        "mtime": "2026-01-29T21:01:58.639Z"
+      },
+      {
+        "name": "style.css",
+        "type": "file",
+        "path": "strona_test/style.css",
+        "size": 3882,
+        "ext": ".css",
+        "isHtml": false,
+        "mtime": "2026-08-22T11:25:54.852Z"
+      }
+    ]
+  }
+]
