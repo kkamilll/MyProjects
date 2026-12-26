@@ -4,6 +4,8 @@
 
 Zbiór projektów w HTML, CSS, JavaScript i PHP. Wspólny panel startowy prowadzi do trzech działów, a każdy z nich ma własny eksplorator plików.
 
+**[Demo](https://kkamilll.github.io/MyProjects/)** (projekty PHP działają tylko lokalnie)
+
 ![Panel startowy](docs/screenshot.png)
 
 ## Projekty
