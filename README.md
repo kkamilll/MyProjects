@@ -54,4 +54,4 @@ scripts/        testy
 
 ## Licencja
 
-[MIT](LICENSE)
+Kod jest dostępny na licencji [MIT](LICENSE). Licencja nie obejmuje zdjęć, logotypów i znaków towarowych (m.in. klubu Skra Bełchatów), które należą do ich właścicieli.
