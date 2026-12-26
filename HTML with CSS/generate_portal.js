@@ -99,8 +99,7 @@ function scanDirectory(dirPath, relativePath = '') {
         path: relPath,
         size: stat.size,
         ext: ext,
-        isHtml: fileIsHtml,
-        mtime: stat.mtime.toISOString()
+        isHtml: fileIsHtml
       });
     }
   }
@@ -135,6 +134,11 @@ const treeData = scannedTree.children;
 
 fs.writeFileSync(path.join(root, 'tree_data.json'), JSON.stringify(treeData, null, 2), 'utf-8');
 
+// Znak "<" jest kodowany, aby treść plików nie mogła zamknąć znacznika <script>
+function toInlineJson(data) {
+  return JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+}
+
 const htmlContent = `<!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -144,8 +148,8 @@ const htmlContent = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js" integrity="sha512-pSeTnZAQF/RHxb0ysMoYQI/BRZsa5XuklcrgFfU3YZIdnD3LvkkqzrIeHxzFi6gKtI8Cpq2DEWdZjMTcNVhUYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     :root {
       --bg-base: #06090f;
@@ -895,8 +899,8 @@ const htmlContent = `<!DOCTYPE html>
   </div>
 
   <script>
-    const TREE_DATA = ${JSON.stringify(treeData, null, 2)};
-    const README_DATA = ${JSON.stringify(README_DATA, null, 2)};
+    const TREE_DATA = ${toInlineJson(treeData)};
+    const README_DATA = ${toInlineJson(README_DATA)};
     const expandedFolders = new Set();
     let currentFilter = '';
     let currentPreviewRawText = '';

@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Formularz Rejestracji</title>
@@ -16,7 +18,7 @@
 
 <div class="info-box">
     <h3>Złożony formularz HTML</h3>
-    <p>Ten plik to zintegrowany <code>rejestracja.html</code>. Skonwertowałem Twoje tabelki na czysty layout HTML/PHP. Poniżej możesz przetestować, jak serwer PHP odbiera i układa takie duże zbiory danych z pól tekstowych, liczbowych i dat!</p>
+    <p>Przykład pokazuje, jak serwer PHP odbiera i wypisuje większy zestaw danych z pól tekstowych, liczbowych i dat. Dane nie są nigdzie zapisywane.</p>
 </div>
 
 <?php
@@ -24,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     echo "<div class='result-box' style='display:block; background-color:#e8f4f8; border-color:#3498db;'>";
     echo "<h3>Odebrane dane:</h3><ul>";
     foreach($_POST as $key => $value) {
-        if(!empty($value)) {
+        if(is_string($value) && $value !== '') {
             echo "<li><b>" . htmlspecialchars(ucfirst($key)) . ":</b> " . htmlspecialchars($value) . "</li>";
         }
     }

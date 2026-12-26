@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <style>
@@ -58,7 +60,7 @@ porownanie($_POST['a'], $_POST['b']); // Wywołanie
 </form>
 
 <?php
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['a'], $_POST['b'], $_POST['c'])) {
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['a'], $_POST['b'], $_POST['c']) && is_string($_POST['c'])) {
     $a = (float)$_POST['a'];
     $b = (float)$_POST['b'];
     $c = htmlspecialchars($_POST['c']);

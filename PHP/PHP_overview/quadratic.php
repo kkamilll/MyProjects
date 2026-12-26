@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Równanie Kwadratowe</title>
@@ -12,8 +14,8 @@
 <div id="tyt">Kalkulator Równania Kwadratowego</div>
 
 <div class="info-box">
-    <h3>Obliczanie pierwiastków (Zad. 6)</h3>
-    <p>Zintegrowałem Twoje pliki <code>cx.php</code> (oraz funkcję z <code>szesc.php</code>) wraz z formularzem <code>sds.html</code> w jedną kompletną aplikację. Wylicza ona deltę oraz pierwiastki równania typu: <b>ax<sup>2</sup> + bx + c = 0</b>.</p>
+    <h3>Obliczanie pierwiastków</h3>
+    <p>Aplikacja wylicza deltę oraz pierwiastki równania typu: <b>ax<sup>2</sup> + bx + c = 0</b>.</p>
 </div>
 
 <h3>Podaj współczynniki równania:</h3>

@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <style>
@@ -21,6 +23,7 @@
         color: #000066;
     }
 </style>
+<title>Wynik przetwarzania formularza</title>
 </head>
 <body>
 <div id="main">
@@ -39,26 +42,26 @@
 <div class="code-block">
 $a = (float)$_POST['a'];
 $b = (float)$_POST['b'];
-$c = htmlspecialchars($_POST['c']);
+$c = $_POST['c'];
 
 echo "Dodawanie (\$a + \$b): " . ($a + $b);
-echo "Długość ciągu: " . strlen($c);
-echo "Wielkie litery: " . strtoupper($c);
+echo "Długość ciągu: " . mb_strlen($c);
+echo "Wielkie litery: " . htmlspecialchars(mb_strtoupper($c));
 </div>
 
 <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Pobranie danych z formularza zabezpieczone przed HTML injection
+    // Tekst jest zabezpieczany przez htmlspecialchars() dopiero przy wyświetlaniu
     $a = isset($_POST['a']) ? (float)$_POST['a'] : 0;
     $b = isset($_POST['b']) ? (float)$_POST['b'] : 0;
-    $c = isset($_POST['c']) ? htmlspecialchars($_POST['c']) : '';
+    $c = is_string($_POST['c'] ?? null) ? $_POST['c'] : '';
 
     echo "<div class='result-box'>";
     echo "<h3>Odebrane dane surowe:</h3>";
     echo "<ul>";
     echo "<li>Zmienna <b>\$a</b> (typ: liczba) = $a</li>";
     echo "<li>Zmienna <b>\$b</b> (typ: liczba) = $b</li>";
-    echo "<li>Zmienna <b>\$c</b> (typ: tekst) = '$c'</li>";
+    echo "<li>Zmienna <b>\$c</b> (typ: tekst) = '" . htmlspecialchars($c) . "'</li>";
     echo "</ul>";
     
     echo "<h3>Co potrafi PHP z tymi liczbami? (Operacje matematyczne):</h3>";
@@ -75,8 +78,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     echo "<h3>Co potrafi PHP z tym tekstem? (Operacje na ciągach znaków):</h3>";
     echo "<ul>";
-    echo "<li>Liczenie długości (funkcja <code>strlen()</code>): Twój wpis ma <b>" . strlen($c) . "</b> znaków.</li>";
-    echo "<li>Zmiana na wielkie litery (funkcja <code>strtoupper()</code>): <b>" . strtoupper($c) . "</b></li>";
+    echo "<li>Liczenie długości (funkcja <code>mb_strlen()</code>): Twój wpis ma <b>" . mb_strlen($c) . "</b> znaków.</li>";
+    echo "<li>Zmiana na wielkie litery (funkcja <code>mb_strtoupper()</code>): <b>" . htmlspecialchars(mb_strtoupper($c)) . "</b></li>";
     echo "</ul>";
     
     echo "</div>";

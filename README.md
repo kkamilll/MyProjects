@@ -1,54 +1,55 @@
 # MyProjects
 
-Zbiór projektów webowych w **HTML5**, **CSS3**, **JavaScript (ES6+)** oraz **PHP i MySQL**, uporządkowanych w jednej przestrzeni roboczej z interaktywnym podglądem na żywo.
+[![CI](https://github.com/kkamilll/MyProjects/actions/workflows/ci.yml/badge.svg)](https://github.com/kkamilll/MyProjects/actions/workflows/ci.yml)
 
-Wszystkie moduły są dostępne ze wspólnego panelu startowego (`index.html`), a każdy z nich posiada własny eksplorator plików oraz dokumentację.
+Zbiór projektów w HTML, CSS, JavaScript i PHP. Wspólny panel startowy prowadzi do trzech działów, a każdy z nich ma własny eksplorator plików.
 
-## Moduły
+![Panel startowy](docs/screenshot.png)
 
-| Moduł | Ścieżka | Zakres |
-|---|---|---|
-| **HTML & CSS** | `HTML with CSS/` | Semantyczny HTML5, formularze, tabele, Flexbox, CSS Grid, układy wielostronicowe |
-| **JavaScript** | `JAVASCRIPT/` | Kalkulator obiektowy (ES6), manipulacja DOM, algorytmy, quiz, portal multimedialny |
-| **PHP & MySQL** | `PHP/` | 30+ skryptów edukacyjnych (`PHP_overview`), licznik IP i rejestracja (`licznik_stron`), system logowania z bcrypt i sesjami (`logowanie`), aplikacja CRUD notatek (`notes_app`) |
+## Projekty
 
-## Jak uruchomić
+| Dział | Zawartość |
+| --- | --- |
+| [HTML i CSS](HTML%20with%20CSS/) | formularze, tabele, układy Flexbox i Grid, strony wielostronicowe |
+| [JavaScript](JAVASCRIPT/) | kalkulator, quiz, proste algorytmy, portal kursowy |
+| [PHP i MySQL](PHP/) | skrypty edukacyjne, licznik odwiedzin, system logowania, aplikacja notatek |
 
-### 1. Pobranie projektu
+## Uruchomienie
+
+Wymaga [Node.js](https://nodejs.org) 22 lub nowszego.
 
 ```bash
 git clone https://github.com/kkamilll/MyProjects.git
 cd MyProjects
-```
-
-### 2. HTML, CSS i JavaScript
-
-Wystarczy otworzyć `index.html` w przeglądarce lub uruchomić lokalny serwer statyczny (wymaga Node.js):
-
-```bash
 npm run dev
 ```
 
-### 3. Projekty PHP i MySQL
+Panel otworzy się pod adresem `http://localhost:3000`.
 
-Do uruchomienia aplikacji PHP potrzebny jest pakiet **XAMPP** (Apache + PHP + MySQL) lub lokalny serwer PHP CLI:
+Projekty PHP wymagają PHP 8.1 lub nowszego, a trzy z nich także MySQL (np. z pakietu XAMPP). W Windows wystarczy dwuklik na `run.bat` w folderze projektu. Szczegóły: [PHP/README.md](PHP/README.md).
 
-1. **Bez bazy danych (`PHP/PHP_overview`):** uruchom plik `run.bat` w folderze projektu albo wykonaj `php -S localhost:8000` i otwórz `http://localhost:8000`.
-2. **Z bazą MySQL (`licznik_stron`, `logowanie`, `notes_app`):**
-   - Uruchom **MySQL** (i opcjonalnie **Apache**) w panelu **XAMPP**.
-   - Zaimportuj plik `.sql` z danego projektu w **phpMyAdmin** (`http://localhost/phpmyadmin`):
-     - `PHP/licznik_stron/bazy_danych/init-db.sql`
-     - `PHP/notes_app/init.sql` (do bazy `notes_db`)
-     - `PHP/logowanie/pracownicy.sql` *(tworzy się również automatycznie przy pierwszym uruchomieniu)*
-   - Uruchom `run.bat` w folderze wybranej aplikacji lub skopiuj folder do `C:\xampp\htdocs\`.
+## Bezpieczeństwo
 
-Szczegółowe instrukcje (w tym dane logowania kont testowych) znajdują się w plikach `README.md` wewnątrz każdego projektu.
+Aplikacje PHP używają zapytań parametryzowanych, haszowania haseł i tokenów CSRF. To projekty edukacyjne do pracy lokalnej: mają konta testowe i nie ograniczają liczby prób logowania.
 
-## Skrypty NPM
+## Rozwój
 
-- `npm run dev` / `npm start` — uruchamia lokalny serwer statyczny
-- `npm run scan` — skanuje katalogi i aktualizuje wszystkie trzy portale oraz pliki `tree_data.json`
+```bash
+npm test        # składnia JS i lokalne odnośniki
+npm run scan    # odświeża eksploratory po zmianie plików
+```
+
+```
+HTML with CSS/  strony i układy
+JAVASCRIPT/     projekty w JavaScript
+PHP/            skrypty i aplikacje PHP
+scripts/        testy
+```
+
+## Autor
+
+[kkamilll](https://github.com/kkamilll)
 
 ## Licencja
 
-Projekt udostępniany na licencji [MIT](LICENSE). Autor: [Kamil](https://github.com/kkamilll).
+[MIT](LICENSE)

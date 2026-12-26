@@ -3,6 +3,8 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3000;
+const HOST = '127.0.0.1';
+const ROOT = __dirname;
 
 const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
@@ -17,12 +19,26 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-    // Odkodowanie URL w celu obsługi spacji i polskich znaków w nazwach plików
-    let filePath = path.join(__dirname, decodeURIComponent(req.url));
-    
-    // Domyślny plik dla głównej ścieżki
-    if (req.url === '/' || req.url === '') {
-        filePath = path.join(__dirname, 'index.html');
+    // Odkodowanie URL (bez parametrów) w celu obsługi spacji i polskich znaków
+    let urlPath;
+    try {
+        urlPath = decodeURIComponent(req.url.split('?')[0]);
+    } catch {
+        urlPath = null;
+    }
+    if (urlPath === null || urlPath.includes('\0')) {
+        res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('400 - Nieprawidłowy adres');
+        return;
+    }
+
+    const filePath = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
+
+    // Blokada wyjścia poza katalog strony (np. /../../plik)
+    if (!filePath.startsWith(ROOT + path.sep)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('403 - Brak dostępu');
+        return;
     }
 
     // Sprawdzenie czy plik istnieje
@@ -50,7 +66,7 @@ const server = http.createServer((req, res) => {
     });
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, HOST, () => {
     console.log(`\n==================================================`);
     console.log(` Serwer KPS Skra Bełchatów uruchomiony pomyślnie!`);
     console.log(` Otwórz w przeglądarce: http://localhost:${PORT}`);

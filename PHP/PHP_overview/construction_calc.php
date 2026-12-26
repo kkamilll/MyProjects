@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Kalkulator Remontowy</title>
@@ -21,8 +23,8 @@
 </div>
 
 <div class="info-box">
-    <h3>Walidacja i Poprawa Logiki</h3>
-    <p>Połączyłem Twoje pliki <code>sdddd.html</code> oraz <code>a.php</code>. Znalazłem i naprawiłem w nich <b>ogromny błąd logiczny</b> – Twój kod PHP próbował mnożyć wszystkie koszty przez zmienną <code>$a</code>, która w ogóle nie istniała w formularzu HTML! Przez to rachunek zawsze wynosił 0. Teraz skrypt poprawnie liczy pola powierzchni tynkowania i malowania i mnoży je przez podane stawki za m<sup>2</sup>.</p>
+    <h3>Kosztorys na podstawie wymiarów</h3>
+    <p>Skrypt liczy pola powierzchni tynkowania i malowania na podstawie podanych wymiarów, a następnie mnoży je przez stawki za m<sup>2</sup>.</p>
 </div>
 
 <form action="construction_calc.php" method="post">
@@ -107,7 +109,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class="info-box" style="margin-top: 30px;">
     <h3>Jak to działa pod spodem? (Kluczowy kod PHP)</h3>
-    <p>Zamiast starego kodu, który próbował mnożyć wszystkie wartości przez pustą zmienną, obecny skrypt najpierw poprawie wyciąga wymiary (Szerokość i Długość) dla każdego zadania, oblicza całkowite pole (w metrach kwadratowych), a na koniec mnoży je przez odpowiednią stawkę z formularza.</p>
+    <p>Skrypt najpierw pobiera wymiary (szerokość i długość) dla każdego zadania, oblicza pole w metrach kwadratowych, a na koniec mnoży je przez odpowiednią stawkę z formularza.</p>
     <div class="code-block">
 // Pobieranie wymiarów
 $tyn1 = (float)$_POST['tyn1'];

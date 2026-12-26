@@ -1,0 +1,4 @@
+# Pliki pomocnicze nie powinny być dostępne z przeglądarki
+<FilesMatch "\.(sql|md|bat)$">
+    Require all denied
+</FilesMatch>

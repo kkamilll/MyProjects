@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Tablice w PHP</title>
@@ -13,7 +15,7 @@
 
 <div class="info-box">
     <h3>Praca z Tablicami (Arrays)</h3>
-    <p>Ten plik edukacyjny powstał na bazie Twojego skryptu <code>array.php</code>. Zawarłem tu kompendium wiedzy o tablicach i funkcjach takich jak: <code>is_array</code>, <code>list</code>, <code>explode</code>, <code>join</code>, <code>count</code>, <code>in_array</code>, <code>array_fill</code> czy <code>array_merge</code>. Każda z nich jest pięknie sformatowana z pokazanym działaniem!</p>
+    <p>Kompendium wiedzy o tablicach i funkcjach takich jak: <code>is_array</code>, <code>list</code>, <code>explode</code>, <code>join</code>, <code>count</code>, <code>in_array</code>, <code>array_fill</code> czy <code>array_merge</code>. Każdy przykład pokazuje kod i jego wynik.</p>
 </div>
 
 <div class="code-block" style="margin-bottom:15px;">

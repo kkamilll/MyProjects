@@ -1,5 +1,12 @@
 <?php
-session_start();
+require_once 'config/db_connection.php';
+
+// Wylogowanie tylko metodą POST z tokenem CSRF
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !verify_csrf_token($_POST['csrf_token'] ?? null)) {
+    header("Location: index.php");
+    exit();
+}
+
 $_SESSION = [];
 if (ini_get("session.use_cookies")) {
     $params = session_get_cookie_params();

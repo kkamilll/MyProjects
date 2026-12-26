@@ -9,12 +9,12 @@ if (isset($_GET['registered'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $login = trim($_POST['login'] ?? '');
-    $haslo = trim($_POST['haslo'] ?? '');
+    $login = trim(post_string('login'));
+    $haslo = post_string('haslo');
 
     if (!verify_csrf_token($_POST['csrf_token'] ?? null)) {
         $error = 'Nieprawidłowy token bezpieczeństwa. Odśwież stronę i spróbuj ponownie.';
-    } elseif (empty($login) || empty($haslo)) {
+    } elseif ($login === '' || $haslo === '') {
         $error = 'Wypełnij wszystkie pola formularza.';
     } else {
         $stmt = $conn->prepare("SELECT id, login, haslo, imie, nazwisko, email, rola, stanowisko FROM `uzytkownicy` WHERE login = ? OR email = ?");
@@ -22,25 +22,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute();
         $result = $stmt->get_result();
 
-        if ($user = $result->fetch_assoc()) {
-            // Bezpieczna weryfikacja hasła bcrypt
-            if (password_verify($haslo, $user['haslo'])) {
-                session_regenerate_id(true);
-                $_SESSION['user_id'] = $user['id'];
-                $_SESSION['login'] = $user['login'];
-                $_SESSION['imie'] = $user['imie'];
-                $_SESSION['nazwisko'] = $user['nazwisko'];
-                $_SESSION['email'] = $user['email'];
-                $_SESSION['rola'] = $user['rola'];
-                $_SESSION['stanowisko'] = $user['stanowisko'];
+        $user = $result->fetch_assoc();
 
-                header("Location: dashboard.php");
-                exit();
-            } else {
-                $error = 'Nieprawidłowe hasło.';
-            }
+        // Hash zastępczy wyrównuje czas odpowiedzi, gdy konto nie istnieje
+        $hash = $user['haslo'] ?? '$2y$10$lnpo8Gwd17apfroxA3AHM.WfEfwOD4yYtWTa91PG/xTT490QWeYqS';
+
+        if (password_verify($haslo, $hash) && $user) {
+            session_regenerate_id(true);
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['login'] = $user['login'];
+            $_SESSION['imie'] = $user['imie'];
+            $_SESSION['nazwisko'] = $user['nazwisko'];
+            $_SESSION['email'] = $user['email'];
+            $_SESSION['rola'] = $user['rola'];
+            $_SESSION['stanowisko'] = $user['stanowisko'];
+
+            header("Location: dashboard.php");
+            exit();
         } else {
-            $error = 'Użytkownik o podanym loginie lub adresie e-mail nie istnieje.';
+            $error = 'Nieprawidłowy login lub hasło.';
         }
         $stmt->close();
     }
@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
         <div class="form-group">
           <label for="login">Login lub Adres E-mail</label>
-          <input type="text" id="login" name="login" required placeholder="np. admin lub jan.kowalski" value="<?php echo htmlspecialchars($_POST['login'] ?? ''); ?>">
+          <input type="text" id="login" name="login" required placeholder="np. admin lub jan.kowalski" value="<?php echo htmlspecialchars(post_string('login')); ?>">
         </div>
 
         <div class="form-group">

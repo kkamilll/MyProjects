@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <style>
@@ -59,7 +61,8 @@ for ($i = 1; $i &lt;= $w; $i++) {
 
 <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['w'])) {
-    $w = (int)$_POST['w'];
+    // Limit z formularza trzeba powtórzyć po stronie serwera
+    $w = min(50, max(1, (int)$_POST['w']));
     
     echo "<div class='result-box'>";
     

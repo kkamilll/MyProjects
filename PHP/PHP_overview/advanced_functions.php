@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Zaawansowane Funkcje</title>
@@ -16,7 +18,7 @@
 
 <div class="info-box">
     <h3>Wykorzystanie własnych funkcji do rozwiązywania problemów</h3>
-    <p>Ten plik łączy w sobie serię zadań (zdefiniowanych pierwotnie w plikach <code>jeden.php</code>, <code>dwa.php</code>, <code>trzy.php</code>, <code>piec.php</code> oraz instrukcji <code>www.txt</code>). Poniżej widzisz definicje tych funkcji oraz ich wyniki na żywo.</p>
+    <p>Zestaw zadań z funkcji: przekazywanie przez referencję, zwracanie wartości i praca z tekstem. Poniżej znajdują się opisy funkcji oraz ich wyniki na żywo.</p>
 </div>
 
 <?php

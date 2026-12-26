@@ -5,25 +5,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_token($_POST['csrf_token'] ?? null)) {
         $error_message = "Nieprawidłowy token bezpieczeństwa. Odśwież stronę i spróbuj ponownie.";
     } else {
-        $username = trim($_POST['username'] ?? '');
-        $password = $_POST['password'] ?? '';
+        $username = trim(post_string('username'));
+        $password = post_string('password');
 
-        $stmt = $conn->prepare("SELECT id, password FROM users WHERE username=?");
+        $stmt = $conn->prepare("SELECT id, username, password FROM users WHERE username=?");
         $stmt->bind_param("s", $username);
         $stmt->execute();
         $result = $stmt->get_result();
 
-        if ($result->num_rows > 0) {
-            $row = $result->fetch_assoc();
-            if (password_verify($password, $row['password'])) {
-                session_regenerate_id(true);
-                $_SESSION['username'] = $username;
-                $_SESSION['user_id'] = $row['id'];
-                header("Location: home.php");
-                exit();
-            } else {
-                $error_message = "Nieprawidłowa nazwa użytkownika lub hasło.";
-            }
+        $row = $result->fetch_assoc();
+
+        // Hash zastępczy wyrównuje czas odpowiedzi, gdy konto nie istnieje
+        $hash = $row['password'] ?? '$2y$10$lnpo8Gwd17apfroxA3AHM.WfEfwOD4yYtWTa91PG/xTT490QWeYqS';
+
+        if (password_verify($password, $hash) && $row) {
+            session_regenerate_id(true);
+            $_SESSION['username'] = $row['username'];
+            $_SESSION['user_id'] = $row['id'];
+            header("Location: home.php");
+            exit();
         } else {
             $error_message = "Nieprawidłowa nazwa użytkownika lub hasło.";
         }

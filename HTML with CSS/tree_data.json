@@ -21,8 +21,7 @@
             "path": "3_proste_zadania/Formularz z danymi/1.jpg",
             "size": 255234,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-04T19:18:54.000Z"
+            "isHtml": false
           },
           {
             "name": "2.jpg",
@@ -30,8 +29,7 @@
             "path": "3_proste_zadania/Formularz z danymi/2.jpg",
             "size": 253932,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-04T19:18:52.000Z"
+            "isHtml": false
           },
           {
             "name": "3.jpg",
@@ -39,8 +37,7 @@
             "path": "3_proste_zadania/Formularz z danymi/3.jpg",
             "size": 89826,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-04T19:19:00.000Z"
+            "isHtml": false
           },
           {
             "name": "README.md",
@@ -48,8 +45,7 @@
             "path": "3_proste_zadania/Formularz z danymi/README.md",
             "size": 238,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.056Z"
+            "isHtml": false
           },
           {
             "name": "zad1.html",
@@ -57,8 +53,7 @@
             "path": "3_proste_zadania/Formularz z danymi/zad1.html",
             "size": 2686,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-05-10T15:51:11.684Z"
+            "isHtml": true
           }
         ]
       },
@@ -76,8 +71,7 @@
             "path": "3_proste_zadania/Niebieskie/README.md",
             "size": 255,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.056Z"
+            "isHtml": false
           },
           {
             "name": "zad2.html",
@@ -85,8 +79,7 @@
             "path": "3_proste_zadania/Niebieskie/zad2.html",
             "size": 1066,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-05-10T15:51:16.636Z"
+            "isHtml": true
           },
           {
             "name": "zad2.jpg",
@@ -94,8 +87,7 @@
             "path": "3_proste_zadania/Niebieskie/zad2.jpg",
             "size": 157430,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-04T19:18:40.000Z"
+            "isHtml": false
           }
         ]
       },
@@ -113,8 +105,7 @@
             "path": "3_proste_zadania/Zielone/README.md",
             "size": 261,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.057Z"
+            "isHtml": false
           },
           {
             "name": "zad3.html",
@@ -122,8 +113,7 @@
             "path": "3_proste_zadania/Zielone/zad3.html",
             "size": 1014,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-05-10T15:51:22.774Z"
+            "isHtml": true
           },
           {
             "name": "zad3.jpg",
@@ -131,8 +121,7 @@
             "path": "3_proste_zadania/Zielone/zad3.jpg",
             "size": 252088,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-04T19:18:48.000Z"
+            "isHtml": false
           }
         ]
       },
@@ -142,8 +131,7 @@
         "path": "3_proste_zadania/README.md",
         "size": 549,
         "ext": ".md",
-        "isHtml": false,
-        "mtime": "2026-12-06T11:31:57.057Z"
+        "isHtml": false
       }
     ]
   },
@@ -161,8 +149,7 @@
         "path": "formularze/index.html",
         "size": 5924,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-04-29T18:49:25.407Z"
+        "isHtml": true
       },
       {
         "name": "README.md",
@@ -170,8 +157,7 @@
         "path": "formularze/README.md",
         "size": 236,
         "ext": ".md",
-        "isHtml": false,
-        "mtime": "2026-12-06T11:31:57.058Z"
+        "isHtml": false
       }
     ]
   },
@@ -197,8 +183,7 @@
             "path": "plany_lekcji/plan1/index.html",
             "size": 5184,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2025-12-13T19:12:14.535Z"
+            "isHtml": true
           },
           {
             "name": "README.md",
@@ -206,8 +191,7 @@
             "path": "plany_lekcji/plan1/README.md",
             "size": 198,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.058Z"
+            "isHtml": false
           }
         ]
       },
@@ -225,8 +209,7 @@
             "path": "plany_lekcji/plan2/index.html",
             "size": 9260,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-01-30T11:18:01.418Z"
+            "isHtml": true
           },
           {
             "name": "README.md",
@@ -234,8 +217,7 @@
             "path": "plany_lekcji/plan2/README.md",
             "size": 213,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.059Z"
+            "isHtml": false
           }
         ]
       },
@@ -245,8 +227,7 @@
         "path": "plany_lekcji/README.md",
         "size": 404,
         "ext": ".md",
-        "isHtml": false,
-        "mtime": "2026-12-06T11:31:57.059Z"
+        "isHtml": false
       }
     ]
   },
@@ -272,8 +253,7 @@
             "path": "strona_samouczek/img/audio-demo.jpg",
             "size": 11671,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-12-04T16:41:54.000Z"
+            "isHtml": false
           },
           {
             "name": "email-tutorial.jpg",
@@ -281,8 +261,7 @@
             "path": "strona_samouczek/img/email-tutorial.jpg",
             "size": 12878,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-12-03T16:22:42.000Z"
+            "isHtml": false
           },
           {
             "name": "favicon-maker.jpg",
@@ -290,8 +269,7 @@
             "path": "strona_samouczek/img/favicon-maker.jpg",
             "size": 14225,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-12-03T15:19:56.000Z"
+            "isHtml": false
           },
           {
             "name": "favicon-preview.jpg",
@@ -299,8 +277,7 @@
             "path": "strona_samouczek/img/favicon-preview.jpg",
             "size": 20158,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-12-03T15:24:26.000Z"
+            "isHtml": false
           },
           {
             "name": "favicon-small.png",
@@ -308,8 +285,7 @@
             "path": "strona_samouczek/img/favicon-small.png",
             "size": 3207,
             "ext": ".png",
-            "isHtml": false,
-            "mtime": "2018-12-15T18:25:38.000Z"
+            "isHtml": false
           },
           {
             "name": "intro-html.png",
@@ -317,8 +293,7 @@
             "path": "strona_samouczek/img/intro-html.png",
             "size": 44079,
             "ext": ".png",
-            "isHtml": false,
-            "mtime": "2018-12-15T18:33:34.000Z"
+            "isHtml": false
           },
           {
             "name": "link-demo.jpg",
@@ -326,8 +301,7 @@
             "path": "strona_samouczek/img/link-demo.jpg",
             "size": 11182,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-12-03T16:50:18.000Z"
+            "isHtml": false
           },
           {
             "name": "link-states.jpg",
@@ -335,8 +309,7 @@
             "path": "strona_samouczek/img/link-states.jpg",
             "size": 12733,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-12-03T16:40:16.000Z"
+            "isHtml": false
           },
           {
             "name": "quote-demo.png",
@@ -344,8 +317,7 @@
             "path": "strona_samouczek/img/quote-demo.png",
             "size": 14100,
             "ext": ".png",
-            "isHtml": false,
-            "mtime": "2018-12-15T18:17:00.000Z"
+            "isHtml": false
           },
           {
             "name": "sample-audio.mp3",
@@ -353,8 +325,7 @@
             "path": "strona_samouczek/img/sample-audio.mp3",
             "size": 130112,
             "ext": ".mp3",
-            "isHtml": false,
-            "mtime": "2018-12-04T16:42:06.000Z"
+            "isHtml": false
           },
           {
             "name": "video-demo.jpg",
@@ -362,8 +333,7 @@
             "path": "strona_samouczek/img/video-demo.jpg",
             "size": 22136,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-12-04T16:44:04.000Z"
+            "isHtml": false
           }
         ]
       },
@@ -373,8 +343,7 @@
         "path": "strona_samouczek/alt_i_start.html",
         "size": 1875,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-12-06T11:29:03.102Z"
+        "isHtml": true
       },
       {
         "name": "cytaty.html",
@@ -382,17 +351,15 @@
         "path": "strona_samouczek/cytaty.html",
         "size": 2554,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-12-06T11:29:03.103Z"
+        "isHtml": true
       },
       {
         "name": "hiperlacza.html",
         "type": "file",
         "path": "strona_samouczek/hiperlacza.html",
-        "size": 1936,
+        "size": 1860,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-12-06T11:29:03.103Z"
+        "isHtml": true
       },
       {
         "name": "ikona.html",
@@ -400,8 +367,7 @@
         "path": "strona_samouczek/ikona.html",
         "size": 2333,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-12-06T11:29:03.104Z"
+        "isHtml": true
       },
       {
         "name": "index.html",
@@ -409,8 +375,7 @@
         "path": "strona_samouczek/index.html",
         "size": 1823,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-12-06T11:29:03.105Z"
+        "isHtml": true
       },
       {
         "name": "linie_hr.html",
@@ -418,8 +383,7 @@
         "path": "strona_samouczek/linie_hr.html",
         "size": 2129,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-12-06T11:29:03.105Z"
+        "isHtml": true
       },
       {
         "name": "multimedia.html",
@@ -427,17 +391,15 @@
         "path": "strona_samouczek/multimedia.html",
         "size": 1982,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-12-06T11:29:03.106Z"
+        "isHtml": true
       },
       {
         "name": "odsylacze.html",
         "type": "file",
         "path": "strona_samouczek/odsylacze.html",
-        "size": 1930,
+        "size": 1957,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-12-06T11:29:03.107Z"
+        "isHtml": true
       },
       {
         "name": "poczta.html",
@@ -445,8 +407,7 @@
         "path": "strona_samouczek/poczta.html",
         "size": 2101,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-12-06T11:29:03.107Z"
+        "isHtml": true
       },
       {
         "name": "README.md",
@@ -454,8 +415,7 @@
         "path": "strona_samouczek/README.md",
         "size": 280,
         "ext": ".md",
-        "isHtml": false,
-        "mtime": "2026-12-06T11:31:57.060Z"
+        "isHtml": false
       },
       {
         "name": "style.css",
@@ -463,8 +423,7 @@
         "path": "strona_samouczek/style.css",
         "size": 1690,
         "ext": ".css",
-        "isHtml": false,
-        "mtime": "2018-12-15T18:14:30.000Z"
+        "isHtml": false
       }
     ]
   },
@@ -490,8 +449,7 @@
             "path": "strona_skra/strona_skra/1.JPG",
             "size": 19026,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:41:38.000Z"
+            "isHtml": false
           },
           {
             "name": "2.JPG",
@@ -499,8 +457,7 @@
             "path": "strona_skra/strona_skra/2.JPG",
             "size": 15692,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:44:44.000Z"
+            "isHtml": false
           },
           {
             "name": "3.JPG",
@@ -508,8 +465,7 @@
             "path": "strona_skra/strona_skra/3.JPG",
             "size": 18629,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:43:42.000Z"
+            "isHtml": false
           },
           {
             "name": "4.JPG",
@@ -517,8 +473,7 @@
             "path": "strona_skra/strona_skra/4.JPG",
             "size": 18843,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:43:54.000Z"
+            "isHtml": false
           },
           {
             "name": "5.JPG",
@@ -526,8 +481,7 @@
             "path": "strona_skra/strona_skra/5.JPG",
             "size": 18172,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:44:08.000Z"
+            "isHtml": false
           },
           {
             "name": "6.JPG",
@@ -535,8 +489,7 @@
             "path": "strona_skra/strona_skra/6.JPG",
             "size": 17957,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:45:32.000Z"
+            "isHtml": false
           },
           {
             "name": "7.JPG",
@@ -544,8 +497,7 @@
             "path": "strona_skra/strona_skra/7.JPG",
             "size": 17370,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:46:46.000Z"
+            "isHtml": false
           },
           {
             "name": "8.JPG",
@@ -553,8 +505,7 @@
             "path": "strona_skra/strona_skra/8.JPG",
             "size": 18778,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:45:58.000Z"
+            "isHtml": false
           },
           {
             "name": "9.JPG",
@@ -562,8 +513,7 @@
             "path": "strona_skra/strona_skra/9.JPG",
             "size": 18768,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:46:16.000Z"
+            "isHtml": false
           },
           {
             "name": "10.JPG",
@@ -571,8 +521,7 @@
             "path": "strona_skra/strona_skra/10.JPG",
             "size": 18062,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:46:38.000Z"
+            "isHtml": false
           },
           {
             "name": "11.JPG",
@@ -580,8 +529,7 @@
             "path": "strona_skra/strona_skra/11.JPG",
             "size": 18031,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:46:50.000Z"
+            "isHtml": false
           },
           {
             "name": "12.JPG",
@@ -589,8 +537,7 @@
             "path": "strona_skra/strona_skra/12.JPG",
             "size": 17221,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:08:30.000Z"
+            "isHtml": false
           },
           {
             "name": "13.JPG",
@@ -598,8 +545,7 @@
             "path": "strona_skra/strona_skra/13.JPG",
             "size": 17678,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:08:50.000Z"
+            "isHtml": false
           },
           {
             "name": "14.JPG",
@@ -607,8 +553,7 @@
             "path": "strona_skra/strona_skra/14.JPG",
             "size": 16405,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:09:12.000Z"
+            "isHtml": false
           },
           {
             "name": "15.JPG",
@@ -616,8 +561,7 @@
             "path": "strona_skra/strona_skra/15.JPG",
             "size": 17350,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:11:34.000Z"
+            "isHtml": false
           },
           {
             "name": "16.JPG",
@@ -625,8 +569,7 @@
             "path": "strona_skra/strona_skra/16.JPG",
             "size": 17957,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:48:06.000Z"
+            "isHtml": false
           },
           {
             "name": "17.JPG",
@@ -634,8 +577,7 @@
             "path": "strona_skra/strona_skra/17.JPG",
             "size": 18953,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:48:22.000Z"
+            "isHtml": false
           },
           {
             "name": "18.JPG",
@@ -643,8 +585,7 @@
             "path": "strona_skra/strona_skra/18.JPG",
             "size": 16174,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:11:50.000Z"
+            "isHtml": false
           },
           {
             "name": "19.JPG",
@@ -652,8 +593,7 @@
             "path": "strona_skra/strona_skra/19.JPG",
             "size": 17645,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:12:04.000Z"
+            "isHtml": false
           },
           {
             "name": "20.JPG",
@@ -661,8 +601,7 @@
             "path": "strona_skra/strona_skra/20.JPG",
             "size": 18005,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:12:16.000Z"
+            "isHtml": false
           },
           {
             "name": "21.JPG",
@@ -670,8 +609,7 @@
             "path": "strona_skra/strona_skra/21.JPG",
             "size": 17749,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:12:26.000Z"
+            "isHtml": false
           },
           {
             "name": "22.JPG",
@@ -679,8 +617,7 @@
             "path": "strona_skra/strona_skra/22.JPG",
             "size": 18325,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:12:38.000Z"
+            "isHtml": false
           },
           {
             "name": "23.JPG",
@@ -688,8 +625,7 @@
             "path": "strona_skra/strona_skra/23.JPG",
             "size": 17130,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:14:36.000Z"
+            "isHtml": false
           },
           {
             "name": "24.JPG",
@@ -697,8 +633,7 @@
             "path": "strona_skra/strona_skra/24.JPG",
             "size": 17752,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:14:52.000Z"
+            "isHtml": false
           },
           {
             "name": "25.JPG",
@@ -706,8 +641,7 @@
             "path": "strona_skra/strona_skra/25.JPG",
             "size": 18119,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:15:04.000Z"
+            "isHtml": false
           },
           {
             "name": "26.JPG",
@@ -715,44 +649,39 @@
             "path": "strona_skra/strona_skra/26.JPG",
             "size": 16807,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:15:14.000Z"
+            "isHtml": false
           },
           {
             "name": "aktu.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu.html",
-            "size": 3439,
+            "size": 3492,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.108Z"
+            "isHtml": true
           },
           {
             "name": "aktu2.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu2.html",
-            "size": 3757,
+            "size": 3810,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.109Z"
+            "isHtml": true
           },
           {
             "name": "aktu3.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu3.html",
-            "size": 3606,
+            "size": 3659,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.109Z"
+            "isHtml": true
           },
           {
             "name": "aktu4.html",
             "type": "file",
             "path": "strona_skra/strona_skra/aktu4.html",
-            "size": 2877,
+            "size": 2930,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.110Z"
+            "isHtml": true
           },
           {
             "name": "as.jpg",
@@ -760,8 +689,7 @@
             "path": "strona_skra/strona_skra/as.jpg",
             "size": 174936,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T19:45:06.000Z"
+            "isHtml": false
           },
           {
             "name": "atak.JPG",
@@ -769,8 +697,7 @@
             "path": "strona_skra/strona_skra/atak.JPG",
             "size": 28226,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:52:36.000Z"
+            "isHtml": false
           },
           {
             "name": "el.jpg",
@@ -778,8 +705,7 @@
             "path": "strona_skra/strona_skra/el.jpg",
             "size": 192493,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T19:15:36.000Z"
+            "isHtml": false
           },
           {
             "name": "elko.JPG",
@@ -787,8 +713,7 @@
             "path": "strona_skra/strona_skra/elko.JPG",
             "size": 4615,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-12-03T17:53:38.000Z"
+            "isHtml": false
           },
           {
             "name": "h.jpg",
@@ -796,8 +721,7 @@
             "path": "strona_skra/strona_skra/h.jpg",
             "size": 385644,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T19:47:36.000Z"
+            "isHtml": false
           },
           {
             "name": "hal.jpg",
@@ -805,26 +729,23 @@
             "path": "strona_skra/strona_skra/hal.jpg",
             "size": 34613,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T10:44:28.000Z"
+            "isHtml": false
           },
           {
             "name": "index.html",
             "type": "file",
             "path": "strona_skra/strona_skra/index.html",
-            "size": 3374,
+            "size": 3479,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.110Z"
+            "isHtml": true
           },
           {
             "name": "Kadra.html",
             "type": "file",
             "path": "strona_skra/strona_skra/Kadra.html",
-            "size": 2316,
+            "size": 2369,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.111Z"
+            "isHtml": true
           },
           {
             "name": "kk.jpg",
@@ -832,8 +753,7 @@
             "path": "strona_skra/strona_skra/kk.jpg",
             "size": 128001,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T19:43:54.000Z"
+            "isHtml": false
           },
           {
             "name": "kkk.JPG",
@@ -841,17 +761,15 @@
             "path": "strona_skra/strona_skra/kkk.JPG",
             "size": 18458,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:18:30.000Z"
+            "isHtml": false
           },
           {
             "name": "kontakt.html",
             "type": "file",
             "path": "strona_skra/strona_skra/kontakt.html",
-            "size": 2844,
+            "size": 2897,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.111Z"
+            "isHtml": true
           },
           {
             "name": "libero.JPG",
@@ -859,8 +777,7 @@
             "path": "strona_skra/strona_skra/libero.JPG",
             "size": 28145,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:52:58.000Z"
+            "isHtml": false
           },
           {
             "name": "logo.png",
@@ -868,8 +785,7 @@
             "path": "strona_skra/strona_skra/logo.png",
             "size": 24420,
             "ext": ".png",
-            "isHtml": false,
-            "mtime": "2018-10-27T10:35:40.000Z"
+            "isHtml": false
           },
           {
             "name": "mapa.JPG",
@@ -877,17 +793,15 @@
             "path": "strona_skra/strona_skra/mapa.JPG",
             "size": 28351,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-17T09:34:10.000Z"
+            "isHtml": false
           },
           {
             "name": "neew.html",
             "type": "file",
             "path": "strona_skra/strona_skra/neew.html",
-            "size": 3582,
+            "size": 3635,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.113Z"
+            "isHtml": true
           },
           {
             "name": "o.jpg",
@@ -895,8 +809,7 @@
             "path": "strona_skra/strona_skra/o.jpg",
             "size": 97941,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T08:07:26.000Z"
+            "isHtml": false
           },
           {
             "name": "przyjecie.JPG",
@@ -904,8 +817,7 @@
             "path": "strona_skra/strona_skra/przyjecie.JPG",
             "size": 50855,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:53:22.000Z"
+            "isHtml": false
           },
           {
             "name": "q.png",
@@ -913,8 +825,7 @@
             "path": "strona_skra/strona_skra/q.png",
             "size": 66621,
             "ext": ".png",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:03:30.000Z"
+            "isHtml": false
           },
           {
             "name": "qq.ico",
@@ -922,8 +833,7 @@
             "path": "strona_skra/strona_skra/qq.ico",
             "size": 207322,
             "ext": ".ico",
-            "isHtml": false,
-            "mtime": "2018-10-28T09:26:40.000Z"
+            "isHtml": false
           },
           {
             "name": "qw.jpg",
@@ -931,8 +841,7 @@
             "path": "strona_skra/strona_skra/qw.jpg",
             "size": 244036,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T18:53:30.000Z"
+            "isHtml": false
           },
           {
             "name": "README.md",
@@ -940,8 +849,7 @@
             "path": "strona_skra/strona_skra/README.md",
             "size": 210,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.061Z"
+            "isHtml": false
           },
           {
             "name": "relo.JPG",
@@ -949,8 +857,7 @@
             "path": "strona_skra/strona_skra/relo.JPG",
             "size": 8663,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-12-03T17:40:30.000Z"
+            "isHtml": false
           },
           {
             "name": "s.css",
@@ -958,17 +865,15 @@
             "path": "strona_skra/strona_skra/s.css",
             "size": 5908,
             "ext": ".css",
-            "isHtml": false,
-            "mtime": "2026-02-02T18:36:41.325Z"
+            "isHtml": false
           },
           {
             "name": "skroty.html",
             "type": "file",
             "path": "strona_skra/strona_skra/skroty.html",
-            "size": 2569,
+            "size": 2621,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.113Z"
+            "isHtml": true
           },
           {
             "name": "srodek.JPG",
@@ -976,8 +881,7 @@
             "path": "strona_skra/strona_skra/srodek.JPG",
             "size": 39716,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:54:04.000Z"
+            "isHtml": false
           },
           {
             "name": "ss.JPG",
@@ -985,8 +889,7 @@
             "path": "strona_skra/strona_skra/ss.JPG",
             "size": 102181,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T18:49:34.000Z"
+            "isHtml": false
           },
           {
             "name": "sypa.JPG",
@@ -994,8 +897,7 @@
             "path": "strona_skra/strona_skra/sypa.JPG",
             "size": 33346,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:53:38.000Z"
+            "isHtml": false
           },
           {
             "name": "szta.JPG",
@@ -1003,8 +905,7 @@
             "path": "strona_skra/strona_skra/szta.JPG",
             "size": 32350,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T20:29:00.000Z"
+            "isHtml": false
           },
           {
             "name": "tab.JPG",
@@ -1012,17 +913,15 @@
             "path": "strona_skra/strona_skra/tab.JPG",
             "size": 70378,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-17T09:01:22.000Z"
+            "isHtml": false
           },
           {
             "name": "tabela.html",
             "type": "file",
             "path": "strona_skra/strona_skra/tabela.html",
-            "size": 1490,
+            "size": 1543,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.114Z"
+            "isHtml": true
           },
           {
             "name": "tllo.jpg",
@@ -1030,8 +929,7 @@
             "path": "strona_skra/strona_skra/tllo.jpg",
             "size": 1540355,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T08:20:30.000Z"
+            "isHtml": false
           },
           {
             "name": "tło.png",
@@ -1039,8 +937,7 @@
             "path": "strona_skra/strona_skra/tło.png",
             "size": 514067,
             "ext": ".png",
-            "isHtml": false,
-            "mtime": "2018-10-27T10:34:08.000Z"
+            "isHtml": false
           },
           {
             "name": "ttt.jpg",
@@ -1048,8 +945,7 @@
             "path": "strona_skra/strona_skra/ttt.jpg",
             "size": 49396,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:27:22.000Z"
+            "isHtml": false
           },
           {
             "name": "www.JPG",
@@ -1057,8 +953,7 @@
             "path": "strona_skra/strona_skra/www.JPG",
             "size": 13881,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T12:24:10.000Z"
+            "isHtml": false
           },
           {
             "name": "www.png",
@@ -1066,8 +961,7 @@
             "path": "strona_skra/strona_skra/www.png",
             "size": 51275,
             "ext": ".png",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:06:28.000Z"
+            "isHtml": false
           },
           {
             "name": "wwwww.JPG",
@@ -1075,44 +969,39 @@
             "path": "strona_skra/strona_skra/wwwww.JPG",
             "size": 72297,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T20:27:58.000Z"
+            "isHtml": false
           },
           {
             "name": "wyniki.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki.html",
-            "size": 1984,
+            "size": 2037,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.115Z"
+            "isHtml": true
           },
           {
             "name": "wyniki2.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki2.html",
-            "size": 1904,
+            "size": 1957,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.115Z"
+            "isHtml": true
           },
           {
             "name": "wyniki3.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki3.html",
-            "size": 1999,
+            "size": 2052,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.116Z"
+            "isHtml": true
           },
           {
             "name": "wyniki4.html",
             "type": "file",
             "path": "strona_skra/strona_skra/wyniki4.html",
-            "size": 1748,
+            "size": 1801,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.116Z"
+            "isHtml": true
           },
           {
             "name": "zdj.jpg",
@@ -1120,8 +1009,7 @@
             "path": "strona_skra/strona_skra/zdj.jpg",
             "size": 333169,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T10:43:58.000Z"
+            "isHtml": false
           }
         ]
       },
@@ -1139,8 +1027,7 @@
             "path": "strona_skra/strona_skra_2/artur_szalpuk.jpg",
             "size": 174936,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T19:45:06.000Z"
+            "isHtml": false
           },
           {
             "name": "atakujacy.jpg",
@@ -1148,8 +1035,7 @@
             "path": "strona_skra/strona_skra_2/atakujacy.jpg",
             "size": 28226,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:52:36.000Z"
+            "isHtml": false
           },
           {
             "name": "bg_content.jpg",
@@ -1157,8 +1043,7 @@
             "path": "strona_skra/strona_skra_2/bg_content.jpg",
             "size": 97941,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T08:07:26.000Z"
+            "isHtml": false
           },
           {
             "name": "bg_header.png",
@@ -1166,8 +1051,7 @@
             "path": "strona_skra/strona_skra_2/bg_header.png",
             "size": 514067,
             "ext": ".png",
-            "isHtml": false,
-            "mtime": "2018-10-27T10:34:08.000Z"
+            "isHtml": false
           },
           {
             "name": "bg_pattern.jpg",
@@ -1175,8 +1059,7 @@
             "path": "strona_skra/strona_skra_2/bg_pattern.jpg",
             "size": 49396,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:27:22.000Z"
+            "isHtml": false
           },
           {
             "name": "druzyna_skra.jpg",
@@ -1184,8 +1067,7 @@
             "path": "strona_skra/strona_skra_2/druzyna_skra.jpg",
             "size": 333169,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T10:43:58.000Z"
+            "isHtml": false
           },
           {
             "name": "favicon.ico",
@@ -1193,8 +1075,7 @@
             "path": "strona_skra/strona_skra_2/favicon.ico",
             "size": 207322,
             "ext": ".ico",
-            "isHtml": false,
-            "mtime": "2018-10-28T09:26:40.000Z"
+            "isHtml": false
           },
           {
             "name": "hala_energia.jpg",
@@ -1202,17 +1083,15 @@
             "path": "strona_skra/strona_skra_2/hala_energia.jpg",
             "size": 385644,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T19:47:36.000Z"
+            "isHtml": false
           },
           {
             "name": "index.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/index.html",
-            "size": 3373,
+            "size": 3425,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.117Z"
+            "isHtml": true
           },
           {
             "name": "kadra.html",
@@ -1220,8 +1099,7 @@
             "path": "strona_skra/strona_skra_2/kadra.html",
             "size": 2680,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.117Z"
+            "isHtml": true
           },
           {
             "name": "karol_klos.jpg",
@@ -1229,8 +1107,7 @@
             "path": "strona_skra/strona_skra_2/karol_klos.jpg",
             "size": 128001,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T19:43:54.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_01.jpg",
@@ -1238,8 +1115,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_01.jpg",
             "size": 19026,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:41:38.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_02.jpg",
@@ -1247,8 +1123,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_02.jpg",
             "size": 15692,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:44:44.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_03.jpg",
@@ -1256,8 +1131,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_03.jpg",
             "size": 18629,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:43:42.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_04.jpg",
@@ -1265,8 +1139,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_04.jpg",
             "size": 18843,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:43:54.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_05.jpg",
@@ -1274,8 +1147,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_05.jpg",
             "size": 18172,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:44:08.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_06.jpg",
@@ -1283,8 +1155,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_06.jpg",
             "size": 17957,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:45:32.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_07.jpg",
@@ -1292,8 +1163,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_07.jpg",
             "size": 17370,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-28T07:46:46.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_08.jpg",
@@ -1301,8 +1171,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_08.jpg",
             "size": 18778,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:45:58.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_09.jpg",
@@ -1310,8 +1179,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_09.jpg",
             "size": 18768,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:46:16.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_10.jpg",
@@ -1319,8 +1187,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_10.jpg",
             "size": 18062,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:46:38.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_11.jpg",
@@ -1328,8 +1195,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_11.jpg",
             "size": 18031,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:46:50.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_12.jpg",
@@ -1337,8 +1203,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_12.jpg",
             "size": 17221,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:08:30.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_13.jpg",
@@ -1346,8 +1211,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_13.jpg",
             "size": 17678,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:08:50.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_14.jpg",
@@ -1355,8 +1219,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_14.jpg",
             "size": 16405,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:09:12.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_15.jpg",
@@ -1364,8 +1227,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_15.jpg",
             "size": 17350,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:11:34.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_16.jpg",
@@ -1373,8 +1235,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_16.jpg",
             "size": 17957,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:48:06.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_17.jpg",
@@ -1382,8 +1243,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_17.jpg",
             "size": 18953,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T19:48:22.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_18.jpg",
@@ -1391,8 +1251,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_18.jpg",
             "size": 16174,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:11:50.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_19.jpg",
@@ -1400,8 +1259,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_19.jpg",
             "size": 17645,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:12:04.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_20.jpg",
@@ -1409,8 +1267,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_20.jpg",
             "size": 18005,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:12:16.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_21.jpg",
@@ -1418,8 +1275,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_21.jpg",
             "size": 17749,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:12:26.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_22.jpg",
@@ -1427,8 +1283,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_22.jpg",
             "size": 18325,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:12:38.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_23.jpg",
@@ -1436,8 +1291,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_23.jpg",
             "size": 17130,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:14:36.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_24.jpg",
@@ -1445,8 +1299,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_24.jpg",
             "size": 17752,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:14:52.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_25.jpg",
@@ -1454,8 +1307,7 @@
             "path": "strona_skra/strona_skra_2/kolejka_25.jpg",
             "size": 18119,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:15:04.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_26.jpg",
@@ -1463,26 +1315,23 @@
             "path": "strona_skra/strona_skra_2/kolejka_26.jpg",
             "size": 16807,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-16T20:15:14.000Z"
+            "isHtml": false
           },
           {
             "name": "kontakt.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/kontakt.html",
-            "size": 3452,
+            "size": 3456,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.118Z"
+            "isHtml": true
           },
           {
             "name": "layout.js",
             "type": "file",
             "path": "strona_skra/strona_skra_2/layout.js",
-            "size": 4045,
+            "size": 4096,
             "ext": ".js",
-            "isHtml": false,
-            "mtime": "2026-08-20T15:18:36.508Z"
+            "isHtml": false
           },
           {
             "name": "libero.jpg",
@@ -1490,8 +1339,7 @@
             "path": "strona_skra/strona_skra_2/libero.jpg",
             "size": 28145,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:52:58.000Z"
+            "isHtml": false
           },
           {
             "name": "logo_skra.png",
@@ -1499,8 +1347,7 @@
             "path": "strona_skra/strona_skra_2/logo_skra.png",
             "size": 51275,
             "ext": ".png",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:06:28.000Z"
+            "isHtml": false
           },
           {
             "name": "news_olsztyn.jpg",
@@ -1508,8 +1355,7 @@
             "path": "strona_skra/strona_skra_2/news_olsztyn.jpg",
             "size": 244036,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T18:53:30.000Z"
+            "isHtml": false
           },
           {
             "name": "news_superpuchar.jpg",
@@ -1517,8 +1363,7 @@
             "path": "strona_skra/strona_skra_2/news_superpuchar.jpg",
             "size": 192493,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T19:15:36.000Z"
+            "isHtml": false
           },
           {
             "name": "news.html",
@@ -1526,8 +1371,7 @@
             "path": "strona_skra/strona_skra_2/news.html",
             "size": 13467,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.119Z"
+            "isHtml": true
           },
           {
             "name": "przyjmujacy.jpg",
@@ -1535,8 +1379,7 @@
             "path": "strona_skra/strona_skra_2/przyjmujacy.jpg",
             "size": 50855,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:53:22.000Z"
+            "isHtml": false
           },
           {
             "name": "README.md",
@@ -1544,8 +1387,7 @@
             "path": "strona_skra/strona_skra_2/README.md",
             "size": 215,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.061Z"
+            "isHtml": false
           },
           {
             "name": "rozgrywajacy.jpg",
@@ -1553,17 +1395,15 @@
             "path": "strona_skra/strona_skra_2/rozgrywajacy.jpg",
             "size": 33346,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:53:38.000Z"
+            "isHtml": false
           },
           {
             "name": "server.js",
             "type": "file",
             "path": "strona_skra/strona_skra_2/server.js",
-            "size": 1971,
+            "size": 2464,
             "ext": ".js",
-            "isHtml": false,
-            "mtime": "2026-06-25T13:34:05.683Z"
+            "isHtml": false
           },
           {
             "name": "sklep_skra.jpg",
@@ -1571,17 +1411,15 @@
             "path": "strona_skra/strona_skra_2/sklep_skra.jpg",
             "size": 13881,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T12:24:10.000Z"
+            "isHtml": false
           },
           {
             "name": "skroty.html",
             "type": "file",
             "path": "strona_skra/strona_skra_2/skroty.html",
-            "size": 3570,
+            "size": 3674,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.119Z"
+            "isHtml": true
           },
           {
             "name": "srodkowi.jpg",
@@ -1589,8 +1427,7 @@
             "path": "strona_skra/strona_skra_2/srodkowi.jpg",
             "size": 39716,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T17:54:04.000Z"
+            "isHtml": false
           },
           {
             "name": "style.css",
@@ -1598,8 +1435,7 @@
             "path": "strona_skra/strona_skra_2/style.css",
             "size": 21863,
             "ext": ".css",
-            "isHtml": false,
-            "mtime": "2026-06-24T13:39:48.718Z"
+            "isHtml": false
           },
           {
             "name": "sztab_skra.jpg",
@@ -1607,8 +1443,7 @@
             "path": "strona_skra/strona_skra_2/sztab_skra.jpg",
             "size": 32350,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T20:29:00.000Z"
+            "isHtml": false
           },
           {
             "name": "tabela_plusliga.jpg",
@@ -1616,8 +1451,7 @@
             "path": "strona_skra/strona_skra_2/tabela_plusliga.jpg",
             "size": 70378,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-11-17T09:01:22.000Z"
+            "isHtml": false
           },
           {
             "name": "tabela.html",
@@ -1625,8 +1459,7 @@
             "path": "strona_skra/strona_skra_2/tabela.html",
             "size": 1469,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.120Z"
+            "isHtml": true
           },
           {
             "name": "wyniki.html",
@@ -1634,8 +1467,7 @@
             "path": "strona_skra/strona_skra_2/wyniki.html",
             "size": 5236,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.121Z"
+            "isHtml": true
           },
           {
             "name": "zawodnicy_skra.jpg",
@@ -1643,8 +1475,7 @@
             "path": "strona_skra/strona_skra_2/zawodnicy_skra.jpg",
             "size": 72297,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-10-27T20:27:58.000Z"
+            "isHtml": false
           }
         ]
       },
@@ -1654,8 +1485,7 @@
         "path": "strona_skra/README.md",
         "size": 299,
         "ext": ".md",
-        "isHtml": false,
-        "mtime": "2026-12-06T11:31:57.061Z"
+        "isHtml": false
       }
     ]
   },
@@ -1671,10 +1501,9 @@
         "name": "index.html",
         "type": "file",
         "path": "strona_tutorial/index.html",
-        "size": 7657,
+        "size": 7684,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-12-06T11:29:03.121Z"
+        "isHtml": true
       },
       {
         "name": "panda.jpg",
@@ -1682,8 +1511,7 @@
         "path": "strona_tutorial/panda.jpg",
         "size": 284422,
         "ext": ".jpg",
-        "isHtml": false,
-        "mtime": "2018-05-15T11:34:30.000Z"
+        "isHtml": false
       },
       {
         "name": "README.md",
@@ -1691,8 +1519,7 @@
         "path": "strona_tutorial/README.md",
         "size": 262,
         "ext": ".md",
-        "isHtml": false,
-        "mtime": "2026-12-06T11:31:57.062Z"
+        "isHtml": false
       },
       {
         "name": "style.css",
@@ -1700,8 +1527,7 @@
         "path": "strona_tutorial/style.css",
         "size": 2644,
         "ext": ".css",
-        "isHtml": false,
-        "mtime": "2026-06-25T13:23:38.113Z"
+        "isHtml": false
       }
     ]
   },
@@ -1727,8 +1553,7 @@
             "path": "strony_siatkowka/strona_siatkowka/index.html",
             "size": 12778,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.123Z"
+            "isHtml": true
           },
           {
             "name": "mecz-polska-iran.jpg",
@@ -1736,8 +1561,7 @@
             "path": "strony_siatkowka/strona_siatkowka/mecz-polska-iran.jpg",
             "size": 57394,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-09-17T11:27:16.000Z"
+            "isHtml": false
           },
           {
             "name": "README.md",
@@ -1745,8 +1569,7 @@
             "path": "strony_siatkowka/strona_siatkowka/README.md",
             "size": 2676,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.063Z"
+            "isHtml": false
           },
           {
             "name": "style.css",
@@ -1754,8 +1577,7 @@
             "path": "strony_siatkowka/strona_siatkowka/style.css",
             "size": 24683,
             "ext": ".css",
-            "isHtml": false,
-            "mtime": "2026-06-27T20:21:26.199Z"
+            "isHtml": false
           }
         ]
       },
@@ -1773,8 +1595,7 @@
             "path": "strony_siatkowka/strona_siatkowka_2/3.jpg",
             "size": 14191,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-09-22T19:55:28.000Z"
+            "isHtml": false
           },
           {
             "name": "4.jpg",
@@ -1782,8 +1603,7 @@
             "path": "strony_siatkowka/strona_siatkowka_2/4.jpg",
             "size": 9675,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-09-22T19:53:12.000Z"
+            "isHtml": false
           },
           {
             "name": "holandia_reprezentacja.jpg",
@@ -1791,17 +1611,15 @@
             "path": "strony_siatkowka/strona_siatkowka_2/holandia_reprezentacja.jpg",
             "size": 59375,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-09-22T14:51:20.000Z"
+            "isHtml": false
           },
           {
             "name": "index.html",
             "type": "file",
             "path": "strony_siatkowka/strona_siatkowka_2/index.html",
-            "size": 7028,
+            "size": 7158,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-06-25T13:54:43.100Z"
+            "isHtml": true
           },
           {
             "name": "kolejka_grupa_a.jpg",
@@ -1809,8 +1627,7 @@
             "path": "strony_siatkowka/strona_siatkowka_2/kolejka_grupa_a.jpg",
             "size": 9176,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-09-22T20:06:10.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_grupa_b.jpg",
@@ -1818,8 +1635,7 @@
             "path": "strony_siatkowka/strona_siatkowka_2/kolejka_grupa_b.jpg",
             "size": 10093,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-09-22T19:52:52.000Z"
+            "isHtml": false
           },
           {
             "name": "kolejka_grupa_c.jpg",
@@ -1827,8 +1643,7 @@
             "path": "strony_siatkowka/strona_siatkowka_2/kolejka_grupa_c.jpg",
             "size": 9079,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-09-22T20:13:48.000Z"
+            "isHtml": false
           },
           {
             "name": "mecze_holendrow.jpg",
@@ -1836,8 +1651,7 @@
             "path": "strony_siatkowka/strona_siatkowka_2/mecze_holendrow.jpg",
             "size": 23217,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-09-22T18:55:20.000Z"
+            "isHtml": false
           },
           {
             "name": "nimir_abdel_aziz.jpg",
@@ -1845,8 +1659,7 @@
             "path": "strony_siatkowka/strona_siatkowka_2/nimir_abdel_aziz.jpg",
             "size": 136327,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-09-22T14:56:12.000Z"
+            "isHtml": false
           },
           {
             "name": "README.md",
@@ -1854,8 +1667,7 @@
             "path": "strony_siatkowka/strona_siatkowka_2/README.md",
             "size": 207,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.064Z"
+            "isHtml": false
           }
         ]
       },
@@ -1865,8 +1677,7 @@
         "path": "strony_siatkowka/README.md",
         "size": 306,
         "ext": ".md",
-        "isHtml": false,
-        "mtime": "2026-12-06T11:31:57.062Z"
+        "isHtml": false
       }
     ]
   },
@@ -1892,8 +1703,7 @@
             "path": "uklady/example/index.html",
             "size": 767,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.124Z"
+            "isHtml": true
           },
           {
             "name": "kontakt.html",
@@ -1901,8 +1711,7 @@
             "path": "uklady/example/kontakt.html",
             "size": 808,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.124Z"
+            "isHtml": true
           },
           {
             "name": "onas.html",
@@ -1910,8 +1719,7 @@
             "path": "uklady/example/onas.html",
             "size": 745,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.125Z"
+            "isHtml": true
           },
           {
             "name": "README.md",
@@ -1919,8 +1727,7 @@
             "path": "uklady/example/README.md",
             "size": 224,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.064Z"
+            "isHtml": false
           },
           {
             "name": "style.css",
@@ -1928,8 +1735,7 @@
             "path": "uklady/example/style.css",
             "size": 862,
             "ext": ".css",
-            "isHtml": false,
-            "mtime": "2025-12-12T20:29:31.831Z"
+            "isHtml": false
           }
         ]
       },
@@ -1947,8 +1753,7 @@
             "path": "uklady/example2/index.html",
             "size": 1198,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.126Z"
+            "isHtml": true
           },
           {
             "name": "README.md",
@@ -1956,8 +1761,7 @@
             "path": "uklady/example2/README.md",
             "size": 191,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.064Z"
+            "isHtml": false
           },
           {
             "name": "strona1.html",
@@ -1965,8 +1769,7 @@
             "path": "uklady/example2/strona1.html",
             "size": 1119,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.126Z"
+            "isHtml": true
           },
           {
             "name": "strona2.html",
@@ -1974,8 +1777,7 @@
             "path": "uklady/example2/strona2.html",
             "size": 1108,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.126Z"
+            "isHtml": true
           },
           {
             "name": "strona3.html",
@@ -1983,8 +1785,7 @@
             "path": "uklady/example2/strona3.html",
             "size": 1122,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-12-06T11:29:03.127Z"
+            "isHtml": true
           },
           {
             "name": "style.css",
@@ -1992,8 +1793,7 @@
             "path": "uklady/example2/style.css",
             "size": 1857,
             "ext": ".css",
-            "isHtml": false,
-            "mtime": "2025-12-12T20:40:29.992Z"
+            "isHtml": false
           }
         ]
       },
@@ -2011,8 +1811,7 @@
             "path": "uklady/tabele_i_divy/divy.html",
             "size": 3504,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-04-26T17:49:03.379Z"
+            "isHtml": true
           },
           {
             "name": "README.md",
@@ -2020,8 +1819,7 @@
             "path": "uklady/tabele_i_divy/README.md",
             "size": 182,
             "ext": ".md",
-            "isHtml": false,
-            "mtime": "2026-12-06T11:31:57.065Z"
+            "isHtml": false
           },
           {
             "name": "reklama.jpg",
@@ -2029,8 +1827,7 @@
             "path": "uklady/tabele_i_divy/reklama.jpg",
             "size": 29349,
             "ext": ".jpg",
-            "isHtml": false,
-            "mtime": "2018-09-12T07:02:30.000Z"
+            "isHtml": false
           },
           {
             "name": "tabele.html",
@@ -2038,8 +1835,7 @@
             "path": "uklady/tabele_i_divy/tabele.html",
             "size": 3060,
             "ext": ".html",
-            "isHtml": true,
-            "mtime": "2026-04-26T17:49:03.404Z"
+            "isHtml": true
           }
         ]
       },
@@ -2049,8 +1845,7 @@
         "path": "uklady/README.md",
         "size": 192,
         "ext": ".md",
-        "isHtml": false,
-        "mtime": "2026-12-06T11:31:57.065Z"
+        "isHtml": false
       }
     ]
   },
@@ -2066,10 +1861,9 @@
         "name": "index.html",
         "type": "file",
         "path": "uklady_marquee/index.html",
-        "size": 5254,
+        "size": 5280,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2025-12-12T21:08:22.003Z"
+        "isHtml": true
       },
       {
         "name": "panda.jpg",
@@ -2077,8 +1871,7 @@
         "path": "uklady_marquee/panda.jpg",
         "size": 284422,
         "ext": ".jpg",
-        "isHtml": false,
-        "mtime": "2018-05-15T11:34:30.000Z"
+        "isHtml": false
       },
       {
         "name": "README.md",
@@ -2086,8 +1879,7 @@
         "path": "uklady_marquee/README.md",
         "size": 131,
         "ext": ".md",
-        "isHtml": false,
-        "mtime": "2026-12-06T11:31:57.067Z"
+        "isHtml": false
       }
     ]
   },
@@ -2105,8 +1897,7 @@
         "path": "uklady_obrazek/index.html",
         "size": 2108,
         "ext": ".html",
-        "isHtml": true,
-        "mtime": "2026-12-06T11:29:03.128Z"
+        "isHtml": true
       },
       {
         "name": "obrazek.png",
@@ -2114,8 +1905,7 @@
         "path": "uklady_obrazek/obrazek.png",
         "size": 189340,
         "ext": ".png",
-        "isHtml": false,
-        "mtime": "2026-01-26T20:01:41.037Z"
+        "isHtml": false
       },
       {
         "name": "README.md",
@@ -2123,8 +1913,7 @@
         "path": "uklady_obrazek/README.md",
         "size": 156,
         "ext": ".md",
-        "isHtml": false,
-        "mtime": "2026-12-06T11:31:57.067Z"
+        "isHtml": false
       },
       {
         "name": "style.css",
@@ -2132,8 +1921,7 @@
         "path": "uklady_obrazek/style.css",
         "size": 2491,
         "ext": ".css",
-        "isHtml": false,
-        "mtime": "2026-06-24T13:46:16.233Z"
+        "isHtml": false
       }
     ]
   }

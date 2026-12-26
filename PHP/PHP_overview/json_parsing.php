@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Parsowanie JSON</title>
@@ -13,7 +15,7 @@
 
 <div class="info-box">
     <h3>Użycie json_decode()</h3>
-    <p>Na bazie Twojego pliku <code>skrypt.php</code> stworzyłem tę podstronę. Pokazuje ona, w jaki sposób PHP potrafi wczytać lokalny plik z bazą danych (<code>baza.json</code>) i zamienić tekstowy format JSON w łatwy do użycia obiekt lub tablicę.</p>
+    <p>Przykład pokazuje, jak PHP wczytuje lokalny plik z danymi (<code>baza.json</code>) i zamienia tekstowy format JSON w łatwy do użycia obiekt lub tablicę.</p>
 </div>
 
 <h3>Kod źródłowy:</h3>
@@ -34,9 +36,9 @@ foreach ($elementy as $element) {
         $baza = file_get_contents($url); 
         $elementy = json_decode($baza);
         foreach ($elementy as $element) {
-            echo '<b>Nr ' . $element->nr . ':</b> ';
-            echo $element->imie . ' ';
-            echo $element->nazwisko . '<br>';
+            echo '<b>Nr ' . htmlspecialchars($element->nr) . ':</b> ';
+            echo htmlspecialchars($element->imie) . ' ';
+            echo htmlspecialchars($element->nazwisko) . '<br>';
         }
     } else {
         echo "<span style='color:red;'>Plik baza.json nie istnieje!</span>";

@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Rysowanie Prostokąta</title>
@@ -42,10 +44,11 @@ for ($i = 0; $i &lt; $w; $i++) {
 </form>
 
 <?php
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['w'], $_POST['s'], $_POST['znak'])) {
-    $w = (int)$_POST['w'];
-    $s = (int)$_POST['s'];
-    $znak = htmlspecialchars($_POST['znak']);
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['w'], $_POST['s'], $_POST['znak']) && is_string($_POST['znak'])) {
+    // Limity z formularza trzeba powtórzyć po stronie serwera
+    $w = min(50, max(1, (int)$_POST['w']));
+    $s = min(100, max(1, (int)$_POST['s']));
+    $znak = htmlspecialchars(mb_substr($_POST['znak'], 0, 3));
     
     echo "<div class='result-box' style='display:block; letter-spacing: 5px;'>";
     

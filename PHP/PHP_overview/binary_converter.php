@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Zamiana na system binarny</title>
@@ -13,7 +15,7 @@
 
 <div class="info-box">
     <h3>Konwersja Systemów Liczbowych (Modulo)</h3>
-    <p>Skrypt demonstruje klasyczny algorytm przeliczania liczby dziesiętnej na system dwójkowy (binarny), używając dzielenia z resztą (operacja modulo <code>%</code>). Uwaga: Poprawiłem drobny błąd matematyczny w Twoim oryginalnym kodzie (kolejność wyliczania reszty), by wynik na 100% był prawidłowy!</p>
+    <p>Skrypt demonstruje klasyczny algorytm przeliczania liczby dziesiętnej na system dwójkowy (binarny) za pomocą dzielenia z resztą (operacja modulo <code>%</code>). Reszty odczytane od końca tworzą wynik.</p>
 </div>
 
 <h3>Kod źródłowy algorytmu:</h3>
@@ -27,7 +29,7 @@ if ($liczba == 0) {
     while($liczba > 0) {
         $reszta = $liczba % 2; // Pobranie reszty ZANIM podzielimy
         $reszty[] = $reszta;   // Zapis do tablicy
-        $liczba = floor($liczba / 2); // Podzielenie
+        $liczba = intdiv($liczba, 2); // Dzielenie całkowite
     }
     
     // Odwrócenie tablicy odczytanej od tyłu (tak jak w matematyce)
@@ -47,7 +49,7 @@ if ($liczba == 0) {
 
 <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['liczba'])) {
-    $liczba = (int)$_POST['liczba'];
+    $liczba = max(0, (int)$_POST['liczba']);
     $pierw = $liczba;
     
     echo "<div class='result-box' style='display:block;'>";
@@ -62,7 +64,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['liczba'])) {
         while($liczba > 0) {
             $reszta = $liczba % 2;
             $reszty[] = $reszta;
-            $liczba = floor($liczba / 2);
+            $liczba = intdiv($liczba, 2);
         }
         $reszty = array_reverse($reszty);    
         foreach($reszty as $bit) {

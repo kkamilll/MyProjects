@@ -5,14 +5,15 @@ $db_user = getenv('DB_USER') ?: 'root';
 $db_pass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
 $db_name = 'licznik';
 
-// Próba połączenia z wyciszeniem błędów (@) dla ładnego obsłużenia statusu
-$polaczenie = @mysqli_connect($db_host, $db_user, $db_pass, $db_name);
-$db_online = true;
+$db_online = false;
+$liczba_gosci = 'Brak połączenia';
 
-if (mysqli_connect_errno()) {
-    $db_online = false;
-    $liczba_gosci = 'Brak połączenia';
-} else {
+// Od PHP 8.1 mysqli zgłasza błędy jako wyjątki
+try {
+    $polaczenie = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
+    mysqli_set_charset($polaczenie, 'utf8mb4');
+    $db_online = true;
+
     // Odczyt IP użytkownika
     $osoba_ip = $_SERVER['REMOTE_ADDR'];
     
@@ -48,5 +49,10 @@ if (mysqli_connect_errno()) {
     }
     
     mysqli_close($polaczenie);
+} catch (mysqli_sql_exception $e) {
+    error_log('licznik_stron: ' . $e->getMessage());
+    if ($db_online) {
+        $liczba_gosci = 'Błąd odczytu';
+    }
 }
 ?>

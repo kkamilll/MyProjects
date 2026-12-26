@@ -1,5 +1,6 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
@@ -19,12 +20,30 @@ $db_user = getenv('DB_USER') ?: 'root';
 $db_pass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
 $db_name = 'test';
 
-// Próba nawiązania połączenia z bazą 'test'
-$polaczenie = @mysqli_connect($db_host, $db_user, $db_pass, $db_name);
-$db_online = true;
+// Od PHP 8.1 mysqli zgłasza błędy jako wyjątki
+$polaczenie = null;
+try {
+    $polaczenie = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
+    mysqli_set_charset($polaczenie, 'utf8mb4');
+} catch (mysqli_sql_exception $e) {
+    error_log('licznik_stron: ' . $e->getMessage());
+}
+$db_online = $polaczenie !== null;
 
-if (mysqli_connect_errno()) {
-    $db_online = false;
+// Zwraca pole formularza jako tekst; tablice, błędne kodowanie i brakujące pola traktuje jak pusty ciąg
+function post_string(string $key): string {
+    $value = $_POST[$key] ?? '';
+    return is_string($value) && mb_check_encoding($value, 'UTF-8') ? $value : '';
+}
+
+// Lista jest publiczna, więc dane kontaktowe są częściowo ukrywane
+function maskuj_email(string $email): string {
+    [$nazwa, $domena] = array_pad(explode('@', $email, 2), 2, '');
+    return mb_substr($nazwa, 0, 1) . '***@' . $domena;
+}
+
+function maskuj_telefon(string $telefon): string {
+    return '*** *** ' . substr($telefon, -3);
 }
 
 $message = '';
@@ -37,57 +56,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $message = "Nieprawidłowy token bezpieczeństwa. Odśwież stronę i spróbuj ponownie.";
         $message_class = "alert-error";
     } else {
-    $imie = isset($_POST['imie']) ? trim($_POST['imie']) : '';
-    $email = isset($_POST['email']) ? trim($_POST['email']) : '';
-    $wiek_raw = isset($_POST['wiek']) ? trim($_POST['wiek']) : '';
-    $wiek = is_numeric($wiek_raw) ? intval($wiek_raw) : null;
-    $haslo = isset($_POST['haslo']) ? $_POST['haslo'] : '';
-    $nazwisko = isset($_POST['nazwisko']) ? trim($_POST['nazwisko']) : '';
-    $telefon = isset($_POST['telefon']) ? trim($_POST['telefon']) : '';
-    $miejscowosc = isset($_POST['miejscowosc']) ? trim($_POST['miejscowosc']) : '';
+        $imie = trim(post_string('imie'));
+        $nazwisko = trim(post_string('nazwisko'));
+        $email = trim(post_string('email'));
+        $wiek = filter_var(post_string('wiek'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 150]]);
+        $haslo = post_string('haslo');
+        $telefon = trim(post_string('telefon'));
+        $miejscowosc = trim(post_string('miejscowosc'));
 
-    // Walidacja czy wszystkie pola zostały uzupełnione
-    if ($imie !== '' && $email !== '' && $wiek !== null && $haslo !== '' && $nazwisko !== '' && $telefon !== '' && $miejscowosc !== '') {
-        if ($db_online) {
-            // Dodawanie rekordu przy użyciu bezpiecznych Prepared Statements i hashowania hasła
-            $haslo_hash = password_hash($haslo, PASSWORD_DEFAULT);
-            $zapytanie_insert = "INSERT INTO test (imie, email, wiek, haslo, nazwisko, telefon, miejscowosc) VALUES (?, ?, ?, ?, ?, ?, ?)";
-            if ($stmt = mysqli_prepare($polaczenie, $zapytanie_insert)) {
-                mysqli_stmt_bind_param($stmt, "ssissss", $imie, $email, $wiek, $haslo_hash, $nazwisko, $telefon, $miejscowosc);
-                
-                if (mysqli_stmt_execute($stmt)) {
-                    $message = "Rekord został dodany poprawnie!";
-                    $message_class = "alert-success";
-                } else {
-                    $message = "Błąd: nie udało się dodać nowego rekordu.";
-                    $message_class = "alert-error";
-                }
-                mysqli_stmt_close($stmt);
-            } else {
-                $message = "Błąd bazy danych przy tworzeniu zapytania.";
-                $message_class = "alert-error";
-            }
+        $message_class = 'alert-error';
+        if (in_array('', [$imie, $nazwisko, $email, $haslo, $telefon, $miejscowosc], true)) {
+            $message = 'Wszystkie pola są wymagane!';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $message = 'Podano nieprawidłowy adres e-mail.';
+        } elseif ($wiek === false) {
+            $message = 'Wiek musi być liczbą od 1 do 150.';
+        } elseif (!preg_match('/^[0-9]{9,12}$/D', $telefon)) {
+            $message = 'Telefon musi składać się z 9–12 cyfr.';
+        } elseif (strlen($haslo) < 8) {
+            $message = 'Hasło musi mieć co najmniej 8 znaków.';
+        } elseif (mb_strlen($imie) > 100 || mb_strlen($nazwisko) > 100 || mb_strlen($email) > 100 || mb_strlen($miejscowosc) > 100) {
+            $message = 'Pola tekstowe mogą mieć maksymalnie 100 znaków.';
+        } elseif (!$db_online) {
+            $message = 'Błąd: Brak połączenia z serwerem MySQL. Rekord nie został zapisany.';
         } else {
-            $message = "Błąd: Brak połączenia z serwerem MySQL. Rekord nie został zapisany.";
-            $message_class = "alert-error";
+            try {
+                $haslo_hash = password_hash($haslo, PASSWORD_DEFAULT);
+                $stmt = mysqli_prepare($polaczenie, 'INSERT INTO test (imie, email, wiek, haslo, nazwisko, telefon, miejscowosc) VALUES (?, ?, ?, ?, ?, ?, ?)');
+                mysqli_stmt_bind_param($stmt, 'ssissss', $imie, $email, $wiek, $haslo_hash, $nazwisko, $telefon, $miejscowosc);
+                mysqli_stmt_execute($stmt);
+
+                // Przekierowanie zapobiega ponownemu zapisowi po odświeżeniu strony
+                header('Location: rejestracja.php?dodano=1');
+                exit();
+            } catch (mysqli_sql_exception $e) {
+                error_log('licznik_stron: ' . $e->getMessage());
+                $message = 'Błąd: nie udało się dodać nowego rekordu.';
+            }
         }
-    } else {
-        $message = "Wszystkie pola są wymagane!";
-        $message_class = "alert-error";
     }
-    }
+} elseif (isset($_GET['dodano'])) {
+    $message = 'Rekord został dodany poprawnie!';
+    $message_class = 'alert-success';
 }
 
-// Pobieranie wszystkich rekordów z bazy danych
+// Pobieranie rekordów (bez hashy haseł)
 $uzytkownicy = [];
 if ($db_online) {
-    $zapytanie_select = "SELECT * FROM test ORDER BY id DESC";
-    $wynik = mysqli_query($polaczenie, $zapytanie_select);
-    if ($wynik) {
-        while ($wiersz = mysqli_fetch_assoc($wynik)) {
-            $uzytkownicy[] = $wiersz;
-        }
-        mysqli_free_result($wynik);
+    try {
+        $wynik = mysqli_query($polaczenie, 'SELECT imie, nazwisko, email, telefon, miejscowosc, wiek FROM test ORDER BY id DESC');
+        $uzytkownicy = mysqli_fetch_all($wynik, MYSQLI_ASSOC);
+    } catch (mysqli_sql_exception $e) {
+        error_log('licznik_stron: ' . $e->getMessage());
     }
 }
 ?>
@@ -155,7 +175,7 @@ if ($db_online) {
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="haslo">Hasło</label>
-                        <input type="password" id="haslo" name="haslo" class="form-control" placeholder="Wpisz bezpieczne hasło" required/>
+                        <input type="password" id="haslo" name="haslo" class="form-control" minlength="8" placeholder="Wpisz bezpieczne hasło" required/>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="telefon">Telefon</label>
@@ -201,8 +221,8 @@ if ($db_online) {
                                     <tr>
                                         <td><?php echo htmlspecialchars($user['imie']); ?></td>
                                         <td><?php echo htmlspecialchars($user['nazwisko']); ?></td>
-                                        <td><?php echo htmlspecialchars($user['email']); ?></td>
-                                        <td><?php echo htmlspecialchars($user['telefon']); ?></td>
+                                        <td><?php echo htmlspecialchars(maskuj_email($user['email'])); ?></td>
+                                        <td><?php echo htmlspecialchars(maskuj_telefon($user['telefon'])); ?></td>
                                         <td><?php echo htmlspecialchars($user['miejscowosc']); ?></td>
                                         <td><?php echo htmlspecialchars($user['wiek']); ?></td>
                                     </tr>

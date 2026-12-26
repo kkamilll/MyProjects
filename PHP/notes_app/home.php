@@ -28,7 +28,10 @@ $result = $stmt->get_result();
 <body>
     <div class="container">
         <h2>Witaj, <?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>!</h2>
-        <a href="logout.php">Wyloguj się</a>
+        <form action="logout.php" method="post" class="inline-form">
+            <input type="hidden" name="csrf_token" value="<?php echo $csrf; ?>">
+            <button type="submit" class="btn-link">Wyloguj się</button>
+        </form>
 
         <h3>Twoje notatki:</h3>
         <ul>
@@ -40,7 +43,7 @@ $result = $stmt->get_result();
                 echo "<li>{$topic} - {$modifiedAt} 
                       <a href='view_note.php?id={$noteId}'>Podgląd</a>
                       <a href='edit_note.php?id={$noteId}'>Edytuj</a>
-                      <form action='delete_note.php' method='post' class='inline-delete-form' onsubmit=\"return confirm('Czy na pewno usunąć tę notatkę?');\">
+                      <form action='delete_note.php' method='post' class='inline-form' onsubmit=\"return confirm('Czy na pewno usunąć tę notatkę?');\">
                         <input type='hidden' name='csrf_token' value='{$csrf}'>
                         <input type='hidden' name='id' value='{$noteId}'>
                         <button type='submit' class='btn-delete'>Usuń</button>

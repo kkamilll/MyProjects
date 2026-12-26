@@ -1,5 +1,6 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
@@ -10,6 +11,10 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header('Referrer-Policy: same-origin');
+
 function csrf_token(): string {
     if (empty($_SESSION['csrf_token'])) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -17,10 +22,16 @@ function csrf_token(): string {
     return $_SESSION['csrf_token'];
 }
 
-function verify_csrf_token(?string $token): bool {
+function verify_csrf_token(mixed $token): bool {
     return is_string($token)
         && isset($_SESSION['csrf_token'])
         && hash_equals($_SESSION['csrf_token'], $token);
+}
+
+// Zwraca pole formularza jako tekst; tablice, błędne kodowanie i brakujące pola traktuje jak pusty ciąg
+function post_string(string $key): string {
+    $value = $_POST[$key] ?? '';
+    return is_string($value) && mb_check_encoding($value, 'UTF-8') ? $value : '';
 }
 
 $host = getenv('DB_HOST') ?: "localhost";
@@ -29,10 +40,11 @@ $pass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : "";
 $dbname = getenv('DB_NAME') ?: "pracownicy";
 
 // 1. Sprawdź połączenie z serwerem MySQL
-$conn = @new mysqli($host, $user, $pass);
-
-if ($conn->connect_error) {
-    error_log("logowanie DB connection failed: " . $conn->connect_error);
+try {
+    $conn = new mysqli($host, $user, $pass);
+    $conn->set_charset('utf8mb4');
+} catch (mysqli_sql_exception $e) {
+    error_log("logowanie DB connection failed: " . $e->getMessage());
     http_response_code(503);
     die("<div style='font-family:sans-serif; padding:2rem; background:#111726; color:#f8fafc; border-radius:12px; margin:2rem auto; max-width:600px;'>
         <h2 style='color:#ef4444;'>❌ Błąd połączenia z bazą MySQL</h2>

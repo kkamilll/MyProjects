@@ -10,9 +10,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_token($_POST['csrf_token'] ?? null)) {
         $error_message = "Nieprawidłowy token bezpieczeństwa. Odśwież stronę i spróbuj ponownie.";
     } else {
-        $currentPassword = $_POST['current_password'] ?? '';
-        $newPassword = $_POST['new_password'] ?? '';
-        $confirmedPassword = $_POST['confirm_password'] ?? '';
+        $currentPassword = post_string('current_password');
+        $newPassword = post_string('new_password');
+        $confirmedPassword = post_string('confirm_password');
         $userId = (int)$_SESSION['user_id'];
 
         $stmt = $conn->prepare("SELECT password FROM users WHERE id=?");
@@ -22,13 +22,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($userResult->num_rows > 0) {
             $row = $userResult->fetch_assoc();
-            if (strlen($newPassword) < 6) {
-                $error_message = "Nowe hasło musi mieć co najmniej 6 znaków.";
+            if (strlen($newPassword) < 8) {
+                $error_message = "Nowe hasło musi mieć co najmniej 8 znaków.";
             } elseif (password_verify($currentPassword, $row['password']) && $newPassword === $confirmedPassword) {
                 $hashed_new_password = password_hash($newPassword, PASSWORD_DEFAULT);
                 $stmt2 = $conn->prepare("UPDATE users SET password=? WHERE id=?");
                 $stmt2->bind_param("si", $hashed_new_password, $userId);
                 $stmt2->execute();
+                session_regenerate_id(true);
                 $success_message = "Hasło zostało pomyślnie zmienione!";
             } else {
                 $error_message = "Nieprawidłowe obecne hasło lub nowe hasła nie są identyczne.";
@@ -59,11 +60,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label for="current_password">Obecne hasło:</label>
             <input type="password" id="current_password" name="current_password" required>
 
-            <label for="new_password">Nowe hasło (min. 6 znaków):</label>
-            <input type="password" id="new_password" name="new_password" minlength="6" required>
+            <label for="new_password">Nowe hasło (min. 8 znaków):</label>
+            <input type="password" id="new_password" name="new_password" minlength="8" required>
 
             <label for="confirm_password">Powtórz nowe hasło:</label>
-            <input type="password" id="confirm_password" name="confirm_password" minlength="6" required>
+            <input type="password" id="confirm_password" name="confirm_password" minlength="8" required>
 
             <button type="submit">Zmień hasło</button>
         </form>

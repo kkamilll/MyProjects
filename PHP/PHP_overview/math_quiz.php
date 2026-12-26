@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Quiz Matematyczny</title>
@@ -25,20 +27,20 @@
 
 <div class="info-box">
     <h3>Rozbudowany Formularz z Walidacją</h3>
-    <p>Połączyłem Twoje pliki z quizem (<code>skrypt.php</code> oraz <code>index (2).html</code>) w jedną stronę. Formularz sam przesyła do siebie dane. Uprościłem logikę za pomocą pomocniczej funkcji <code>checkNumber()</code>, co skróciło kod z ponad 300 linijek do zaledwie kilkudziesięciu!</p>
-    <p style="color:red; font-weight:bold;">UWAGA: Poprawiłem kluczowy błąd – w instrukcjach typu <code>if($odp2 = 343)</code> używałeś pojedynczego znaku równości (przypisanie) zamiast podwójnego <code>==</code> (porównanie). Przez to stary skrypt ZAWSZE uznawał każdą odpowiedź za poprawną. Teraz walidacja działa bezbłędnie!</p>
+    <p>Formularz przesyła dane sam do siebie, a odpowiedzi sprawdzają dwie funkcje pomocnicze: <code>checkNumber()</code> dla liczb i <code>checkText()</code> dla tekstu.</p>
+    <p><b>Uwaga:</b> do porównywania służy <code>==</code>. Pojedynczy znak <code>=</code> to przypisanie, więc warunek <code>if ($odp2 = 343)</code> byłby zawsze prawdziwy.</p>
 </div>
 
 <?php
 // Pobieranie wartości wysłanych POSTem
-$odp1 = $_POST['odp1'] ?? '';
-$odp2 = $_POST['odp2'] ?? '';
-$odp3 = $_POST['odp3'] ?? '';
-$odp4 = $_POST['odp4'] ?? '';
-$odp5 = $_POST['odp5'] ?? '';
-$odp6 = $_POST['odp6'] ?? '';
-$odp7 = $_POST['odp7'] ?? '';
-$odp8 = $_POST['odp8'] ?? '';
+$odp1 = is_string($_POST['odp1'] ?? null) ? $_POST['odp1'] : '';
+$odp2 = is_string($_POST['odp2'] ?? null) ? $_POST['odp2'] : '';
+$odp3 = is_string($_POST['odp3'] ?? null) ? $_POST['odp3'] : '';
+$odp4 = is_string($_POST['odp4'] ?? null) ? $_POST['odp4'] : '';
+$odp5 = is_string($_POST['odp5'] ?? null) ? $_POST['odp5'] : '';
+$odp6 = is_string($_POST['odp6'] ?? null) ? $_POST['odp6'] : '';
+$odp7 = is_string($_POST['odp7'] ?? null) ? $_POST['odp7'] : '';
+$odp8 = is_string($_POST['odp8'] ?? null) ? $_POST['odp8'] : '';
 
 // Funkcja pomocnicza do sprawdzania liczb
 function checkNumber($val, $correct) {

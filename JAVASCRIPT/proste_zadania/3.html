@@ -132,7 +132,9 @@ function sprawdzWzrost() {
 
     if (trimmed === "" || isNaN(wzrost) || wzrost <= 0 || wzrost > 300) {
         alert("⚠️ Błąd: Wprowadzono nieprawidłową wartość wzrostu!");
-        wynikEl.innerHTML = `<div class='result-box' style='color:#f85149;'>⚠️ Wartość "${rawInput}" nie jest prawidłowym wzrostem w cm (podaj liczbę np. 175).</div>`;
+        wynikEl.innerHTML = `<div class='result-box' style='color:#f85149;'>⚠️ Wartość "<span></span>" nie jest prawidłowym wzrostem w cm (podaj liczbę np. 175).</div>`;
+        // textContent, aby wpisany tekst nie został wykonany jako HTML
+        wynikEl.querySelector("span").textContent = rawInput;
         return;
     }
 

@@ -267,7 +267,14 @@
       }
     }
 
+    function escapeHtml(value) {
+      const div = document.createElement('div');
+      div.textContent = value;
+      return div.innerHTML;
+    }
+
     function renderTable(data) {
+      document.getElementById('visibleCount').textContent = data.length;
       const tbody = document.getElementById('tbody');
       if (data.length === 0) {
         tbody.innerHTML = '<tr><td colspan="3" class="empty-msg">Brak wyników</td></tr>';
@@ -275,12 +282,11 @@
       }
       tbody.innerHTML = data.map(u => `
         <tr>
-          <td><span class="nr-badge">${u.nr}</span></td>
-          <td class="name">${u.imie}</td>
-          <td class="surname">${u.nazwisko}</td>
+          <td><span class="nr-badge">${escapeHtml(u.nr)}</span></td>
+          <td class="name">${escapeHtml(u.imie)}</td>
+          <td class="surname">${escapeHtml(u.nazwisko)}</td>
         </tr>
       `).join('');
-      document.getElementById('visibleCount').textContent = data.length;
     }
 
     document.getElementById('searchInput').addEventListener('input', function () {

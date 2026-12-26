@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Gra: Zgadnij liczbę</title>
@@ -21,7 +23,7 @@
 $haslo = $_POST['haslo'];
 $liczba = rand(1, 4); // Losowanie liczby
 
-if ($haslo &gt;= 1 &amp;&amp; $haslo &lt;= 5) { 
+if ($haslo &gt;= 1 &amp;&amp; $haslo &lt;= 4) { 
     if ($liczba == $haslo) {  
         echo "TAK TO TA LICZBA";
     } else {
@@ -35,7 +37,7 @@ if ($haslo &gt;= 1 &amp;&amp; $haslo &lt;= 5) {
 <h3>Zgadnij liczbę (1-4):</h3>
 <form action="guess_game.php" method="post">
     Twój traf: 
-    <input name="haslo" type="number" min="1" max="5" required>
+    <input name="haslo" type="number" min="1" max="4" required>
     <input value="Spróbuj zgadnąć!" type="submit">
 </form>
 
@@ -46,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['haslo'])) {
     
     echo "<div class='result-box' style='display:block; text-align:center;'>";
     
-    if ($haslo >= 1 && $haslo <= 5) { 
+    if ($haslo >= 1 && $haslo <= 4) { 
         if ($liczba == $haslo) {  
             echo "<h2 style='color:#0aa900; margin:0;'>TAK TO TA LICZBA! GRATULACJE!</h2>";
             echo "<p style='color:#000;'><b>Udało Ci się!</b> Wylosowana liczba to <b>$liczba</b> i Ty też wpisałeś <b>$haslo</b>.</p>";

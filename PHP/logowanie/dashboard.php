@@ -14,8 +14,9 @@ $email = $_SESSION['email'];
 $rola = $_SESSION['rola'];
 $stanowisko = $_SESSION['stanowisko'];
 
-// Pobierz listę wszystkich pracowników
-$pracownicy = $conn->query("SELECT id, login, imie, nazwisko, email, rola, stanowisko, data_utworzenia FROM `uzytkownicy` ORDER BY id ASC");
+// Lista pracowników zawiera dane osobowe, dlatego widzą ją tylko administrator i kierownik
+$moze_widziec_liste = in_array($rola, ['Administrator', 'Kierownik'], true);
+$pracownicy = !$moze_widziec_liste ? null : $conn->query("SELECT id, login, imie, nazwisko, email, rola, stanowisko, data_utworzenia FROM `uzytkownicy` ORDER BY id ASC");
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -51,7 +52,10 @@ $pracownicy = $conn->query("SELECT id, login, imie, nazwisko, email, rola, stano
           <div class="user-name"><?php echo htmlspecialchars($imie . ' ' . $nazwisko); ?></div>
           <span class="badge badge-<?php echo strtolower($rola); ?>"><?php echo htmlspecialchars($rola); ?></span>
         </div>
-        <a href="logout.php" class="btn btn-outline">Wyloguj</a>
+        <form method="POST" action="logout.php">
+          <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+          <button type="submit" class="btn btn-outline">Wyloguj</button>
+        </form>
       </div>
     </header>
 
@@ -96,6 +100,7 @@ $pracownicy = $conn->query("SELECT id, login, imie, nazwisko, email, rola, stano
       </div>
     </div>
 
+    <?php if ($pracownicy): ?>
     <!-- Tabela pracowników -->
     <div class="card" style="margin-top: 1.5rem;">
       <div class="card-header-flex">
@@ -136,6 +141,7 @@ $pracownicy = $conn->query("SELECT id, login, imie, nazwisko, email, rola, stano
         </table>
       </div>
     </div>
+    <?php endif; ?>
   </div>
 
 </body>

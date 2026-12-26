@@ -234,7 +234,7 @@ p {
 }
 
 /* ---------- Info Box & Tables ---------- */
-#info-box {
+.info-box {
     margin: 20px 0;
     padding: 20px;
     background: rgba(255, 255, 255, 0.02);
@@ -541,12 +541,12 @@ video {
         <!-- Main Content -->
         <main id="content" class="anim-fadein">
 
-            <div id="info-box">
+            <div class="info-box">
                 <p><b>GIMP</b> (ang. GNU Image Manipulation Program) – bezpłatny, otwartoźródłowy program do edycji grafiki rastrowej. Pozwala na operacje takie jak m.in. retusz, skalowanie, rysowanie, dodawanie tekstu umożliwiając pracę na warstwach i kanałach, dostosowywanie interfejsu czy tworzenie skryptów automatyzujących niektóre czynności.</p>
                 <p>Program udostępniany jest na licencji GPL w wersji 3. GIMP wchodzi w skład projektu GNU. Dostępny jest na systemy POSIX (m.in. macOS i Linux) oraz Windows. Jego funkcjonalność może zostać rozszerzona z użyciem dodatków, takich jak oficjalny GAP (GIMP Animation Package) ułatwiający tworzenie animacji.</p>
             </div>
 
-            <div id="info-box">
+            <div class="info-box">
                 <p style="text-align:center;">
                     <map id="gimp-map" name="gimp-map">
                         <area shape="circle" coords="90,90,20" href="https://www.gimp.org/" target="_blank" alt="Strona GIMP" />
@@ -557,7 +557,7 @@ video {
                 <table id="info-table">
                     <tr>
                         <th>
-                            <a href="https://pl.wikipedia.org/wiki/GIMP" target="_blank">
+                            <a href="https://pl.wikipedia.org/wiki/GIMP" target="_blank" rel="noopener noreferrer">
                                 <button type="button">Autor</button>
                             </a>
                         </th>

@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Menu Główne</title>
@@ -19,7 +21,7 @@
     
     <div class="info-box">
         <h3>Czym jest ta strona?</h3>
-        <p>To jest główny panel nawigacyjny Twojego projektu. Z tego miejsca możesz przejść do różnych przykładowych skryptów PHP pokazujących działanie pętli, wbudowanych funkcji języka oraz obsługę formularzy (żądania POST).</p>
+        <p>Główny panel nawigacyjny projektu. Z tego miejsca można przejść do przykładowych skryptów PHP pokazujących działanie pętli, wbudowanych funkcji języka oraz obsługę formularzy (żądania POST).</p>
     </div>
 
     <h3>🛠️ Formularze, Gry i Aplikacje</h3>

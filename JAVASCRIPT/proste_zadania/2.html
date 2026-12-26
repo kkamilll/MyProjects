@@ -99,7 +99,9 @@ function uruchomSortowanie() {
         }
         const trimmed = raw.trim();
         if (trimmed === "" || isNaN(Number(trimmed))) {
-            wynikEl.innerHTML = `<div class='result-box' style='color:#f85149;'>⚠️ Wartość "${raw}" nie jest poprawną liczbą. Spróbuj ponownie.</div>`;
+            wynikEl.innerHTML = `<div class='result-box' style='color:#f85149;'>⚠️ Wartość "<span></span>" nie jest poprawną liczbą. Spróbuj ponownie.</div>`;
+            // textContent, aby wpisany tekst nie został wykonany jako HTML
+            wynikEl.querySelector("span").textContent = raw;
             return;
         }
         tab.push(Number(trimmed));

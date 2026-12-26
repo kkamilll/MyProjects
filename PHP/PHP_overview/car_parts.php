@@ -1,5 +1,7 @@
-<html>
+<!DOCTYPE html>
+<html lang="pl">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="utf-8" />
 <link rel="stylesheet" type="text/css" href="style.css"> 
 <title>Sklep z Częściami</title>
@@ -22,7 +24,7 @@
 
 <div class="info-box">
     <h3>Aplikacja Sklepowa (Zniżki i Podatki)</h3>
-    <p>Połączyłem Twoje pliki <code>d.html</code> oraz <code>dd.php</code> w jedną aplikację. Wpisz ilości zamawianych części poniżej. Skrypt sam przeliczy rabaty (od 5% do 15% w zależności od ilości sztuk), doliczy podatek VAT (23%) i wygeneruje paragon w formie tabeli.</p>
+    <p>Wpisz ilości zamawianych części. Skrypt przeliczy rabaty (od 5% do 15% w zależności od liczby sztuk), doliczy podatek VAT (23%) i wygeneruje paragon w formie tabeli.</p>
 </div>
 
 <form action="car_parts.php" method="post">
@@ -76,11 +78,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     define("CENA_OLEJU", 50);
     define("CENA_SWIEC", 5);
 
-    $opony = (int)($_POST['opony'] ?? 0);
-    $oleje = (int)($_POST['oleje'] ?? 0);
-    $swiece = (int)($_POST['swiece'] ?? 0);
-    $adres = htmlspecialchars($_POST['adres'] ?? '');
-    $miasto = htmlspecialchars($_POST['miasto'] ?? '');
+    $opony = max(0, (int)($_POST['opony'] ?? 0));
+    $oleje = max(0, (int)($_POST['oleje'] ?? 0));
+    $swiece = max(0, (int)($_POST['swiece'] ?? 0));
+    $adres = htmlspecialchars(is_string($_POST['adres'] ?? null) ? $_POST['adres'] : '');
+    $miasto = htmlspecialchars(is_string($_POST['miasto'] ?? null) ? $_POST['miasto'] : '');
 
     $ilosc = $opony + $oleje + $swiece;
 

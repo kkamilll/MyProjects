@@ -5,14 +5,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_token($_POST['csrf_token'] ?? null)) {
         $error_message = "Nieprawidłowy token bezpieczeństwa. Odśwież stronę i spróbuj ponownie.";
     } else {
-        $username = trim($_POST['username'] ?? '');
-        $password = $_POST['password'] ?? '';
-        $confirm_password = $_POST['confirm_password'] ?? '';
+        $username = trim(post_string('username'));
+        $password = post_string('password');
+        $confirm_password = post_string('confirm_password');
 
-        if ($password !== $confirm_password) {
+        if ($username === '' || mb_strlen($username) > 50) {
+            $error_message = "Nazwa użytkownika musi mieć od 1 do 50 znaków.";
+        } elseif ($password !== $confirm_password) {
             $error_message = "Podane hasła nie są identyczne.";
-        } elseif (strlen($password) < 6) {
-            $error_message = "Hasło musi mieć co najmniej 6 znaków.";
+        } elseif (strlen($password) < 8) {
+            $error_message = "Hasło musi mieć co najmniej 8 znaków.";
         } else {
             $stmt = $conn->prepare("SELECT id FROM users WHERE username=?");
             $stmt->bind_param("s", $username);
@@ -26,13 +28,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt2 = $conn->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
                 $stmt2->bind_param("ss", $username, $hashed_password);
 
-                if ($stmt2->execute()) {
+                try {
+                    $stmt2->execute();
                     session_regenerate_id(true);
                     $_SESSION['username'] = $username;
                     $_SESSION['user_id'] = $conn->insert_id;
                     header("Location: home.php");
                     exit();
-                } else {
+                } catch (mysqli_sql_exception $e) {
+                    error_log("notes_app registration failed: " . $e->getMessage());
                     $error_message = "Rejestracja nie powiodła się. Spróbuj ponownie.";
                 }
             }
@@ -56,13 +60,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
 
             <label for="username">Nazwa użytkownika:</label>
-            <input type="text" id="username" name="username" required>
+            <input type="text" id="username" name="username" maxlength="50" required>
 
-            <label for="password">Hasło (min. 6 znaków):</label>
-            <input type="password" id="password" name="password" minlength="6" required>
+            <label for="password">Hasło (min. 8 znaków):</label>
+            <input type="password" id="password" name="password" minlength="8" required>
 
             <label for="confirm_password">Powtórz hasło:</label>
-            <input type="password" id="confirm_password" name="confirm_password" minlength="6" required>
+            <input type="password" id="confirm_password" name="confirm_password" minlength="8" required>
 
             <button type="submit">Zarejestruj się</button>
         </form>
