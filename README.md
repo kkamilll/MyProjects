@@ -1,10 +1,10 @@
 # MyProjects
 
-[![CI](https://github.com/kkamilll/MyProjects/actions/workflows/ci.yml/badge.svg)](https://github.com/kkamilll/MyProjects/actions/workflows/ci.yml)
+[![CI](https://github.com/kkamilll/myProjects/actions/workflows/ci.yml/badge.svg)](https://github.com/kkamilll/myProjects/actions/workflows/ci.yml)
 
 Zbiór projektów w HTML, CSS, JavaScript i PHP ze wspólnym panelem startowym i eksploratorem plików w każdym dziale.
 
-**[Demo](https://kkamilll.github.io/MyProjects/)** (projekty PHP działają tylko lokalnie)
+**[Demo](https://kkamilll.github.io/myProjects/)** (projekty PHP działają tylko lokalnie)
 
 ![Panel startowy](docs/screenshot.png)
 
