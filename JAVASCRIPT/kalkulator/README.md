@@ -5,7 +5,7 @@ Elegancki kalkulator webowy w stylu Glassmorphism z pełną obsługą klawiatury
 ---
 
 ## Podgląd na żywo
-Otwórz `index.html` bezpośrednio w przeglądarce — nie wymaga żadnej instalacji ani konfiguracji.
+Otwórz `index.html` bezpośrednio w przeglądarce - nie wymaga żadnej instalacji ani konfiguracji.
 
 ---
 

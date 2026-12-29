@@ -15,7 +15,7 @@ Przeglądaj strukturę plików i dokumentację w dedykowanym eksploratorze: `PHP
 
 ## Jak uruchomić projekty PHP
 
-### Metoda 1: Uruchomienie 1 kliknięciem (Windows — zalecana)
+### Metoda 1: Uruchomienie 1 kliknięciem (Windows - zalecana)
 1. W przypadku projektów bazodanowych uruchom **MySQL** w XAMPP i zaimportuj plik `.sql` w phpMyAdmin.
 2. Kliknij dwukrotnie **`run.bat`** w folderze wybranego projektu.
 

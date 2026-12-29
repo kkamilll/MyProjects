@@ -6,7 +6,7 @@
 
 ## Przegląd
 
-Witaj w mojej kolekcji **projektów JavaScript**, aplikacji webowych i interaktywnych ćwiczeń programistycznych! Repozytorium gromadzi różnorodne realizacje — od praktycznych zadań z DOM i algorytmów po kompletne aplikacje — uporządkowane w **interaktywnym eksploratorze drzewa katalogów**.
+Witaj w mojej kolekcji **projektów JavaScript**, aplikacji webowych i interaktywnych ćwiczeń programistycznych! Repozytorium gromadzi różnorodne realizacje - od praktycznych zadań z DOM i algorytmów po kompletne aplikacje - uporządkowane w **interaktywnym eksploratorze drzewa katalogów**.
 
 ---
 

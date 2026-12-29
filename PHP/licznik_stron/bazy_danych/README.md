@@ -1,4 +1,4 @@
-# Schemat Bazy Danych — Licznik Odwiedzin i Rejestracja
+# Schemat Bazy Danych - Licznik Odwiedzin i Rejestracja
 
 Katalog zawiera plik `init-db.sql`, który tworzy obie wymagane bazy danych w kodowaniu `utf8mb4`:
 - bazę **`licznik`** z tabelą `polaczenia` (unikalne adresy IP odwiedzających),

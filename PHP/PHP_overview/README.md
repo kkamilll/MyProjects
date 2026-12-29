@@ -17,27 +17,27 @@ Witaj w projekcie **PHP Overview**! To rozbudowana kolekcja skryptów i aplikacj
 ## Struktura Projektu
 
 ### Aplikacje biznesowe i formularze
-* `construction_calc.php` — Kalkulator powierzchni i kosztów remontu.
-* `car_parts.php` — Sklep z częściami samochodowymi (koszyk, VAT, rabaty).
-* `registration_form.php` — Formularz rejestracji pojazdu.
-* `students_app.php` — Wyszukiwarka uczniów czytająca z `baza.json`.
-* `animal_hotel.html` — Cennik i kalkulator hotelu dla zwierząt.
+* `construction_calc.php` - Kalkulator powierzchni i kosztów remontu.
+* `car_parts.php` - Sklep z częściami samochodowymi (koszyk, VAT, rabaty).
+* `registration_form.php` - Formularz rejestracji pojazdu.
+* `students_app.php` - Wyszukiwarka uczniów czytająca z `baza.json`.
+* `animal_hotel.html` - Cennik i kalkulator hotelu dla zwierząt.
 
 ### Gry i kalkulatory
-* `guess_game.php` — Gra „Zgadnij liczbę” z podpowiedziami.
-* `math_quiz.php` — Test matematyczny z punktacją.
-* `quadratic.php` — Rozwiązywanie równania kwadratowego.
-* `binary_converter.php` — Konwerter z systemu dziesiętnego na binarny.
+* `guess_game.php` - Gra „Zgadnij liczbę” z podpowiedziami.
+* `math_quiz.php` - Test matematyczny z punktacją.
+* `quadratic.php` - Rozwiązywanie równania kwadratowego.
+* `binary_converter.php` - Konwerter z systemu dziesiętnego na binarny.
 
 ### Podstawy i pętle
-* `simple_loops.php`, `squares.php`, `random_loop.php` — Podstawy iteracji.
-* `rectangle.php`, `loops.php`, `pyramid.php`, `exercises.php` — Pętle zagnieżdżone i wzory.
+* `simple_loops.php`, `squares.php`, `random_loop.php` - Podstawy iteracji.
+* `rectangle.php`, `loops.php`, `pyramid.php`, `exercises.php` - Pętle zagnieżdżone i wzory.
 
 ### Zaawansowane PHP i OOP
-* `functions.php`, `custom_functions.php`, `advanced_functions.php` — Funkcje i zasięg zmiennych.
-* `arrays_tutorial.php` — Operacje na tablicach.
-* `oop_tutorial.php` — Programowanie obiektowe (klasy, dziedziczenie, gettery).
-* `json_parsing.php` — Odczyt i parsowanie plików JSON.
+* `functions.php`, `custom_functions.php`, `advanced_functions.php` - Funkcje i zasięg zmiennych.
+* `arrays_tutorial.php` - Operacje na tablicach.
+* `oop_tutorial.php` - Programowanie obiektowe (klasy, dziedziczenie, gettery).
+* `json_parsing.php` - Odczyt i parsowanie plików JSON.
 
 ---
 

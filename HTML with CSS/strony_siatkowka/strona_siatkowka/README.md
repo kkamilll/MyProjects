@@ -1,4 +1,4 @@
-# VolleyWorld — Polska vs Iran · MŚ 2018
+# VolleyWorld - Polska vs Iran · MŚ 2018
 
 Strona zapowiedzi meczu siatkówki **Polska–Iran** na Mistrzostwach Świata 2018 w Bułgarii.
 
@@ -7,11 +7,11 @@ Strona zapowiedzi meczu siatkówki **Polska–Iran** na Mistrzostwach Świata 20
 ## Funkcje
 
 - **Hero section** z animowaną planszą drużyn (Polska vs Iran), flagami i countdown do meczu
-- **Cytaty trenerów** — Vital Heynen (Polska) & Igor Kolaković (Iran) w stylowych kartach
-- **Forma przed meczem** — tabelka wyników obu drużyn
-- **Galeria multimedialna** — zdjęcie z meczu + wbudowany skrót wideo z YouTube
+- **Cytaty trenerów** - Vital Heynen (Polska) & Igor Kolaković (Iran) w stylowych kartach
+- **Forma przed meczem** - tabelka wyników obu drużyn
+- **Galeria multimedialna** - zdjęcie z meczu + wbudowany skrót wideo z YouTube
 - **Premium dark mode** z animowanymi cząsteczkami w tle
-- **Pełna responsywność** — działa na mobile, tablecie i desktopie
+- **Pełna responsywność** - działa na mobile, tablecie i desktopie
 - **Animacje scroll-in** i efekty hover na wszystkich elementach
 
 ---
