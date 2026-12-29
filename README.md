@@ -29,6 +29,10 @@ npm run dev    # http://localhost:3000
 
 Projekty PHP wymagają PHP 8.1 lub nowszego, a trzy z nich także MySQL (np. z XAMPP). W Windows wystarczy dwuklik na `run.bat` w folderze projektu. Szczegóły: [PHP/README.md](PHP/README.md).
 
+## Hosting
+
+Panel, HTML i JavaScript to pliki statyczne i działają na GitHub Pages. Projekty PHP wymagają serwera z PHP i MySQL, ale są przeznaczone tylko do pracy lokalnej.
+
 ## Bezpieczeństwo
 
 Aplikacje PHP używają zapytań parametryzowanych, haszowania haseł i tokenów CSRF. To projekty edukacyjne do pracy lokalnej: mają konta testowe i nie ograniczają liczby prób logowania.
